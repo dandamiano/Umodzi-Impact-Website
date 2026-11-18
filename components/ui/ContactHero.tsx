@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { Container } from "@/components/ui/Container";
+import { HeroDecor } from "@/components/ui/HeroDecor";
 import { contactPage } from "@/lib/constants";
 import type { GalleryItem } from "@/types/content";
 
@@ -20,10 +21,7 @@ export function ContactHero({ photos = [] }: ContactHeroProps) {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div className="hero-accent-glow absolute inset-0" />
-        <div className="hero-accent-dots absolute inset-0 opacity-[0.2]" />
-        <span className="absolute top-[18%] right-[12%] size-2 rotate-12 bg-brand-orange/85" />
-        <span className="absolute top-[34%] right-[22%] size-1.5 rounded-full bg-brand-navy/35" />
-        <span className="absolute top-[22%] left-[5%] hidden size-9 -rotate-12 border border-brand-orange/40 sm:block" />
+        <HeroDecor tone="accent" />
       </div>
 
       <Container className="relative z-10 pt-12 pb-5 sm:pt-14 sm:pb-6 lg:pt-16 lg:pb-7">

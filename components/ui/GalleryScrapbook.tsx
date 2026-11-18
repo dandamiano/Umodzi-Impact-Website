@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { GalleryWall } from "@/components/ui/GalleryWall";
 import { Container } from "@/components/ui/Container";
+import { HeroDecor } from "@/components/ui/HeroDecor";
 import { galleryPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { FeaturedPhoto, GalleryItem } from "@/types/content";
@@ -32,13 +33,7 @@ export function GalleryScrapbook({
           className="pointer-events-none absolute inset-0"
         >
           <div className="hero-accent-glow absolute inset-0" />
-          <div className="hero-accent-dots absolute inset-0 opacity-[0.2]" />
-          <span className="absolute top-[14%] right-[18%] size-2.5 rotate-12 bg-brand-orange/85" />
-          <span className="absolute top-[22%] right-[28%] size-1.5 rounded-full bg-brand-navy/35" />
-          <span className="absolute top-[36%] right-[10%] size-3.5 rounded-full border border-brand-orange/70" />
-          <span className="absolute top-[48%] right-[22%] size-2 rotate-45 bg-brand-orange/55" />
-          <span className="absolute top-[18%] left-[5%] hidden size-10 -rotate-12 border border-brand-orange/40 sm:block" />
-          <span className="absolute right-[8%] bottom-[38%] hidden h-16 w-16 rotate-6 rounded-full border border-dashed border-brand-orange/40 lg:block" />
+          <HeroDecor tone="accent" />
         </div>
 
         <Container className="relative pt-10 pb-2 sm:pt-12 lg:pt-14">

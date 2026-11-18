@@ -75,6 +75,64 @@
     );
 }
 
+/* Layered scrapbook dot field — dual grid + soft edge fade so copy stays clear. */
+.hero-dots-field {
+  opacity: 0.72;
+  -webkit-mask-image: radial-gradient(
+    ellipse 120% 110% at 50% 40%,
+    #000 0%,
+    #000 42%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 120% 110% at 50% 40%,
+    #000 0%,
+    #000 42%,
+    transparent 88%
+  );
+}
+
+.hero-dots-field--energy {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, white 55%, transparent) 1.35px,
+      transparent 1.4px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, white 28%, transparent) 0.8px,
+      transparent 0.85px
+    );
+  background-size:
+    16px 16px,
+    8px 8px;
+  background-position:
+    0 0,
+    8px 8px;
+}
+
+.hero-dots-field--accent {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-brand-orange) 55%, transparent) 1.3px,
+      transparent 1.35px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-brand-navy) 28%, transparent) 0.75px,
+      transparent 0.8px
+    );
+  background-size:
+    16px 16px,
+    8px 8px;
+  background-position:
+    0 0,
+    8px 8px;
+}
+
+/* Legacy aliases — keep PackageCard / CallToAction working. */
 .hero-energy-dots {
   background-image: radial-gradient(
     circle,

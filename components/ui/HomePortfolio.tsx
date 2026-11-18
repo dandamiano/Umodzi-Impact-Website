@@ -3,6 +3,7 @@ import { AudienceRoster } from "@/components/ui/AudienceRoster";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
+import { HeroDecor } from "@/components/ui/HeroDecor";
 import { PackagePathway } from "@/components/ui/PackagePathway";
 import { PhotographFeature } from "@/components/ui/PhotographFeature";
 import { approachPillars } from "@/data/approach";
@@ -93,24 +94,7 @@ function HomeHero({
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div className="hero-energy-glow absolute inset-0" />
-        <div className="hero-energy-dots absolute inset-0 opacity-[0.22]" />
-        <span className="absolute top-[14%] right-[10%] size-3 rotate-12 bg-white/85" />
-        <span className="absolute top-[28%] right-[20%] size-2 rounded-full bg-white/55" />
-        <span className="absolute top-[48%] left-[6%] size-2 rotate-45 bg-white/70" />
-        <span className="absolute top-[18%] left-[8%] hidden size-12 -rotate-[18deg] border-2 border-dashed border-white/35 sm:block" />
-        <span className="absolute bottom-[28%] left-[14%] hidden size-8 rotate-12 rounded-full border border-white/30 lg:block" />
-        <svg
-          className="absolute top-[42%] left-[4%] hidden h-10 w-32 -rotate-12 text-white/75 sm:block"
-          viewBox="0 0 140 24"
-          fill="none"
-        >
-          <path
-            d="M2 16c20-10 40 8 60-2 18-9 34 6 52 1 10-3 18-1 24 2"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <HeroDecor tone="energy" />
       </div>
 
       <Container className="relative z-40 pt-12 pb-6 sm:pt-14 sm:pb-8 lg:pt-16 lg:pb-10">

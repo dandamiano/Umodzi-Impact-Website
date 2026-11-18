@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
+import { HeroDecor } from "@/components/ui/HeroDecor";
 import type { CaseStudy } from "@/data/experiences";
 import { experiencesPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -95,10 +96,7 @@ function ExperiencesHero({
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div className="hero-accent-glow absolute inset-0" />
-        <div className="hero-accent-dots absolute inset-0 opacity-[0.2]" />
-        <span className="absolute top-[18%] right-[12%] size-2 rotate-12 bg-brand-orange/85" />
-        <span className="absolute top-[34%] right-[22%] size-1.5 rounded-full bg-brand-navy/35" />
-        <span className="absolute top-[22%] left-[5%] hidden size-9 -rotate-12 border border-brand-orange/40 sm:block" />
+        <HeroDecor tone="accent" />
       </div>
 
       <Container className="relative z-40 pt-12 pb-5 sm:pt-14 sm:pb-6 lg:pt-16 lg:pb-7">

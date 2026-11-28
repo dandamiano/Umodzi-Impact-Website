@@ -53,7 +53,7 @@ export const homePage = {
   packagesStamp: "Pick your depth",
   packagesPhotoStamp: "Your depth",
   packagesTitleLead: "From a short session",
-  packagesTitlePunch: "to a full retreat.",
+  packagesTitlePunch: "To a full retreat.",
   packagesLede:
     "Choose how deep the day goes, from a quick connect to a leadership reset.",
   packagesAction: "Compare packages →",

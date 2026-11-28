@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Montserrat } from "next/font/google";
+import { EB_Garamond, Montserrat, Unbounded } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/lib/constants";
@@ -19,6 +19,13 @@ const garamond = EB_Garamond({
   display: "swap",
 });
 
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: site.name,
@@ -34,7 +41,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={site.locale} className={`${montserrat.variable} ${garamond.variable}`}>
+    <html
+      lang={site.locale}
+      className={`${montserrat.variable} ${garamond.variable} ${unbounded.variable}`}
+    >
       <body className="flex min-h-screen flex-col overflow-x-hidden bg-paper font-sans text-brand-navy antialiased">
         <a
           href="#main-content"

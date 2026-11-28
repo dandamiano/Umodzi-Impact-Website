@@ -25,6 +25,8 @@
   --font-display: var(--font-montserrat), Arial, "Helvetica Neue", Helvetica,
     sans-serif;
   --font-serif: var(--font-garamond), Georgia, "Times New Roman", serif;
+  --font-billboard: var(--font-unbounded), Arial, "Helvetica Neue", Helvetica,
+    sans-serif;
 }
 
 @layer base {
@@ -701,6 +703,20 @@
       width: max-content;
       justify-content: flex-start;
     }
+  }
+
+  /* Home audience section — scroll reveal */
+  .audience-reveal.is-enhanced:not(.is-visible) .audience-copy,
+  .audience-reveal.is-enhanced:not(.is-visible) .audience-photo {
+    opacity: 0;
+  }
+
+  .audience-reveal.is-visible .audience-copy {
+    animation: home-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .audience-reveal.is-visible .audience-photo {
+    animation: gallery-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
   }
 
   /* Services page signature: one pathway reveal */

@@ -52,7 +52,7 @@ export function AboutPortfolio({
             </span>
             <h2
               id="values-heading"
-              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl"
+              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
             >
               {aboutPage.valuesTitle}
             </h2>
@@ -104,7 +104,7 @@ function AboutHero({
               </span>
             </div>
 
-            <h1 className="mt-3 max-w-xl font-display text-3xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.02]">
+            <h1 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.02]">
               <span className="block text-brand-navy/88">
                 {aboutPage.headlineLead}
               </span>

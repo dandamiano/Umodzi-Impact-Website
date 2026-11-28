@@ -18,8 +18,8 @@ type ButtonLinkProps = {
 };
 
 /**
- * Scrapbook stamp buttons — slight tilt, inset stamp edge, soft offset
- * shadow (like a glued sticker). Hover settles the tilt and lifts.
+ * Ticket-stub buttons — notched left edge, flat sides, slight tilt.
+ * Reads scrapbook without soft pills or sharp shards.
  */
 function buttonClassName(
   variant: ButtonVariant,
@@ -27,13 +27,13 @@ function buttonClassName(
   className?: string,
 ) {
   return cn(
-    "gallery-stamp inline-flex items-center justify-center rounded-md text-center font-medium font-display",
-    "-rotate-1 shadow-[3px_4px_0_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent)]",
-    "motion-safe:transition-[transform,colors,box-shadow] motion-safe:duration-300",
-    "hover:rotate-0 hover:-translate-y-0.5 hover:shadow-[4px_6px_0_0_color-mix(in_srgb,var(--color-brand-navy)_22%,transparent)]",
-    "active:translate-y-0 active:shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent)]",
+    "gallery-stamp shape-ticket inline-flex items-center justify-center text-center font-medium font-display",
+    "-rotate-1 [filter:drop-shadow(3px_4px_0_color-mix(in_srgb,var(--color-brand-navy)_20%,transparent))]",
+    "motion-safe:transition-[transform,colors,filter] motion-safe:duration-300",
+    "hover:rotate-0 hover:-translate-y-0.5 hover:[filter:drop-shadow(4px_6px_0_color-mix(in_srgb,var(--color-brand-navy)_24%,transparent))]",
+    "active:translate-y-0 active:[filter:drop-shadow(2px_2px_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent))]",
     "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:rotate-[-1deg]",
-    size === "large" ? "min-h-12 px-6 py-3 text-base" : "min-h-11 px-4 py-2 text-sm",
+    size === "large" ? "min-h-12 px-6 py-3 pl-7 text-base" : "min-h-11 px-4 py-2 pl-6 text-sm",
     variant === "primary" &&
       "border-2 border-brand-navy/15 bg-brand-orange text-brand-navy hover:bg-[#e07a00]",
     variant === "secondary" &&

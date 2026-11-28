@@ -12,7 +12,7 @@ import { experiencesPage } from "@/lib/constants";
 export const metadata: Metadata = {
   title: experiencesPage.title,
   description:
-    "Real team experiences from Umodzi Impact—starting with Lessons in Conservation in Liwonde National Park.",
+    "Real team experiences from Umodzi Impact, starting with Lessons in Conservation in Liwonde National Park.",
 };
 
 export default function ExperiencesPage() {

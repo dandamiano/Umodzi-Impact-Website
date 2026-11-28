@@ -12,7 +12,7 @@ import { enquiryLink } from "@/lib/enquiry";
 export const metadata: Metadata = {
   title: packagesPage.title,
   description:
-    "Connect, Collaborate, Transform, and the Executive Leadership Forum—four experiences on one pathway.",
+    "Connect, Collaborate, Transform, and the Executive Leadership Forum. Four experiences on one pathway.",
 };
 
 export default function PackagesPage() {

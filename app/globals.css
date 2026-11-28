@@ -487,6 +487,72 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-orange) 35%, transparent);
 }
 
+/* Cut-corner stamp — all four corners clipped. */
+.stamp-cut {
+  clip-path: polygon(
+    0 0.5rem,
+    0.5rem 0,
+    calc(100% - 0.5rem) 0,
+    100% 0.5rem,
+    100% calc(100% - 0.5rem),
+    calc(100% - 0.5rem) 100%,
+    0.5rem 100%,
+    0 calc(100% - 0.5rem)
+  );
+}
+
+/* Asymmetric shard — reserved for accents if needed. */
+.shape-shard {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.85rem) 0,
+    100% 0.85rem,
+    100% 100%,
+    0.85rem 100%,
+    0 calc(100% - 0.85rem)
+  );
+}
+
+/* Ticket stub — single bite on the left edge for CTAs. */
+.shape-ticket {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(50% + 0.5rem),
+    0.5rem 50%,
+    0 calc(50% - 0.5rem)
+  );
+}
+
+/*
+  Notebook scrap — lined paper plate for hero subtitle.
+*/
+.quote-paper {
+  background-color: var(--color-mist);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 1.5rem,
+      color-mix(in srgb, #e07a6a 55%, transparent) 1.5rem,
+      color-mix(in srgb, #e07a6a 55%, transparent) calc(1.5rem + 1px),
+      transparent calc(1.5rem + 1px)
+    ),
+    repeating-linear-gradient(
+      transparent 0,
+      transparent 1.55rem,
+      color-mix(in srgb, var(--color-brand-navy) 12%, transparent) 1.55rem,
+      color-mix(in srgb, var(--color-brand-navy) 12%, transparent) calc(1.55rem + 1px)
+    ),
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in srgb, var(--color-brand-orange) 8%, transparent),
+      transparent 42%
+    );
+}
+
 @keyframes gallery-scribble-draw {
   from {
     stroke-dashoffset: 180;

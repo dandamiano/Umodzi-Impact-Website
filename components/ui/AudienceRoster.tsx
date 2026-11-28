@@ -150,7 +150,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
               {/* Mobile / tablet: landscape band at bottom */}
               <div className="relative lg:hidden">
                 <span className="gallery-stamp absolute top-3 left-6 z-20 rotate-[-8deg] border border-brand-orange/80 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                  Field crew
+                  Field team
                 </span>
                 <div className="gallery-polaroid relative border-y border-brand-navy/10 bg-paper p-2 pb-4 shadow-[0_12px_28px_rgb(49_65_114/0.14)] sm:p-2.5 sm:pb-5">
                   <span className="gallery-tape absolute -top-1 left-[18%] z-10 -rotate-6" />
@@ -170,7 +170,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
               <div className="relative mx-auto hidden w-full max-w-[28rem] rotate-[1.5deg] lg:block xl:max-w-[32rem]">
                 <div className="absolute inset-3 -translate-x-2 translate-y-2 -rotate-2 bg-brand-green/20" />
                 <span className="gallery-stamp absolute -top-2 -left-1 z-20 rotate-[-8deg] border border-brand-orange/80 bg-paper px-2.5 py-0.5 font-display text-[0.6rem] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                  Field crew
+                  Field team
                 </span>
                 <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-5 shadow-[0_18px_40px_rgb(49_65_114/0.18)]">
                   <span className="gallery-tape absolute -top-1.5 left-[20%] z-10 -rotate-7" />

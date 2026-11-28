@@ -88,7 +88,7 @@ export function CallToAction({
             {description}
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">
-            Organisations, schools, NGOs, and community groups — tell us what
+            Organisations, schools, NGOs, and community groups. Tell us what
             your team needs.
           </p>
           {action ? (

@@ -12,7 +12,7 @@ import { enquiryLink } from "@/lib/enquiry";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Proof we had fun — photographs from Umodzi Impact Hub team experiences across Malawi.",
+    "Good times and stronger connections. Photographs from Umodzi Impact Hub team experiences across Malawi.",
 };
 
 export default function GalleryPage() {

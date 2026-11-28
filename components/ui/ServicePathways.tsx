@@ -218,6 +218,19 @@ function ServicePathway({ group, groupIndex }: ServicePathwayProps) {
                     <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-brand-navy motion-safe:transition-colors motion-safe:duration-300 group-hover:text-brand-teal sm:text-xl">
                       {service.name}
                     </h3>
+                    {service.bullets && service.bullets.length > 0 ? (
+                      <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-brand-navy/70">
+                        {service.bullets.map((bullet) => (
+                          <li key={bullet} className="flex gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 size-1.5 shrink-0 rotate-45 bg-brand-orange/80"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     <span
                       aria-hidden="true"
                       className="mt-3 block h-px max-w-[6.5rem] origin-left scale-x-0 bg-brand-orange/70 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"

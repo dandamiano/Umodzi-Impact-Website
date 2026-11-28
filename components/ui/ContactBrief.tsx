@@ -47,12 +47,12 @@ function composeBrief(brief: BriefState) {
     .join(", ");
 
   return [
-    "Umodzi Impact — mission brief",
+    "Umodzi Impact mission brief",
     "",
     `Name: ${brief.name}`,
     brief.organisation ? `Organisation: ${brief.organisation}` : null,
     `Group size: ${brief.size}`,
-    `Vibe: ${vibeLabels || "—"}`,
+    `Focus: ${vibeLabels || "-"}`,
     `Goal: ${brief.goal}`,
     brief.email ? `Email: ${brief.email}` : null,
     brief.phone ? `WhatsApp / phone: ${brief.phone}` : null,

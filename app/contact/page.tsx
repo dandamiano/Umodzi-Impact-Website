@@ -13,7 +13,7 @@ import { galleryItems } from "@/data/gallery";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Tell Umodzi Impact what you're planning—group size, vibe, and goals for your next team experience.",
+    "Tell Umodzi Impact what you're planning: group size, focus, and goals for your next team experience.",
 };
 
 export default function ContactPage() {

@@ -133,10 +133,12 @@ export const aboutPage = {
   valuesLede: "The habits behind every session, from integrity to good energy.",
   approachStamp: "How we work",
   approachTitle: "More than games. Experiences with purpose.",
+  approachTitleLead: "More than games.",
+  approachTitlePunch: "Experiences with purpose.",
   approachLede:
     "Connection, collaboration, fun, reflection, and purposeful learning woven into every experience.",
   approachAction: { href: "/contact", label: "Start a brief →" },
-  approachSecondary: "Or view real days",
+  approachSecondary: { href: "/experiences", label: "Or view real days" },
   closingStamp: "Work with us",
   closingTitleLead: "Ready to shape a day",
   closingTitlePunch: "with your team?",
@@ -144,7 +146,7 @@ export const aboutPage = {
     "Tell us your group size and goals. We'll shape a team experience that feels this alive.",
   closingPhotoStamp: "Your team could be next",
   closingPrimary: { href: "/contact", label: "Start a brief →" },
-  closingSecondary: { href: "/packages", label: "Or explore packages" },
+  closingSecondary: { href: "/services", label: "See our services →" },
 } as const;
 
 export const experiencesPage = {

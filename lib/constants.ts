@@ -110,9 +110,10 @@ export const aboutPage = {
   title: "About",
   headlineLead: "Who",
   headlinePunch: "we are.",
-  lede: "A Malawi-based team-building partner helping organisations connect, collaborate, and grow outdoors and on purpose.",
-  heroPrimary: { href: "#mission-heading", label: "See our purpose →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  lede:
+    "A Malawi-based team-building partner creating tailored experiences where organisations, institutions, youth and student groups, faith communities, families, and other groups connect, communicate, collaborate, discover strengths, and build trust.",
+  heroPrimary: { href: "#mission-heading", label: "Our purpose →" },
+  heroSecondary: { href: "/contact", label: "Talk to us →" },
   purposeStamp: "Purpose and ambition",
   purposeTitle: "Why we show up.",
   purposeLede: "Clear commitments, kept short so the work stays front and centre.",

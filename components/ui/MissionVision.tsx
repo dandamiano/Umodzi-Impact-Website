@@ -25,7 +25,7 @@ export function MissionVision({
       ref={ref}
       aria-labelledby={missionId}
       className={cn(
-        "mission-vision relative z-0 isolate -mt-px overflow-x-clip bg-mist pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pb-20",
+        "mission-vision relative z-0 isolate overflow-x-clip bg-mist py-14 sm:py-16 lg:py-20",
         enhanced && "is-enhanced",
         visible && "is-visible",
       )}

@@ -128,6 +128,8 @@ export const aboutPage = {
   visionStamp: "Vision",
   valuesStamp: "Our values",
   valuesTitle: "What guides us.",
+  valuesTitleLead: "What",
+  valuesTitlePunch: "guides us.",
   valuesLede: "The habits behind every session, from integrity to good energy.",
   approachStamp: "How we work",
   approachTitle: "More than games. Experiences with purpose.",

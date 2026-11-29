@@ -34,73 +34,60 @@ export function ValuesList({ namesOnly = false }: ValuesListProps) {
     <ul
       ref={ref}
       className={cn(
-        "values-reveal mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6",
+        "values-reveal grid sm:grid-cols-2",
         enhanced && "is-enhanced",
         visible && "is-visible",
       )}
     >
       {values.map((value, index) => {
         const isGoodVibes = value.name === "Good Vibes";
+        const isLast = index === values.length - 1;
+        const isOddCount = values.length % 2 === 1;
 
         return (
           <li
             key={value.name}
             className={cn(
-              "values-row group relative overflow-hidden bg-paper p-5 sm:p-6",
-              "motion-safe:transition-transform motion-safe:duration-300",
-              index % 2 === 0
-                ? "motion-safe:hover:-rotate-1"
-                : "motion-safe:hover:rotate-1",
+              "values-row group relative border-brand-navy/10 px-5 py-3.5 sm:px-6 sm:py-4",
+              !isLast && "border-b",
+              index % 2 === 0 && !isLast && "sm:border-r",
+              isOddCount && isLast && "sm:col-span-2",
             )}
             style={
               {
-                "--values-row-delay": `${60 + index * 55}ms`,
+                "--values-row-delay": `${40 + index * 40}ms`,
               } as CSSProperties
             }
           >
-            <span
-              className={cn(
-                "gallery-tape absolute -top-1 z-10 h-2.5 w-10",
-                index % 2 === 0
-                  ? "left-[20%] -rotate-6"
-                  : "right-[16%] rotate-[8deg]",
-              )}
-              aria-hidden="true"
-            />
-            <span
-              className={cn(
-                "absolute inset-x-0 top-0 h-1",
-                isGoodVibes ? "bg-brand-orange" : "bg-brand-green/80",
-              )}
-              aria-hidden="true"
-            />
-
-            <div className="relative flex gap-3 sm:gap-4">
+            <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
                 className={cn(
-                  "mt-0.5 font-display text-sm tabular-nums",
-                  isGoodVibes ? "text-brand-orange" : "text-brand-green",
+                  "mt-0.5 font-display text-[0.7rem] font-semibold tabular-nums tracking-[0.08em]",
+                  isGoodVibes ? "text-brand-orange" : "text-brand-teal",
                 )}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
+
               <div className="min-w-0 flex-1">
-                <h3
-                  className={cn(
-                    "font-display text-lg font-medium tracking-tight sm:text-xl",
-                    isGoodVibes && "text-brand-navy",
-                  )}
-                >
+                <h3 className="inline-flex items-center gap-2 font-display text-[0.95rem] font-semibold tracking-tight text-brand-navy sm:text-base">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-1.5 rotate-45",
+                      isGoodVibes ? "bg-brand-orange" : "bg-brand-teal",
+                    )}
+                  />
                   {isGoodVibes ? (
-                    <span className="values-good-vibes gallery-stamp inline-block rotate-[-3deg] border border-brand-orange/70 px-2 py-0.5 text-brand-orange">
+                    <span className="values-good-vibes text-brand-orange">
                       {value.name}
                     </span>
                   ) : (
                     value.name
                   )}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/70 sm:text-[0.9375rem]">
+                <p className="mt-1.5 text-justify font-serif text-[0.95rem] leading-snug text-brand-navy/75 sm:text-base">
                   {value.description}
                 </p>
               </div>

@@ -37,34 +37,56 @@ export function AboutPortfolio({
       <section
         id="values"
         aria-labelledby="values-heading"
-        className="relative isolate overflow-x-clip bg-wash-green py-14 sm:py-16 lg:py-20"
+        className="relative isolate overflow-x-clip bg-wash-green py-12 sm:py-14 lg:py-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="home-dots absolute inset-0 opacity-[0.16]" />
-          <span className="absolute top-14 right-[12%] size-2.5 rotate-12 bg-brand-orange/55" />
-          <span className="absolute bottom-20 left-[8%] size-8 -rotate-6 rounded-full border border-brand-green/30" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-brand-green)_16%,transparent),transparent_44%),radial-gradient(ellipse_at_92%_100%,color-mix(in_srgb,var(--color-brand-orange)_10%,transparent),transparent_48%)]" />
         </div>
 
         <Container className="relative">
-          <header className="home-rise max-w-2xl">
-            <span
-              className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
-              aria-hidden="true"
-            >
+          <div className="mb-5 flex flex-wrap items-center gap-3 sm:mb-6">
+            <span className="inline-flex items-center gap-1.5 border border-brand-navy/15 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)] sm:text-[0.65rem]">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rotate-45 bg-brand-orange"
+              />
               {aboutPage.valuesStamp}
             </span>
-            <h2
-              id="values-heading"
-              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
-            >
-              {aboutPage.valuesTitle}
-            </h2>
-            <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
-              {aboutPage.valuesLede}
-            </p>
-          </header>
+            <span
+              aria-hidden="true"
+              className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
+            />
+          </div>
 
-          <ValuesList />
+          <div className="overflow-hidden border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]">
+            <div className="relative border-b border-brand-navy/10 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
+              />
+
+              <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <h2
+                  id="values-heading"
+                  className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05]"
+                >
+                  <span>{aboutPage.valuesTitleLead} </span>
+                  <span className="text-brand-orange">
+                    {aboutPage.valuesTitlePunch}
+                  </span>
+                </h2>
+                <span className="pb-1 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-navy/45 uppercase sm:text-[0.65rem]">
+                  Seven commitments
+                </span>
+              </div>
+
+              <p className="relative mt-3 max-w-xl border-l-2 border-brand-orange/70 pl-3.5 font-serif text-lg leading-snug text-brand-navy/80 sm:mt-4 sm:pl-4 sm:text-xl">
+                {aboutPage.valuesLede}
+              </p>
+            </div>
+
+            <ValuesList />
+          </div>
         </Container>
       </section>
 

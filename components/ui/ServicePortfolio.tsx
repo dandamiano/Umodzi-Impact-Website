@@ -30,8 +30,8 @@ export function ServicePortfolio({
       <ServicesHero photo={heroPhoto} support={supportPhoto} />
 
       <section
-        id="pathways"
-        aria-labelledby="services-pathways-heading"
+        id="offerings"
+        aria-labelledby="services-offerings-heading"
         className="relative z-0 -mt-px overflow-x-clip bg-paper pt-20 pb-14 sm:pt-24 sm:pb-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -50,7 +50,7 @@ export function ServicePortfolio({
               {servicesPage.pathwayStamp}
             </span>
             <h2
-              id="services-pathways-heading"
+              id="services-offerings-heading"
               className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl"
             >
               {servicesPage.pathwayTitle}

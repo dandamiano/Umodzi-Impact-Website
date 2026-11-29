@@ -7,7 +7,7 @@ export type NavItem = {
 export type ServiceOffering = {
   id: string;
   name: string;
-  /** Short bullets shown on the services pathways list. */
+  /** Short bullets shown on the services offerings list. */
   bullets?: readonly string[];
   needsConfirmation?: boolean;
 };

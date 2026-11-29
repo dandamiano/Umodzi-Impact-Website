@@ -48,7 +48,7 @@ export function ServiceIndex({
           <span aria-hidden="true" className="mx-2 text-brand-orange">
             ·
           </span>
-          <span className="tabular-nums text-brand-navy">{groups.length}</span> pathways
+          <span className="tabular-nums text-brand-navy">{groups.length}</span> areas
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <ButtonLink href={cta.href} variant="primary" size="large" className="group">

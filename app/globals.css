@@ -660,7 +660,7 @@
     display: flex;
     width: max-content;
     align-items: flex-end;
-    padding-block: 1.25rem 0.75rem;
+    padding-block: 1.35rem 0.85rem;
     animation: audience-marquee 48s linear infinite;
     will-change: transform;
   }
@@ -736,6 +736,39 @@
   .packages-reveal.is-visible .packages-runway-card {
     animation: packages-runway-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1)
       var(--runway-item-delay, 0ms) both;
+  }
+
+  /* Home photographs — field notes reveal */
+  .photos-reveal.is-enhanced:not(.is-visible) .photos-header,
+  .photos-reveal.is-enhanced:not(.is-visible) .photos-strip {
+    opacity: 0;
+  }
+
+  .photos-reveal.is-visible .photos-header {
+    animation: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .photos-reveal.is-visible .photos-strip {
+    animation: gallery-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+
+  /* Home toolkit — parts tray reveal */
+  .services-reveal.is-enhanced:not(.is-visible) .services-masthead,
+  .services-reveal.is-enhanced:not(.is-visible) .services-body {
+    opacity: 0;
+  }
+
+  .services-reveal.is-visible .services-masthead {
+    animation: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .services-reveal.is-visible .services-body {
+    animation: home-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .services-reveal.is-visible .services-piece {
+    animation: packages-runway-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--piece-delay, 0ms) both;
   }
 
   @keyframes packages-runway-rise {

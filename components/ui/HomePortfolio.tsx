@@ -6,18 +6,13 @@ import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
 import { HomePackagesTeaser } from "@/components/ui/HomePackagesTeaser";
 import { PhotographFeature } from "@/components/ui/PhotographFeature";
+import { HomeServicesPeek } from "@/components/ui/HomeServicesPeek";
 import { approachPillars } from "@/data/approach";
 import type { AudienceItem } from "@/data/audiences";
 import type { ServiceGroup } from "@/data/services";
 import { homePage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { FeaturedPhoto, GalleryItem, PackageOffering } from "@/types/content";
-
-const serviceBlurb: Record<string, string> = {
-  "design-facilitation": "Get people moving",
-  logistics: "Make the day run",
-  "brand-capture": "Leave with the proof",
-};
 
 type HomePortfolioProps = {
   heroPhoto?: GalleryItem;
@@ -323,95 +318,6 @@ function HomeHero({
               </div>
             </>
           ) : null}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function HomeServicesPeek({ groups }: { groups: readonly ServiceGroup[] }) {
-  return (
-    <section
-      aria-labelledby="services-heading"
-      className="relative isolate overflow-x-clip bg-wash-green py-14 sm:py-16 lg:py-20"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.16]" />
-        <span className="absolute top-16 right-[12%] size-2.5 rotate-12 bg-brand-orange/50" />
-      </div>
-
-      <Container className="relative">
-        <header className="home-rise max-w-2xl">
-          <span
-            className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
-            aria-hidden="true"
-          >
-            {homePage.servicesStamp}
-          </span>
-          <h2
-            id="services-heading"
-            className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl"
-          >
-            {homePage.servicesTitle}
-          </h2>
-          <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
-            {homePage.servicesLede}
-          </p>
-        </header>
-
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-5">
-          {groups.map((group, index) => (
-            <li
-              key={group.id}
-              className="home-rise"
-              style={{ animationDelay: `${80 + index * 70}ms` }}
-            >
-              <Link
-                href={`/services#${group.id}`}
-                className={cn(
-                  "group relative block h-full overflow-hidden bg-paper p-5 sm:p-6",
-                  "motion-safe:transition-transform motion-safe:duration-300",
-                  index % 2 === 0
-                    ? "-rotate-1 hover:rotate-0"
-                    : "rotate-1 hover:rotate-0",
-                )}
-              >
-                <span
-                  className={cn(
-                    "gallery-tape absolute -top-1 z-10 h-2.5 w-10",
-                    index % 2 === 0 ? "left-[20%] -rotate-6" : "right-[16%] rotate-6",
-                  )}
-                  aria-hidden="true"
-                />
-                <span
-                  className="absolute inset-x-0 top-0 h-1 bg-brand-orange"
-                  aria-hidden="true"
-                />
-                <p className="font-display text-xs tabular-nums text-brand-orange">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-2 font-display text-lg font-medium tracking-tight text-brand-navy group-hover:text-brand-teal sm:text-xl">
-                  {group.label}
-                </h3>
-                <p className="mt-2 text-sm text-brand-navy/65">
-                  {serviceBlurb[group.id] ??
-                    `${group.items.length} ${group.items.length === 1 ? "piece" : "pieces"}`}
-                </p>
-                <p className="mt-4 font-display text-xs text-brand-navy/45">
-                  <span className="tabular-nums text-brand-navy">
-                    {group.items.length}
-                  </span>{" "}
-                  {group.items.length === 1 ? "service" : "services"}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="home-rise mt-8">
-          <ButtonLink href="/services" variant="secondary" size="large">
-            {homePage.servicesAction}
-          </ButtonLink>
         </div>
       </Container>
     </section>

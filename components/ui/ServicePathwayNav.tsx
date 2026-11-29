@@ -53,7 +53,7 @@ export function ServicePathwayNav({ groups }: ServicePathwayNavProps) {
 
   return (
     <nav
-      aria-label="Service pathways"
+      aria-label="Service areas"
       className="home-rise mt-8"
       style={{ animationDelay: "80ms" }}
     >

@@ -201,10 +201,10 @@ export const servicesPage = {
   closingTitleLead: "Tell us what your team",
   closingTitlePunch: "needs.",
   closingLede:
-    "We'll shape a clear next step together — a full retreat, or the support that fits your brief.",
+    "We'll shape a clear next step together, from a full retreat to the support that fits your brief.",
   closingPhotoStamp: "Your programme starts here",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
-  closingSecondary: { href: "/packages", label: "Or view packages" },
+  closingPrimary: { href: "/contact", label: "Contact us →" },
+  closingSecondary: { href: "/packages", label: "See packages →" },
 } as const;
 
 export const packagesPage = {

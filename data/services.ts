@@ -161,5 +161,5 @@ export const servicesSupportPhoto: GalleryItem | undefined = galleryItems.find(
 );
 
 export const servicesClosingPhoto: GalleryItem | undefined =
-  galleryItems.find((photo) => photo.src === "/photos/IMG_9769.jpg") ??
+  galleryItems.find((photo) => photo.src === "/photos/IMG_9447.jpg") ??
   servicesHeroPhoto;

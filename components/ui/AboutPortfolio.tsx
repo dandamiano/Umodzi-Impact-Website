@@ -5,6 +5,7 @@ import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
 import { MissionVision } from "@/components/ui/MissionVision";
 import { ValuesList } from "@/components/ui/ValuesList";
+import { AboutTeamShowcase } from "@/components/ui/AboutTeamShowcase";
 import { approachPillars } from "@/data/approach";
 import { aboutPage, site } from "@/lib/constants";
 import type { GalleryItem } from "@/types/content";
@@ -30,6 +31,8 @@ export function AboutPortfolio({
         mission={site.mission}
         vision={site.vision}
       />
+
+      <AboutTeamShowcase />
 
       <section
         id="values"

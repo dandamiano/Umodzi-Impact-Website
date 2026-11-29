@@ -1,4 +1,4 @@
-import type { FeaturedPhoto, GalleryItem } from "@/types/content";
+import type { FeaturedPhoto, GalleryItem, TeamHighlight } from "@/types/content";
 
 /**
  * Web-sized photographs from public/photos.
@@ -658,6 +658,46 @@ export const aboutSupportPhoto = galleryItems.find(
 export const aboutClosingPhoto =
   galleryItems.find((item) => item.src === "/photos/IMG_9447.jpg") ??
   aboutHeroPhoto;
+
+function teamHighlightFrom(
+  id: string,
+  src: string,
+  name: string,
+  role: string,
+  statement: string,
+  quote: string,
+): TeamHighlight | undefined {
+  const photo = galleryItems.find((item) => item.src === src);
+  if (!photo) return undefined;
+  return { id, name, role, statement, quote, photo };
+}
+
+export const aboutTeamHighlights = [
+  teamHighlightFrom(
+    "lead-facilitator",
+    "/photos/IMG_9748.jpg",
+    "Lead facilitator",
+    "Programme design and facilitation",
+    "I show up to create spaces where teams listen better, communicate clearly, and turn shared goals into practical action.",
+    "Strong teams are built in small moments of trust.",
+  ),
+  teamHighlightFrom(
+    "culture-coach",
+    "/photos/IMG_9750.jpg",
+    "Culture coach",
+    "Reflection and team dynamics",
+    "I help groups slow down, notice what is working, and build habits that keep collaboration strong after the session ends.",
+    "Connection is the work, not a side activity.",
+  ),
+  teamHighlightFrom(
+    "field-coordinator",
+    "/photos/IMG_9751.jpg",
+    "Field coordinator",
+    "Session flow and participant support",
+    "I focus on the participant experience so every activity feels welcoming, energising, and tailored to the people in the room.",
+    "People do their best work when they feel seen.",
+  ),
+].filter((item): item is TeamHighlight => Boolean(item));
 
 /** Edge-to-edge scrapbook strip on the gallery hero. */
 export const galleryHeroCollage = [

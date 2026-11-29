@@ -191,6 +191,16 @@
   }
 }
 
+@keyframes team-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes home-settle {
   from {
     transform: scale(1.08);

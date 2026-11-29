@@ -79,3 +79,12 @@ export type GalleryItem = {
 export type FeaturedPhoto = GalleryItem & {
   caption: string;
 };
+
+export type TeamHighlight = {
+  id: string;
+  name: string;
+  role: string;
+  statement: string;
+  quote: string;
+  photo: GalleryItem;
+};

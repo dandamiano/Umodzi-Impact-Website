@@ -116,7 +116,14 @@ export const aboutPage = {
   heroSecondary: { href: "/contact", label: "Talk to us →" },
   purposeStamp: "Purpose and ambition",
   purposeTitle: "Why we show up.",
-  purposeLede: "Clear commitments, kept short so the work stays front and centre.",
+  purposeTitleLead: "Why we",
+  purposeTitlePunch: "show up.",
+  purposeLede:
+    "More than games: we design team-building experiences that grow connection, communication, collaboration, and trust.",
+  teamStamp: "The crew",
+  teamTitle: "The people behind Umodzi Impact.",
+  teamLede:
+    "Every session is shaped by people who care deeply about connection, trust, collaboration, and growth.",
   missionStamp: "Mission",
   visionStamp: "Vision",
   valuesStamp: "Our values",

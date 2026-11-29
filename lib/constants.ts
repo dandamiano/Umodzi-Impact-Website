@@ -188,6 +188,8 @@ export const servicesPage = {
   heroSecondary: { href: "/contact", label: "Contact us →" },
   pathwayStamp: "How we help",
   pathwayTitle: "Three areas. One conversation.",
+  pathwayTitleLead: "Three areas.",
+  pathwayTitlePunch: "One conversation.",
   pathwayLede:
     "Design and facilitation, logistics, and brand and capture. We recommend what fits after we talk.",
   bridgeStamp: "Ready-made?",

@@ -2,113 +2,94 @@ import { galleryItems } from "@/data/gallery";
 import type { GalleryItem, ServiceOffering } from "@/types/content";
 
 /**
- * Proposed services from the implementation guide.
+ * Proposed services from the client brief.
  * needsConfirmation is internal. Do not show that flag to visitors.
- * Bullets are high-level browsing summaries, not confirmed detailed scopes.
+ * Each offering keeps one short explanation for compact browsing.
  */
 export const services: readonly ServiceOffering[] = [
   {
     id: "team-building",
     name: "Team Building and Facilitation",
     bullets: [
-      "Interactive activities that build trust and communication",
-      "Facilitated sessions shaped around your goals",
-      "Works for schools, organisations, and mixed groups",
+      "Engaging activities that strengthen communication, trust, collaboration, leadership, and team cohesion.",
     ],
   },
   {
     id: "retreat-planning",
     name: "Team Retreat Planning and Coordination",
     bullets: [
-      "End-to-end planning for half-day or multi-day programmes",
-      "Clear timelines, roles, and on-the-day coordination",
-      "Designed so your team can focus on the experience",
+      "End-to-end retreat coordination, from programme design and scheduling to on-the-day support.",
     ],
   },
   {
     id: "venue-sourcing",
     name: "Venue Sourcing and Booking",
     bullets: [
-      "Shortlist venues that fit group size and goals",
-      "Support with booking and practical site checks",
-      "Indoor, outdoor, and hybrid options",
+      "Find and secure venues that fit your team size, budget, location, and experience goals.",
     ],
   },
   {
     id: "transport",
     name: "Transport Coordination",
     bullets: [
-      "Movement plans for participants and facilitators",
-      "Timing aligned with the programme schedule",
-      "Useful for off-site and multi-location days",
+      "Smooth participant transfers to and from team-building and retreat venues.",
     ],
   },
   {
     id: "catering",
     name: "Catering and Refreshments",
     bullets: [
-      "Meals and breaks planned around the day flow",
-      "Options for dietary needs where available",
-      "Keeps energy up without slowing the programme",
+      "Meals, snacks, and refreshments planned around your programme, budget, and dietary needs.",
     ],
   },
   {
     id: "event-branding",
     name: "Event Branding and Setup",
     bullets: [
-      "Simple on-site branding that fits your organisation",
-      "Setup support for welcome, activity, and gathering spaces",
-      "Helps the day feel intentional from the first moment",
+      "Banners, signage, and branded spaces that make the day feel professional and memorable.",
     ],
   },
   {
     id: "merchandise",
     name: "Team T-Shirts and Merchandise",
     bullets: [
-      "Coordinated apparel or takeaways for the group",
-      "Useful for retreats, launches, and shared identity",
-      "Ordered and delivered to match your timeline",
+      "Custom team apparel and merchandise that build identity and lasting memories.",
     ],
   },
   {
     id: "photography",
     name: "Photography and Event Documentation",
     bullets: [
-      "Photo coverage of key moments through the day",
-      "Useful for internal sharing and future storytelling",
-      "Capture without interrupting the experience",
+      "Professional photography of key moments so teams can keep and share the experience.",
     ],
   },
   {
     id: "team-dynamics",
     name: "Team Dynamics Assessment",
     bullets: [
-      "Observe how the team communicates and collaborates",
-      "Light-touch insights to guide facilitation",
-      "Helps you leave with clearer next steps",
+      "Assessments that reveal strengths, working styles, communication patterns, and growth areas.",
     ],
   },
   {
     id: "strategy",
     name: "Strategy and Action Planning",
     needsConfirmation: true,
+    bullets: [
+      "Sessions that align teams around shared goals, challenges, strategies, and clear action plans.",
+    ],
   },
   {
     id: "leadership-retreats",
     name: "Leadership and Executive Retreats",
     bullets: [
-      "Focused time for leadership teams and executives",
-      "Balance reflection, decision-making, and connection",
-      "Customised to seniority, culture, and outcomes",
+      "Custom retreats for leadership teams seeking strategic alignment, development, and stronger performance.",
     ],
   },
   {
     id: "customised-experiences",
     name: "Customised Team Experiences",
     bullets: [
-      "Built around your people, place, and purpose",
-      "Flexible mix of facilitation, logistics, and capture",
-      "Ideal when a standard package is not quite right",
+      "Tailor-made experiences shaped around your objectives, team size, budget, and location.",
     ],
   },
 ];

@@ -52,59 +52,29 @@ export function ServicePathwayNav({ groups }: ServicePathwayNavProps) {
   }, [groups]);
 
   return (
-    <nav
-      aria-label="Service areas"
-      className="home-rise mt-8"
-      style={{ animationDelay: "80ms" }}
-    >
-      <ol className="flex items-center gap-x-2 gap-y-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
+    <nav aria-label="Service areas" className="mt-5 sm:mt-6">
+      <ol className="flex flex-wrap gap-2.5">
         {groups.map((group, index) => {
           const isActive = activeId === group.id;
 
           return (
-            <li
-              key={group.id}
-              className="flex shrink-0 snap-start items-center gap-2 sm:gap-3"
-            >
+            <li key={group.id}>
               <a
                 href={`#${group.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group inline-flex items-center gap-2 outline-offset-4 motion-safe:transition-colors",
-                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-teal",
-                  isActive ? "text-brand-teal" : "text-brand-navy",
+                  "inline-flex items-center gap-2 border px-3 py-1.5 font-display text-[0.72rem] font-semibold tracking-[0.08em] uppercase outline-offset-4 motion-safe:transition-colors",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange",
+                  isActive
+                    ? "border-brand-navy bg-brand-navy text-brand-orange"
+                    : "border-brand-navy/15 bg-paper text-brand-navy hover:border-brand-orange/55",
                 )}
               >
-                <span
-                  className={cn(
-                    "gallery-stamp flex size-9 items-center justify-center border font-display text-[0.65rem] font-semibold tracking-[0.12em] motion-safe:transition-colors motion-safe:duration-300",
-                    isActive
-                      ? "border-brand-teal bg-brand-teal text-white shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand-teal)_18%,transparent)]"
-                      : "border-brand-navy/25 bg-paper text-brand-navy group-hover:border-brand-teal group-hover:text-brand-teal",
-                  )}
-                >
+                <span className="tabular-nums opacity-70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-sm font-medium tracking-tight group-hover:text-brand-teal">
-                  {group.label}
-                </span>
+                <span>{group.label}</span>
               </a>
-              {index < groups.length - 1 ? (
-                <span
-                  className="relative flex w-6 shrink-0 items-center sm:w-8"
-                  aria-hidden="true"
-                >
-                  <span
-                    className={cn(
-                      "h-px w-full border-t border-dashed motion-safe:transition-colors",
-                      isActive
-                        ? "border-brand-teal/55"
-                        : "border-brand-orange/45",
-                    )}
-                  />
-                  <span className="absolute right-0 size-1.5 rotate-45 bg-brand-orange/70" />
-                </span>
-              ) : null}
             </li>
           );
         })}

@@ -183,9 +183,9 @@ export const servicesPage = {
   title: "Services",
   headlineLead: "We'll shape the day",
   headlinePunch: "with you.",
-  lede: "Facilitation, logistics, and capture — tailored once we understand your team, goals, and context.",
+  lede: "We design and coordinate meaningful team experiences that strengthen relationships, collaboration, leadership, and lasting impact.",
   heroPrimary: { href: "#offerings", label: "See what we offer →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  heroSecondary: { href: "/contact", label: "Contact us →" },
   pathwayStamp: "How we help",
   pathwayTitle: "Three areas. One conversation.",
   pathwayLede:

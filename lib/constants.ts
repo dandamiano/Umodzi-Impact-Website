@@ -72,19 +72,14 @@ export const homePage = {
   servicesLede:
     "See the kinds of support we offer, then tell us what your group needs.",
   servicesAction: "See our services →",
-  approachStamp: "How we work",
-  approachTitle: "More than games. Experiences with purpose.",
-  approachLede:
-    "Connection, collaboration, fun, reflection, and purposeful learning woven into every experience.",
-  approachAction: { href: "/about", label: "Who we are →" },
-  closingStamp: "Your turn",
+  closingStamp: "About us",
   closingTitleLead: "Bring this energy",
   closingTitlePunch: "to your team.",
   closingLede:
-    "Tell us your group size and goals. We'll shape a day that feels this alive.",
+    "Meet the people behind the days, and how we show up for every group.",
   closingPhotoStamp: "Next up: you",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
-  closingSecondary: { href: "/packages", label: "Or view packages" },
+  closingPrimary: { href: "/about", label: "Who we are →" },
+  closingSecondary: { href: "/contact", label: "Talk to us →" },
 } as const;
 
 export const galleryPage = {
@@ -130,7 +125,7 @@ export const aboutPage = {
   approachTitle: "More than games. Experiences with purpose.",
   approachLede:
     "Connection, collaboration, fun, reflection, and purposeful learning woven into every experience.",
-  approachAction: "See the approach on Home →",
+  approachAction: { href: "/contact", label: "Start a brief →" },
   approachSecondary: "Or view real days",
   closingStamp: "Work with us",
   closingTitleLead: "Ready to shape a day",

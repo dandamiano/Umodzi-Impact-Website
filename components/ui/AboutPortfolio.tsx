@@ -275,10 +275,10 @@ function AboutApproachBridge() {
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
-              href="/#approach-heading"
+              href={aboutPage.approachAction.href}
               className="font-display text-sm font-medium text-brand-navy underline decoration-brand-orange/70 underline-offset-4 motion-safe:transition-colors hover:text-brand-teal"
             >
-              {aboutPage.approachAction}
+              {aboutPage.approachAction.label}
             </Link>
             <Link
               href="/experiences"

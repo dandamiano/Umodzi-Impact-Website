@@ -210,13 +210,13 @@ export const servicesPage = {
 export const packagesPage = {
   brandLabel: "Umodzi Impact",
   stamp: "Pick your depth",
-  photoStamp: "Four steps. One pathway.",
+  photoStamp: "Four depths",
   title: "Packages",
   headlineLead: "From a short session",
   headlinePunch: "to a full retreat.",
-  lede: "Four experiences on one pathway, from a quick connect to a customised leadership day.",
-  heroPrimary: { href: "#pathway", label: "See the pathway →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  lede: "Choose how deep the day goes, from a short session to a full leadership retreat.",
+  heroPrimary: { href: "#pathway", label: "Explore packages →" },
+  heroSecondary: { href: "/contact", label: "Contact us →" },
   pathwayStamp: "The trail",
   pathwayTitle: "Choose how deep you go.",
   pathwayLede:

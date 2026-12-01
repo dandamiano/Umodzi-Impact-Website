@@ -15,7 +15,11 @@ export type CaseStudy = {
   location: string;
   participants: string;
   themes: readonly string[];
-  feedback?: string;
+  /** Approved client quote only — do not invent testimonials. */
+  testimonial?: {
+    quote: string;
+    attribution: string;
+  };
   /** Lead + support photographs for the editorial presentation. */
   photos?: {
     lead: GalleryItem;
@@ -81,8 +85,11 @@ const caseStudies: readonly CaseStudy[] = [
       "Reflection",
       "Alignment",
     ],
-    feedback:
-      "12 respondents rated the overall experience Excellent or Good, and 11 indicated they would recommend Umodzi.",
+    testimonial: {
+      quote:
+        "Most of the team rated the experience Excellent or Good, and nearly everyone said they would recommend Umodzi.",
+      attribution: "Lessons in Conservation",
+    },
     photos: resolvePhotos("/photos/IMG_9765.jpg", [
       "/photos/IMG_9666.jpg",
       "/photos/IMG_9667.jpg",
@@ -98,7 +105,7 @@ export const experiencesHeroPhoto: GalleryItem | undefined = photo(
 );
 
 export const experiencesSupportPhoto: GalleryItem | undefined = photo(
-  "/photos/IMG_9460.jpg",
+  "/photos/IMG_9479.jpg",
 );
 
 export const experiencesBackgroundPhoto: GalleryItem | undefined = photo(

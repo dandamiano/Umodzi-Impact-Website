@@ -24,6 +24,7 @@ export const packages: readonly PackageOffering[] = [
     ],
     tier: "light",
     enquiryLabel: "Enquire about Connect",
+    photo: galleryItems.find((photo) => photo.src === "/photos/IMG_2510.jpg"),
     pricing: {
       approved: false,
       perPerson: "MWK 10,000",
@@ -50,6 +51,7 @@ export const packages: readonly PackageOffering[] = [
     ],
     tier: "standard",
     enquiryLabel: "Enquire about Collaborate",
+    photo: galleryItems.find((photo) => photo.src === "/photos/IMG_2545.jpg"),
     pricing: {
       approved: false,
       perPerson: "MWK 30,000",
@@ -77,8 +79,8 @@ export const packages: readonly PackageOffering[] = [
       "A final report",
     ],
     tier: "featured",
-    badge: "Most immersive",
     enquiryLabel: "Plan Transform",
+    photo: galleryItems.find((photo) => photo.src === "/photos/IMG_9289.jpg"),
     pricing: {
       approved: false,
       perPerson: "MWK 50,000",
@@ -104,6 +106,7 @@ export const packages: readonly PackageOffering[] = [
     ],
     tier: "executive",
     enquiryLabel: "Book a forum",
+    photo: galleryItems.find((photo) => photo.src === "/photos/IMG_9645.jpg"),
     pricing: {
       approved: false,
       starting: "MWK 2,500,000",

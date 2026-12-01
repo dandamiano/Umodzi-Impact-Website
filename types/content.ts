@@ -43,6 +43,7 @@ export type PackageOffering = {
   tier: PackageTier;
   badge?: string;
   enquiryLabel: string;
+  photo?: GalleryItem;
 };
 
 export type Value = {

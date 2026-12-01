@@ -9,7 +9,7 @@ import type { GalleryItem, PackageOffering } from "@/types/content";
 
 type PackagePortfolioProps = {
   items: readonly PackageOffering[];
-  enquiryHref: string;
+  enquiryHref?: string;
   heroPhoto?: GalleryItem;
   supportPhoto?: GalleryItem;
   closingPhoto?: GalleryItem;
@@ -17,7 +17,6 @@ type PackagePortfolioProps = {
 
 export function PackagePortfolio({
   items,
-  enquiryHref,
   heroPhoto,
   supportPhoto,
   closingPhoto,
@@ -29,41 +28,55 @@ export function PackagePortfolio({
       <section
         id="pathway"
         aria-labelledby="packages-pathway-heading"
-        className="relative z-0 overflow-x-clip bg-paper py-12 sm:py-14 lg:py-16"
+        className="relative z-0 overflow-x-clip bg-mist py-12 sm:py-14 lg:py-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="home-dots absolute inset-0 opacity-[0.14]" />
-          <span className="absolute top-16 right-[12%] size-2.5 rotate-12 bg-brand-orange/55" />
-          <span className="absolute bottom-28 left-[8%] size-8 -rotate-6 rounded-full border border-brand-teal/20" />
-          <span className="absolute top-[40%] left-[6%] hidden size-2 rounded-full bg-brand-green/35 sm:block" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-brand-orange)_12%,transparent),transparent_44%),radial-gradient(ellipse_at_92%_100%,color-mix(in_srgb,var(--color-brand-teal)_10%,transparent),transparent_48%)]" />
         </div>
 
         <Container className="relative">
-          <header className="home-rise max-w-2xl">
-            <span
-              className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
-              aria-hidden="true"
-            >
+          <div className="mb-5 flex flex-wrap items-center gap-3 sm:mb-6">
+            <span className="inline-flex items-center gap-1.5 border border-brand-navy/15 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)] sm:text-[0.65rem]">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rotate-45 bg-brand-orange"
+              />
               {packagesPage.pathwayStamp}
             </span>
-            <h2
-              id="packages-pathway-heading"
-              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl"
-            >
-              {packagesPage.pathwayTitle}
-            </h2>
-            <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
-              {packagesPage.pathwayLede}
-            </p>
-          </header>
-
-          <div className="home-rise mt-8" style={{ animationDelay: "80ms" }}>
-            <PackageList
-              items={items}
-              enquiryHref={enquiryHref}
-              heading="h3"
-              showPathway
+            <span
+              aria-hidden="true"
+              className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
             />
+            <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/35 uppercase">
+              Four depths
+            </span>
+          </div>
+
+          <div className="overflow-hidden border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]">
+            <div className="relative border-b border-brand-navy/10 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
+              />
+
+              <h2
+                id="packages-pathway-heading"
+                className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05]"
+              >
+                <span>{packagesPage.pathwayTitleLead} </span>
+                <span className="text-brand-orange">
+                  {packagesPage.pathwayTitlePunch}
+                </span>
+              </h2>
+
+              <p className="relative mt-3 max-w-2xl font-serif text-lg leading-snug text-brand-navy/80 sm:mt-4 sm:text-xl">
+                {packagesPage.pathwayLede}
+              </p>
+            </div>
+
+            <div className="px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+              <PackageList items={items} />
+            </div>
           </div>
         </Container>
       </section>

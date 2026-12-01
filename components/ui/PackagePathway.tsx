@@ -63,67 +63,29 @@ export function PackagePathway({
   }, [items, trackActive]);
 
   return (
-    <nav aria-label="Package pathway" className={cn("mt-8", className)}>
-      <ol className="package-pathway-rail flex items-center gap-x-2 gap-y-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
-        {items.map((item, index) => {
+    <nav aria-label="Package depths" className={cn(className)}>
+      <ol className="flex flex-wrap gap-2.5">
+        {items.map((item) => {
           const isActive = trackActive && activeId === item.id;
-          const isFeatured = item.tier === "featured";
-          const isExecutive = item.tier === "executive";
 
           return (
-            <li
-              key={item.id}
-              className="flex shrink-0 snap-start items-center gap-2 sm:gap-3"
-            >
+            <li key={item.id}>
               <Link
                 href={basePath ? `${basePath}#${item.id}` : `#${item.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group inline-flex items-center gap-2 outline-offset-4 motion-safe:transition-colors",
-                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-teal",
-                  isActive && "text-brand-teal",
-                  !isActive && isFeatured && "text-brand-teal",
-                  !isActive && isExecutive && "text-brand-navy",
+                  "inline-flex items-center gap-2 border px-3 py-1.5 font-display text-[0.72rem] font-semibold tracking-[0.08em] uppercase outline-offset-4 motion-safe:transition-colors",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange",
+                  isActive
+                    ? "border-brand-navy bg-brand-navy text-brand-orange"
+                    : "border-brand-navy/15 bg-paper text-brand-navy hover:border-brand-orange/55",
                 )}
               >
-                <span
-                  className={cn(
-                    "gallery-stamp flex size-9 items-center justify-center border font-display text-[0.65rem] font-semibold tracking-[0.12em] motion-safe:transition-colors motion-safe:duration-300",
-                    isActive
-                      ? "border-brand-teal bg-brand-teal text-white shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-brand-teal)_18%,transparent)]"
-                      : trackActive && isFeatured
-                        ? "border-brand-orange/70 bg-wash-orange text-brand-orange"
-                        : trackActive && isExecutive
-                          ? "border-brand-orange bg-brand-orange text-brand-navy"
-                          : isFeatured
-                            ? "border-brand-orange/70 bg-wash-orange text-brand-orange"
-                            : isExecutive
-                              ? "border-brand-orange bg-brand-orange text-brand-navy"
-                              : "border-brand-navy/25 bg-paper text-brand-navy group-hover:border-brand-teal group-hover:text-brand-teal",
-                  )}
-                >
+                <span className="tabular-nums opacity-70">
                   {String(item.step).padStart(2, "0")}
                 </span>
-                <span className="font-display text-sm font-medium tracking-tight group-hover:text-brand-teal">
-                  {item.name}
-                </span>
+                <span>{item.name}</span>
               </Link>
-              {index < items.length - 1 ? (
-                <span
-                  className="relative flex w-6 shrink-0 items-center sm:w-8"
-                  aria-hidden="true"
-                >
-                  <span
-                    className={cn(
-                      "h-px w-full border-t border-dashed motion-safe:transition-colors",
-                      isActive
-                        ? "border-brand-teal/55"
-                        : "border-brand-orange/45",
-                    )}
-                  />
-                  <span className="absolute right-0 size-1.5 rotate-45 bg-brand-orange/70" />
-                </span>
-              ) : null}
             </li>
           );
         })}

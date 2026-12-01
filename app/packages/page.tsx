@@ -7,19 +7,17 @@ import {
   packagesSupportPhoto,
 } from "@/data/packages";
 import { packagesPage } from "@/lib/constants";
-import { enquiryLink } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
   title: packagesPage.title,
   description:
-    "Connect, Collaborate, Transform, and the Executive Leadership Forum. Four experiences on one pathway.",
+    "Connect, Collaborate, Transform, and the Executive Leadership Forum. Four package depths from a short session to a full retreat.",
 };
 
 export default function PackagesPage() {
   return (
     <PackagePortfolio
       items={packages}
-      enquiryHref={enquiryLink.href}
       heroPhoto={packagesBackgroundPhoto}
       supportPhoto={packagesSupportPhoto}
       closingPhoto={packagesClosingPhoto}

@@ -82,7 +82,7 @@ export function HomeServicesPeek({ groups }: HomeServicesPeekProps) {
               <div className="min-w-0 max-w-2xl">
                 <h2
                   id="services-heading"
-                  className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05] lg:whitespace-nowrap"
+                  className="font-billboard text-[clamp(1.5rem,3.3vw,2.25rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05] lg:whitespace-nowrap"
                 >
                   <span>{homePage.servicesTitleLead} </span>
                   <span className="text-brand-orange">

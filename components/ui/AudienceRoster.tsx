@@ -90,7 +90,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
 
                 <h2
                   id={titleId}
-                  className="font-billboard relative text-[clamp(2.35rem,5.8vw,4.1rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase"
+                  className="font-billboard relative text-[clamp(1.55rem,3.4vw,2.35rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase"
                 >
                   <span
                     aria-hidden="true"

@@ -69,6 +69,10 @@ export function HomePortfolio({
   );
 }
 
+/**
+ * Home hero — orange energy ground + plate composition.
+ * Quote-paper keeps the scrapbook subtitle; billboard + photo panel match the redesign.
+ */
 function HomeHero({
   photo,
   support,
@@ -78,8 +82,10 @@ function HomeHero({
   support?: GalleryItem;
   accent?: GalleryItem;
 }) {
+  const sidePhoto = support ?? accent;
+
   return (
-    <section className="motion-enter relative z-20 isolate overflow-visible bg-brand-orange text-white">
+    <section className="motion-enter relative isolate overflow-visible bg-brand-orange text-brand-navy">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -88,231 +94,177 @@ function HomeHero({
         <HeroDecor tone="energy" />
       </div>
 
-      <Container className="relative z-40 pt-12 pb-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14">
-        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-[minmax(0,1.05fr)_minmax(14rem,1fr)] sm:items-center sm:gap-6 lg:gap-10">
-          <header className="home-rise relative order-1 min-w-0 sm:pt-2 lg:pt-3">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {homePage.heroTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="gallery-stamp relative -rotate-[4deg] border border-white/55 bg-white/15 px-2.5 py-1.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-[2px] sm:text-[0.65rem] sm:tracking-[0.16em]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+      <Container className="relative py-12 sm:py-14 lg:py-16">
+        <div className="mb-5 flex flex-wrap items-center gap-3 sm:mb-6 lg:mb-7">
+          <span className="inline-flex items-center gap-1.5 border border-brand-navy/20 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-navy)_35%,transparent)] sm:text-[0.65rem]">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rotate-45 bg-brand-orange"
+            />
+            {homePage.stamp}
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-px flex-1 bg-brand-navy/20 sm:block"
+          />
+          <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/55 uppercase">
+            {homePage.metaLabel}
+          </span>
+        </div>
 
-            <h1 className="mt-4 max-w-xl font-display text-4xl font-medium tracking-tight text-white sm:mt-5 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
-              <span className="block text-white">{homePage.headlineLead}</span>
-              <span className="gallery-punch relative mt-2 inline-block -rotate-2 font-medium text-brand-navy sm:mt-2.5">
-                {homePage.headlinePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-3 w-full text-brand-navy sm:h-4"
-                  viewBox="0 0 220 12"
-                  fill="none"
+        <div className="relative lg:pr-8">
+          <div className="overflow-hidden border border-brand-navy/15 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent)]">
+            <div className="grid lg:grid-cols-[minmax(0,1.08fr)_minmax(17rem,0.92fr)] lg:items-stretch">
+              <header className="home-rise relative flex min-w-0 flex-col justify-center px-5 py-6 sm:px-7 sm:py-7 lg:px-8 lg:py-9">
+                <div
                   aria-hidden="true"
-                >
-                  <path
-                    d="M1 8c16-5 32 4 50-1 20-6 38 5 58 0 18-4 34-2 52 2 16 3 30-2 44-1"
-                    stroke="currentColor"
-                    strokeWidth="2.75"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <div className="quote-paper relative mt-8 max-w-xl rotate-[-1.25deg] px-7 py-5 sm:mt-9 sm:px-8">
-              {/* Soft dashed stamp edge — creative, not a heavy border */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-1 border border-dashed border-brand-navy/20"
-              />
-              {/* Tiny corner pin */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-1.5 right-[18%] z-20 size-2.5 rounded-full border border-brand-navy/30 bg-brand-orange"
-              />
-              {/* Folded dog-ear */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 right-0 z-10 border-t-[14px] border-l-[14px] border-t-wash-orange border-l-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-2 left-4 font-display text-3xl leading-none text-brand-orange/75 sm:left-5 sm:text-4xl"
-              >
-                “
-              </span>
-              <p className="relative z-10 pl-3 font-serif text-base leading-snug text-brand-navy sm:pl-4 sm:text-lg">
-                {homePage.lede}
-              </p>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 bottom-1.5 z-10 font-display text-3xl leading-none text-brand-orange/75 sm:right-4 sm:text-4xl"
-              >
-                ”
-              </span>
-              {/* Hand scribble tick under the scrap */}
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 left-6 h-3 w-20 text-brand-navy/35"
-                viewBox="0 0 80 12"
-                fill="none"
-              >
-                <path
-                  d="M2 7c12-3 22 2 34-1 10-2 18 3 28 1 5-1 10-2 14-1"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
+                  className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
                 />
-              </svg>
-            </div>
 
-            <div className="mt-7 flex flex-nowrap items-center gap-3 sm:mt-8 sm:gap-4">
-              <ButtonLink
-                href={homePage.heroPrimary.href}
-                variant="inverse"
-                size="large"
-                className="shrink-0 border-2 border-brand-navy bg-paper px-3.5 text-sm text-brand-navy [filter:drop-shadow(3px_4px_0_color-mix(in_srgb,var(--color-brand-navy)_32%,transparent))] hover:-translate-y-0.5 hover:bg-brand-navy hover:text-white hover:[filter:drop-shadow(4px_5px_0_rgb(255_255_255/0.5))] sm:px-6 sm:text-base"
-              >
-                {homePage.heroPrimary.label}
-              </ButtonLink>
-              <ButtonLink
-                href={homePage.heroSecondary.href}
-                variant="secondary"
-                size="large"
-                className="shrink whitespace-nowrap border-2 border-white/60 bg-white/20 px-3.5 text-sm text-brand-navy backdrop-blur-md [filter:drop-shadow(3px_4px_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent))] hover:-translate-y-0.5 hover:border-white hover:bg-paper/90 sm:px-6 sm:text-base"
-              >
-                {homePage.heroSecondary.label}
-              </ButtonLink>
-            </div>
-          </header>
-
-          {photo ? (
-            <>
-              {/* Mobile: open scrapbook fan — left photos fully readable */}
-              <div
-                aria-hidden="true"
-                className="gallery-rise relative order-2 mx-auto flex w-full max-w-[22rem] items-end justify-center pb-1 sm:hidden"
-              >
-                {accent ? (
-                  <div className="relative z-[1] -mr-6 mb-3 w-[38%] -rotate-[12deg]">
-                    <div className="gallery-polaroid border border-white/70 bg-paper p-1 pb-3 shadow-[0_12px_24px_rgb(0_0_0/0.28)]">
-                      <div className="overflow-hidden bg-mist">
-                        <GalleryImage
-                          image={accent}
-                          decorative
-                          priority
-                          sizes="120px"
-                          className="aspect-[4/5] h-auto w-full object-cover object-[center_15%]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
-
-                <div className="relative z-[3] w-[52%] rotate-[-3deg]">
-                  <span className="gallery-stamp absolute -top-3 left-1/2 z-10 -translate-x-1/2 rotate-[-8deg] border border-brand-orange bg-brand-navy px-2 py-0.5 font-display text-[0.5rem] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                    {homePage.photoStamp}
+                <h1 className="font-billboard text-[clamp(1.65rem,3.6vw,2.65rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase leading-[1.05]">
+                  <span className="block">{homePage.headlineLead}</span>
+                  <span className="mt-1 block text-brand-orange">
+                    {homePage.headlinePunch}
                   </span>
-                  <div className="gallery-polaroid border border-white/90 bg-paper p-1.5 pb-4 shadow-[0_18px_36px_rgb(0_0_0/0.4)]">
-                    <span className="gallery-tape absolute -top-1 left-[18%] z-10 -rotate-8 scale-75" />
-                    <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-                      <GalleryImage
-                        image={photo}
-                        decorative
-                        priority
-                        sizes="180px"
-                        className="aspect-[4/5] h-auto w-full object-cover object-[center_25%]"
-                      />
-                    </div>
-                  </div>
+                </h1>
+
+                <div className="quote-paper relative mt-5 max-w-xl rotate-[-1.25deg] px-6 py-4 sm:mt-6 sm:px-7 sm:py-5">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1 border border-dashed border-brand-navy/20"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-1.5 right-[18%] z-20 size-2.5 rounded-full border border-brand-navy/30 bg-brand-orange"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 right-0 z-10 border-t-[14px] border-l-[14px] border-t-wash-orange border-l-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 left-4 font-display text-3xl leading-none text-brand-orange/75 sm:left-5 sm:text-4xl"
+                  >
+                    “
+                  </span>
+                  <p className="relative z-10 pl-3 font-serif text-base leading-snug text-brand-navy sm:pl-4 sm:text-lg">
+                    {homePage.lede}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-1.5 z-10 font-display text-3xl leading-none text-brand-orange/75 sm:right-4 sm:text-4xl"
+                  >
+                    ”
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-2 left-6 h-3 w-20 text-brand-navy/35"
+                    viewBox="0 0 80 12"
+                    fill="none"
+                  >
+                    <path
+                      d="M2 7c12-3 22 2 34-1 10-2 18 3 28 1 5-1 10-2 14-1"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </div>
 
-                {support ? (
-                  <div className="relative z-[2] -ml-6 mb-2 w-[36%] rotate-[10deg]">
-                    <div className="gallery-polaroid border border-white/80 bg-paper p-1 pb-3 shadow-[0_12px_24px_rgb(0_0_0/0.3)]">
-                      <div className="overflow-hidden bg-mist">
-                        <GalleryImage
-                          image={support}
-                          decorative
-                          sizes="120px"
-                          className="aspect-[4/5] h-auto w-full object-cover object-[center_18%]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-
-              {/* Desktop: layered stack with left photos pulled outward */}
-              <div
-                aria-hidden="true"
-                className="gallery-rise relative order-2 mx-auto mb-[-1rem] hidden h-[23rem] w-[21rem] sm:block sm:justify-self-center lg:mb-[-1.15rem] lg:h-[25rem] lg:w-[23rem]"
-              >
-                {accent ? (
-                  <div className="absolute top-3 left-[-1.25rem] z-[5] w-[48%] -rotate-[14deg] lg:left-[-1.75rem]">
-                    <div className="gallery-polaroid border border-white/50 bg-paper p-1.5 pb-4 shadow-[0_14px_28px_rgb(0_0_0/0.35)] sm:p-2 sm:pb-5">
-                      <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-8 scale-75" />
-                      <div className="overflow-hidden bg-mist">
-                        <GalleryImage
-                          image={accent}
-                          decorative
-                          priority
-                          sizes="140px"
-                          className="aspect-[4/5] h-auto w-full object-cover object-[center_15%]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
-
-                <div className="absolute top-4 right-0 z-10 w-[68%] rotate-[-4deg]">
-                  <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-brand-orange)_48%,transparent),transparent_70%)]" />
-                  <div className="absolute inset-2 translate-x-2.5 translate-y-2.5 rotate-[5deg] bg-wash-orange/75" />
-
-                  <span className="gallery-stamp absolute -top-4 left-1/2 z-20 -translate-x-1/2 rotate-[-10deg] border border-brand-orange bg-brand-navy px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:-top-5 sm:text-[0.65rem]">
-                    {homePage.photoStamp}
-                  </span>
-
-                  <div className="gallery-polaroid relative border border-white/85 bg-paper p-2.5 pb-7 shadow-[0_24px_50px_rgb(0_0_0/0.5)] sm:p-3 sm:pb-8">
-                    <span className="gallery-tape absolute -top-1.5 left-[14%] z-10 -rotate-10" />
-                    <span className="gallery-tape absolute -top-1 right-[12%] z-10 rotate-[12deg] scale-90" />
-                    <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-                      <GalleryImage
-                        image={photo}
-                        decorative
-                        priority
-                        sizes="(min-width: 1024px) 24vw, 34vw"
-                        className="aspect-[4/5] h-auto w-full object-cover object-[center_25%]"
-                      />
-                    </div>
-                  </div>
-
-                  <span className="absolute -right-3 top-[36%] size-3 rotate-12 bg-brand-orange" />
-                  <span className="absolute -bottom-1 left-[8%] size-2.5 rounded-full border-2 border-white/75" />
-                  <span className="absolute -left-2 top-[14%] size-2 rotate-45 bg-white/75" />
+                <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+                  <ButtonLink
+                    href={homePage.heroPrimary.href}
+                    variant="primary"
+                    size="large"
+                    className="w-full justify-center whitespace-nowrap sm:w-auto"
+                  >
+                    {homePage.heroPrimary.label}
+                  </ButtonLink>
+                  <ButtonLink
+                    href={homePage.heroSecondary.href}
+                    variant="secondary"
+                    size="large"
+                    className="hidden whitespace-nowrap sm:inline-flex"
+                  >
+                    {homePage.heroSecondary.label}
+                  </ButtonLink>
                 </div>
 
-                {support ? (
-                  <div className="absolute bottom-2 left-[-1.5rem] z-20 w-[44%] rotate-[8deg] lg:left-[-2rem]">
-                    <div className="gallery-polaroid relative border border-white/80 bg-paper p-1.5 pb-4 shadow-[0_16px_30px_rgb(0_0_0/0.32)] sm:p-2 sm:pb-5">
-                      <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-8 scale-90" />
-                      <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-8 scale-75 opacity-90" />
-                      <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-                        <GalleryImage
-                          image={support}
-                          decorative
-                          sizes="(min-width: 1024px) 12vw, 26vw"
-                          className="aspect-[4/5] h-auto w-full object-cover object-[center_18%]"
-                        />
-                      </div>
-                    </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-brand-navy/20 lg:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-brand-navy/20 lg:hidden"
+                />
+              </header>
+
+              {photo ? (
+                <div className="gallery-rise relative min-h-[16.5rem] border-t border-brand-navy/10 bg-mist sm:min-h-[19rem] lg:min-h-[23rem] lg:border-t-0 lg:border-l">
+                  <span className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-brand-orange/70 bg-paper/95 px-2.5 py-1 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_35%,transparent)] backdrop-blur-[2px] sm:top-4 sm:left-4">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rotate-45 bg-brand-orange"
+                    />
+                    {homePage.photoStamp}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 z-10 h-5 w-5 border-t-2 border-r-2 border-brand-orange sm:top-4 sm:right-4"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b-2 border-l-2 border-brand-orange sm:bottom-4 sm:left-4"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-3 z-10 h-5 w-5 border-r-2 border-b-2 border-brand-orange sm:right-4 sm:bottom-4"
+                  />
+                  <GalleryImage
+                    image={photo}
+                    priority
+                    sizes="(min-width: 1024px) 36vw, 90vw"
+                    className="absolute inset-0 size-full object-cover object-[center_28%]"
+                  />
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          {sidePhoto ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[54%] right-0 z-20 hidden w-[7.75rem] translate-x-[34%] -translate-y-1/2 sm:block sm:w-[8.75rem] lg:w-[9.75rem]"
+            >
+              <div
+                className="gallery-rise relative"
+                style={{ animationDelay: "140ms" }}
+              >
+                <div className="absolute inset-2 translate-x-2.5 translate-y-2.5 rotate-[5deg] bg-wash-teal/75" />
+                <div className="gallery-polaroid relative rotate-[3.5deg] border border-white/85 bg-paper p-1.5 pb-4 shadow-[0_20px_38px_rgb(0_0_0/0.3)] sm:p-2 sm:pb-5">
+                  <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-6 scale-90" />
+                  <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-6 scale-75 opacity-90" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1.5 left-1.5 z-20 h-3 w-3 border-t border-l border-brand-orange/85"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-1.5 bottom-4 z-20 h-3 w-3 border-r border-b border-brand-orange/85"
+                  />
+                  <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
+                    <GalleryImage
+                      image={sidePhoto}
+                      sizes="(min-width: 1024px) 10vw, 18vw"
+                      className="aspect-[4/5] h-auto w-full object-cover object-center"
+                    />
                   </div>
-                ) : null}
+                </div>
+                <span className="absolute -right-1.5 top-[38%] size-2 rotate-45 bg-brand-navy" />
+                <span className="absolute -bottom-1 left-[18%] size-2 rounded-full border border-brand-navy/25" />
               </div>
-            </>
+            </div>
           ) : null}
         </div>
       </Container>

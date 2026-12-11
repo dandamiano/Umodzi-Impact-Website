@@ -225,7 +225,7 @@ export function PhotographFeature({
                 <div className="mt-4 flex flex-col gap-4 sm:mt-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                   <h2
                     id={titleId}
-                    className="min-w-0 font-billboard text-[clamp(1.65rem,3.6vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.08]"
+                    className="min-w-0 font-billboard text-[clamp(1.5rem,3.3vw,2.25rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.08]"
                   >
                     <span>{homePage.photographsTitleLead} </span>
                     <span className="text-brand-orange">

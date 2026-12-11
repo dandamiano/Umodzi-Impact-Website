@@ -66,7 +66,7 @@ export function HomeClosing({ photo }: HomeClosingProps) {
 
               <h2
                 id="home-closing-heading"
-                className="font-billboard text-[clamp(1.65rem,3.8vw,2.65rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.06]"
+                className="font-billboard text-[clamp(1.5rem,3.3vw,2.25rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.06]"
               >
                 <span className="block">{homePage.closingTitleLead}</span>
                 <span className="mt-1 block text-brand-orange">

@@ -62,7 +62,7 @@ export function HomePackagesTeaser({ items, photo }: HomePackagesTeaserProps) {
           <div className="flex min-w-0 flex-col">
             <h2
               id="packages-heading"
-              className="font-billboard text-[clamp(1.85rem,4.2vw,2.85rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase"
+              className="font-billboard text-[clamp(1.5rem,3.3vw,2.25rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase"
             >
               <span className="block leading-[0.95]">From a short</span>
               <span className="mt-1.5 flex flex-wrap items-end gap-x-3 gap-y-2 leading-[0.95] sm:mt-2 sm:gap-x-4">

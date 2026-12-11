@@ -728,3 +728,36 @@ export const gallerySpotlight = [
   featuredFrom("/photos/IMG_2522.jpg", "Side by side"),
   featuredFrom("/photos/IMG_2515.jpg", "On safari"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
+
+/**
+ * Keep flipping — exactly 3 pages × 8 images.
+ * No overlap with gallerySpotlight or galleryHeroCollage.
+ */
+export const galleryWall = [
+  "/photos/IMG_2497.jpg",
+  "/photos/IMG_2502.jpg",
+  "/photos/IMG_2508.jpg",
+  "/photos/IMG_2511.jpg",
+  "/photos/IMG_2528.jpg",
+  "/photos/IMG_2531.jpg",
+  "/photos/IMG_2536.jpg",
+  "/photos/IMG_2537.jpg",
+  "/photos/IMG_2539.jpg",
+  "/photos/IMG_2553.jpg",
+  "/photos/IMG_9298.jpg",
+  "/photos/IMG_9334.jpg",
+  "/photos/IMG_9389.jpg",
+  "/photos/IMG_9417.jpg",
+  "/photos/IMG_9444.jpg",
+  "/photos/IMG_9450.jpg",
+  "/photos/IMG_9457.jpg",
+  "/photos/IMG_9479.jpg",
+  "/photos/IMG_9482.jpg",
+  "/photos/IMG_9485.jpg",
+  "/photos/IMG_9526.jpg",
+  "/photos/IMG_9540.jpg",
+  "/photos/IMG_9557.jpg",
+  "/photos/IMG_9645.jpg",
+]
+  .map((src) => galleryItems.find((photo) => photo.src === src))
+  .filter((photo): photo is GalleryItem => Boolean(photo));

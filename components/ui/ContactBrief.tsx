@@ -3,18 +3,22 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { GalleryImage } from "@/components/ui/GalleryImage";
 import { contactPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import type { GalleryItem } from "@/types/content";
 
 const VIBES = contactPage.vibes;
 
 const fieldClass =
-  "mt-1.5 w-full border-2 border-brand-navy/15 bg-paper px-3 py-2 font-sans text-base text-brand-navy outline-none motion-safe:transition-colors placeholder:text-brand-navy/35 focus:border-brand-teal focus-visible:border-brand-teal";
+  "mt-1.5 w-full border border-brand-navy/15 bg-paper px-3 py-2.5 font-sans text-base text-brand-navy outline-none motion-safe:transition-[border-color,box-shadow] placeholder:text-brand-navy/35 focus:border-brand-teal focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand-teal)_18%,transparent)] focus-visible:border-brand-teal";
 
-const fieldErrorClass = "border-brand-orange focus:border-brand-orange";
+const fieldErrorClass =
+  "border-brand-orange focus:border-brand-orange focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-brand-orange)_20%,transparent)]";
 
 type ContactBriefProps = {
   enquiryEmail?: string;
+  photo?: GalleryItem;
 };
 
 type BriefState = {
@@ -84,7 +88,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
+export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
   const [brief, setBrief] = useState<BriefState>(emptyBrief);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -176,363 +180,448 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
     <section
       id="mission-brief"
       aria-labelledby="mission-brief-heading"
-      className="relative z-0 -mt-px scroll-mt-28 overflow-hidden bg-paper pt-14 pb-10 sm:pt-16 sm:pb-12 lg:pt-20"
+      className="relative z-0 scroll-mt-24 overflow-x-clip bg-mist py-12 sm:py-14 lg:py-16"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.16]" />
-        <span className="absolute top-12 right-[10%] size-2 rotate-12 bg-brand-orange/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-brand-teal)_12%,transparent),transparent_44%),radial-gradient(ellipse_at_92%_100%,color-mix(in_srgb,var(--color-brand-orange)_10%,transparent),transparent_48%)]" />
+        <span className="absolute top-16 right-[12%] size-2 rotate-45 bg-brand-orange/40" />
+        <span className="absolute bottom-20 left-[8%] hidden size-10 rounded-full border border-dashed border-brand-navy/12 sm:block" />
       </div>
 
       <Container className="relative">
-        <header className="home-rise max-w-xl">
-          <span
-            className="gallery-stamp mb-3 inline-block rotate-[-5deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
-            aria-hidden="true"
-          >
+        <div className="mb-5 flex flex-wrap items-center gap-3 sm:mb-6">
+          <span className="inline-flex items-center gap-1.5 border border-brand-navy/15 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)] sm:text-[0.65rem]">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rotate-45 bg-brand-orange"
+            />
             {contactPage.briefStamp}
           </span>
-          <h2
-            id="mission-brief-heading"
-            className="relative w-fit font-display text-2xl font-medium tracking-tight text-brand-navy sm:text-3xl"
-          >
-            {contactPage.briefTitle}
-            <svg
-              className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-[65%] text-brand-orange"
-              viewBox="0 0 180 10"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 6c18-4 36 3 54-1s36-3 54 2 36 1 52-2"
-                stroke="currentColor"
-                strokeWidth="2.25"
-                strokeLinecap="round"
-              />
-            </svg>
-          </h2>
-          <p className="mt-3 max-w-md font-serif text-lg leading-snug text-brand-navy/70 sm:text-xl">
-            {contactPage.briefLede}
-          </p>
-        </header>
-
-        <div className="gallery-rise relative mx-auto mt-7 max-w-xl sm:mt-8">
           <span
             aria-hidden="true"
-            className="gallery-tape absolute -top-2 left-8 z-20 -rotate-6 sm:left-12"
+            className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
           />
-          <span
-            aria-hidden="true"
-            className="gallery-tape absolute -top-1 right-8 z-20 rotate-6 sm:right-12"
-          />
+          <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/35 uppercase">
+            {contactPage.briefMeta}
+          </span>
+        </div>
 
-          <div className="relative border-2 border-brand-navy/10 bg-paper p-4 shadow-soft sm:p-6">
-            {submitted ? (
-              <div
-                className="space-y-4 motion-safe:animate-[home-rise_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
-                role="status"
-                aria-live="polite"
-              >
-                <p className="gallery-stamp inline-block rotate-[-4deg] border-2 border-brand-orange/70 bg-wash-orange px-3 py-1 font-display text-xs font-semibold tracking-[0.16em] text-brand-navy uppercase">
-                  {contactPage.successStamp}
-                </p>
-                <h3 className="font-display text-2xl font-medium tracking-tight text-brand-navy">
-                  {contactPage.successTitle}
-                </h3>
-                <p className="text-sm leading-relaxed text-brand-navy/80 sm:text-base">
-                  {contactPage.successBody}
-                </p>
-                <p className="text-sm leading-relaxed text-brand-navy/70">
-                  {enquiryEmail ? (
-                    <>
-                      {contactPage.successWithEmail} {contactPage.successFollowUp}
-                    </>
-                  ) : (
-                    contactPage.successWithoutEmail
-                  )}
-                </p>
-                <pre className="overflow-x-auto whitespace-pre-wrap border-2 border-dashed border-brand-navy/20 bg-wash-teal/50 p-3 font-sans text-sm leading-relaxed text-brand-navy">
-                  {message}
-                </pre>
-                {formError ? (
-                  <p
-                    role="alert"
-                    className="border-2 border-brand-orange/50 bg-wash-orange px-3 py-2 text-sm text-brand-navy"
-                  >
-                    {formError}
-                  </p>
-                ) : null}
-                <div className="flex flex-wrap gap-3">
-                  <Button type="button" variant="primary" onClick={copyBrief}>
-                    {copied ? contactPage.copiedLabel : contactPage.copyLabel}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setBrief(emptyBrief);
-                      setCopied(false);
-                      setErrors({});
-                      setFormError(null);
-                    }}
-                  >
-                    {contactPage.resetLabel}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="space-y-4" noValidate>
-                <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr_1fr]">
-                  <label className="block min-w-0" htmlFor="contact-name">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
-                      {contactPage.nameLabel}{" "}
-                      <span className="text-brand-orange" aria-hidden="true">
-                        *
-                      </span>
-                    </span>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      autoComplete="name"
-                      required
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={
-                        errors.name ? "contact-name-error" : undefined
-                      }
-                      value={brief.name}
-                      onChange={(event) => {
-                        const name = event.target.value;
-                        setBrief((current) => ({ ...current, name }));
-                        clearFieldError("name");
-                      }}
-                      className={cn(fieldClass, errors.name && fieldErrorClass)}
-                    />
-                    <FieldError id="contact-name-error" message={errors.name} />
-                  </label>
+        <div className="overflow-hidden border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]">
+          <div className="grid lg:grid-cols-[minmax(14rem,0.78fr)_minmax(0,1.22fr)]">
+            {/* Intro + photo column */}
+            <div className="relative flex flex-col border-b border-brand-navy/10 lg:border-r lg:border-b-0">
+              <div className="relative bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-wash-orange)_55%,transparent),transparent_70%)] px-5 py-6 sm:px-7 sm:py-7 lg:px-8 lg:pt-8 lg:pb-5">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
+                />
 
-                  <label className="block min-w-0" htmlFor="contact-size">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
-                      {contactPage.sizeLabel}{" "}
-                      <span className="text-brand-orange" aria-hidden="true">
-                        *
-                      </span>
-                    </span>
-                    <input
-                      id="contact-size"
-                      name="size"
-                      inputMode="numeric"
-                      placeholder={contactPage.sizePlaceholder}
-                      required
-                      aria-invalid={Boolean(errors.size)}
-                      aria-describedby={
-                        errors.size ? "contact-size-error" : undefined
-                      }
-                      value={brief.size}
-                      onChange={(event) => {
-                        const size = event.target.value;
-                        setBrief((current) => ({ ...current, size }));
-                        clearFieldError("size");
-                      }}
-                      className={cn(fieldClass, errors.size && fieldErrorClass)}
-                    />
-                    <FieldError id="contact-size-error" message={errors.size} />
-                  </label>
-
-                  <label className="block min-w-0 sm:col-span-1" htmlFor="contact-org">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
-                      {contactPage.orgLabel}{" "}
-                      <span className="font-normal text-brand-navy/45">
-                        ({contactPage.orgHint})
-                      </span>
-                    </span>
-                    <input
-                      id="contact-org"
-                      name="organisation"
-                      autoComplete="organization"
-                      value={brief.organisation}
-                      onChange={(event) => {
-                        const organisation = event.target.value;
-                        setBrief((current) => ({ ...current, organisation }));
-                      }}
-                      className={fieldClass}
-                    />
-                  </label>
-                </div>
-
-                <fieldset aria-describedby="contact-vibe-hint">
-                  <legend className="font-display text-xs font-medium text-brand-navy sm:text-sm">
-                    {contactPage.vibeLabel}{" "}
-                    <span className="text-brand-orange" aria-hidden="true">
-                      *
-                    </span>
-                  </legend>
-                  <p id="contact-vibe-hint" className="mt-0.5 text-xs text-brand-navy/50">
-                    {contactPage.vibeHint}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {VIBES.map((vibe) => {
-                      const active = brief.vibes.includes(vibe.id);
-                      return (
-                        <label
-                          key={vibe.id}
-                          title={vibe.blurb}
-                          className={cn(
-                            "cursor-pointer border-2 px-2.5 py-1.5 font-display text-xs font-semibold tracking-tight uppercase motion-safe:transition-[background-color,border-color] motion-safe:duration-200 sm:text-sm",
-                            active
-                              ? "border-brand-orange bg-brand-orange text-brand-navy"
-                              : "border-brand-navy/15 bg-mist/70 text-brand-navy hover:border-brand-teal/50",
-                          )}
-                        >
-                          <input
-                            id={`contact-vibe-${vibe.id}`}
-                            type="checkbox"
-                            className="sr-only"
-                            checked={active}
-                            onChange={() => toggleVibe(vibe.id)}
-                            aria-invalid={Boolean(errors.vibes)}
-                            aria-describedby={
-                              errors.vibes ? "contact-vibes-error" : undefined
-                            }
-                          />
-                          {vibe.label}
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <FieldError id="contact-vibes-error" message={errors.vibes} />
-                </fieldset>
-
-                <label className="block" htmlFor="contact-goal">
-                  <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
-                    {contactPage.goalLabel}{" "}
-                    <span className="text-brand-orange" aria-hidden="true">
-                      *
-                    </span>
+                <h2
+                  id="mission-brief-heading"
+                  className="font-billboard text-[clamp(1.55rem,3.2vw,2.35rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05]"
+                >
+                  <span className="block">{contactPage.briefTitleLead}</span>
+                  <span className="mt-1 block text-brand-orange">
+                    {contactPage.briefTitlePunch}
                   </span>
-                  <textarea
-                    id="contact-goal"
-                    name="goal"
-                    rows={2}
-                    required
-                    placeholder={contactPage.goalPlaceholder}
-                    aria-invalid={Boolean(errors.goal)}
-                    aria-describedby={
-                      errors.goal ? "contact-goal-error" : undefined
-                    }
-                    value={brief.goal}
-                    onChange={(event) => {
-                      const goal = event.target.value;
-                      setBrief((current) => ({ ...current, goal }));
-                      clearFieldError("goal");
-                    }}
-                    className={cn(
-                      fieldClass,
-                      "resize-y",
-                      errors.goal && fieldErrorClass,
-                    )}
-                  />
-                  <FieldError id="contact-goal-error" message={errors.goal} />
-                </label>
+                </h2>
 
-                <div>
-                  <p
-                    id="contact-reach-hint"
-                    className="font-display text-xs font-medium text-brand-navy sm:text-sm"
-                  >
-                    Reach you{" "}
-                    <span className="font-sans font-normal text-brand-navy/50">
-                      · {contactPage.contactHint}
-                    </span>
+                <p className="relative mt-4 max-w-sm border-l-2 border-brand-orange/70 pl-3.5 font-serif text-lg leading-snug text-brand-navy/80 sm:pl-4 sm:text-xl">
+                  {contactPage.briefLede}
+                </p>
+              </div>
+
+              {photo ? (
+                <div className="relative min-h-[14rem] flex-1 bg-mist sm:min-h-[16rem] lg:min-h-[18rem]">
+                  <span className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 border border-brand-orange/70 bg-paper/95 px-2.5 py-1 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_35%,transparent)] backdrop-blur-[2px]">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rotate-45 bg-brand-orange"
+                    />
+                    {contactPage.briefPhotoStamp}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-3 z-10 h-5 w-5 border-t-2 border-r-2 border-brand-orange"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b-2 border-l-2 border-brand-orange"
+                  />
+                  <GalleryImage
+                    image={photo}
+                    sizes="(min-width: 1024px) 32vw, 90vw"
+                    className="absolute inset-0 size-full object-cover object-center"
+                  />
+                </div>
+              ) : null}
+            </div>
+
+            {/* Form sheet */}
+            <div className="relative bg-mist/40 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3 right-3 h-5 w-5 border-t-2 border-r-2 border-brand-orange/50"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b-2 border-l-2 border-brand-orange/50"
+              />
+
+              {submitted ? (
+                <div
+                  className="space-y-4 motion-safe:animate-[home-rise_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <p className="inline-flex items-center gap-1.5 border border-brand-navy/15 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)]">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rotate-45 bg-brand-orange"
+                    />
+                    {contactPage.successStamp}
                   </p>
-                  <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
-                    <label className="block min-w-0" htmlFor="contact-email">
-                      <span className="sr-only">{contactPage.emailLabel}</span>
+                  <h3 className="font-billboard text-2xl font-extrabold tracking-[-0.03em] text-brand-navy uppercase sm:text-3xl">
+                    {contactPage.successTitle}
+                  </h3>
+                  <p className="max-w-xl text-sm leading-relaxed text-brand-navy/80 sm:text-base">
+                    {enquiryEmail
+                      ? `${contactPage.successWithEmail} ${contactPage.successFollowUp}`
+                      : contactPage.successWithoutEmail}
+                  </p>
+                  <p className="text-sm leading-relaxed text-brand-navy/70">
+                    {contactPage.successBody}
+                  </p>
+                  <pre className="overflow-x-auto whitespace-pre-wrap border border-dashed border-brand-navy/20 bg-paper p-3 font-sans text-sm leading-relaxed text-brand-navy">
+                    {message}
+                  </pre>
+                  {formError ? (
+                    <p
+                      role="alert"
+                      className="border border-brand-orange/50 bg-wash-orange px-3 py-2 text-sm text-brand-navy"
+                    >
+                      {formError}
+                    </p>
+                  ) : null}
+                  <div className="flex flex-wrap gap-3">
+                    <Button type="button" variant="primary" onClick={copyBrief}>
+                      {copied ? contactPage.copiedLabel : contactPage.copyLabel}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setBrief(emptyBrief);
+                        setCopied(false);
+                        setErrors({});
+                        setFormError(null);
+                      }}
+                    >
+                      {contactPage.resetLabel}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  onSubmit={onSubmit}
+                  className="relative space-y-4 border border-brand-navy/10 bg-paper p-4 shadow-[2px_3px_0_0_color-mix(in_srgb,var(--color-brand-navy)_6%,transparent)] sm:space-y-5 sm:p-5"
+                  noValidate
+                >
+                  <div className="grid gap-3 sm:grid-cols-[1.35fr_0.75fr] sm:gap-4">
+                    <label className="block min-w-0" htmlFor="contact-name">
+                      <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                        {contactPage.nameLabel}{" "}
+                        <span className="text-brand-orange" aria-hidden="true">
+                          *
+                        </span>
+                      </span>
                       <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        inputMode="email"
-                        placeholder={contactPage.emailLabel}
-                        aria-invalid={Boolean(errors.contact)}
+                        id="contact-name"
+                        name="name"
+                        autoComplete="name"
+                        required
+                        aria-invalid={Boolean(errors.name)}
                         aria-describedby={
-                          errors.contact ? "contact-contact-error" : undefined
+                          errors.name ? "contact-name-error" : undefined
                         }
-                        value={brief.email}
+                        value={brief.name}
                         onChange={(event) => {
-                          const email = event.target.value;
-                          setBrief((current) => ({ ...current, email }));
-                          clearFieldError("contact");
+                          const name = event.target.value;
+                          setBrief((current) => ({ ...current, name }));
+                          clearFieldError("name");
                         }}
                         className={cn(
                           fieldClass,
-                          "mt-0",
-                          errors.contact && fieldErrorClass,
+                          errors.name && fieldErrorClass,
                         )}
-                        suppressHydrationWarning
+                      />
+                      <FieldError
+                        id="contact-name-error"
+                        message={errors.name}
                       />
                     </label>
 
-                    <label className="block min-w-0" htmlFor="contact-phone">
-                      <span className="sr-only">{contactPage.phoneLabel}</span>
+                    <label className="block min-w-0" htmlFor="contact-size">
+                      <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                        {contactPage.sizeLabel}{" "}
+                        <span className="text-brand-orange" aria-hidden="true">
+                          *
+                        </span>
+                      </span>
                       <input
-                        id="contact-phone"
-                        name="phone"
-                        type="tel"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        placeholder={contactPage.phoneLabel}
-                        aria-invalid={Boolean(errors.contact)}
+                        id="contact-size"
+                        name="size"
+                        inputMode="numeric"
+                        placeholder={contactPage.sizePlaceholder}
+                        required
+                        aria-invalid={Boolean(errors.size)}
                         aria-describedby={
-                          errors.contact ? "contact-contact-error" : undefined
+                          errors.size ? "contact-size-error" : undefined
                         }
-                        value={brief.phone}
+                        value={brief.size}
                         onChange={(event) => {
-                          const phone = event.target.value;
-                          setBrief((current) => ({ ...current, phone }));
-                          clearFieldError("contact");
+                          const size = event.target.value;
+                          setBrief((current) => ({ ...current, size }));
+                          clearFieldError("size");
                         }}
                         className={cn(
                           fieldClass,
-                          "mt-0",
-                          errors.contact && fieldErrorClass,
+                          errors.size && fieldErrorClass,
                         )}
+                      />
+                      <FieldError
+                        id="contact-size-error"
+                        message={errors.size}
+                      />
+                    </label>
+
+                    <label
+                      className="block min-w-0 sm:col-span-2"
+                      htmlFor="contact-org"
+                    >
+                      <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                        {contactPage.orgLabel}{" "}
+                        <span className="font-normal text-brand-navy/45">
+                          ({contactPage.orgHint})
+                        </span>
+                      </span>
+                      <input
+                        id="contact-org"
+                        name="organisation"
+                        autoComplete="organization"
+                        value={brief.organisation}
+                        onChange={(event) => {
+                          const organisation = event.target.value;
+                          setBrief((current) => ({
+                            ...current,
+                            organisation,
+                          }));
+                        }}
+                        className={fieldClass}
                       />
                     </label>
                   </div>
-                  <FieldError
-                    id="contact-contact-error"
-                    message={errors.contact}
-                  />
-                </div>
 
-                {formError ? (
-                  <p
-                    role="alert"
-                    className="border-2 border-brand-orange/50 bg-wash-orange px-3 py-2 text-sm text-brand-navy"
-                  >
-                    {formError}
-                  </p>
-                ) : null}
+                  <fieldset aria-describedby="contact-vibe-hint">
+                    <legend className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                      {contactPage.vibeLabel}{" "}
+                      <span className="text-brand-orange" aria-hidden="true">
+                        *
+                      </span>
+                    </legend>
+                    <p id="contact-vibe-hint" className="sr-only">
+                      {contactPage.vibeHint}
+                    </p>
+                    <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {VIBES.map((vibe) => {
+                        const active = brief.vibes.includes(vibe.id);
+                        return (
+                          <label
+                            key={vibe.id}
+                            title={vibe.blurb}
+                            className={cn(
+                              "relative flex cursor-pointer items-center justify-center border px-2.5 py-2.5 text-center font-display text-xs font-semibold tracking-[0.04em] uppercase motion-safe:transition-[background-color,border-color,transform,box-shadow] motion-safe:duration-200 sm:text-sm",
+                              active
+                                ? "-translate-y-0.5 border-brand-navy bg-brand-orange text-brand-navy shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-navy)_16%,transparent)]"
+                                : "border-brand-navy/12 bg-mist text-brand-navy/75 hover:border-brand-orange/50 hover:text-brand-navy",
+                            )}
+                          >
+                            <input
+                              id={`contact-vibe-${vibe.id}`}
+                              type="checkbox"
+                              className="sr-only"
+                              checked={active}
+                              onChange={() => toggleVibe(vibe.id)}
+                              aria-invalid={Boolean(errors.vibes)}
+                              aria-describedby={
+                                errors.vibes ? "contact-vibes-error" : undefined
+                              }
+                            />
+                            {active ? (
+                              <span
+                                aria-hidden="true"
+                                className="absolute top-1.5 right-1.5 size-1.5 rotate-45 bg-brand-navy"
+                              />
+                            ) : null}
+                            {vibe.label}
+                          </label>
+                        );
+                      })}
+                    </div>
+                    <FieldError
+                      id="contact-vibes-error"
+                      message={errors.vibes}
+                    />
+                  </fieldset>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="large"
-                    disabled={submitting}
-                    className="rotate-0 sm:rotate-1"
-                  >
-                    {submitting
-                      ? contactPage.submitBusyLabel
-                      : contactPage.submitLabel}
-                  </Button>
-                  <p className="text-xs leading-snug text-brand-navy/50 sm:text-sm">
-                    {contactPage.submitReassurance}
-                  </p>
-                </div>
-              </form>
-            )}
+                  <label className="block" htmlFor="contact-goal">
+                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                      {contactPage.goalLabel}{" "}
+                      <span className="text-brand-orange" aria-hidden="true">
+                        *
+                      </span>
+                    </span>
+                    <textarea
+                      id="contact-goal"
+                      name="goal"
+                      rows={3}
+                      required
+                      placeholder={contactPage.goalPlaceholder}
+                      aria-invalid={Boolean(errors.goal)}
+                      aria-describedby={
+                        errors.goal ? "contact-goal-error" : undefined
+                      }
+                      value={brief.goal}
+                      onChange={(event) => {
+                        const goal = event.target.value;
+                        setBrief((current) => ({ ...current, goal }));
+                        clearFieldError("goal");
+                      }}
+                      className={cn(
+                        fieldClass,
+                        "min-h-[5rem] resize-y bg-mist/50",
+                        errors.goal && fieldErrorClass,
+                      )}
+                    />
+                    <FieldError id="contact-goal-error" message={errors.goal} />
+                  </label>
+
+                  <div>
+                    <p
+                      id="contact-reach-hint"
+                      className="font-display text-xs font-medium text-brand-navy sm:text-sm"
+                    >
+                      {contactPage.reachLabel}{" "}
+                      <span className="font-sans font-normal text-brand-navy/50">
+                        · {contactPage.contactHint}
+                      </span>
+                    </p>
+                    <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
+                      <label className="block min-w-0" htmlFor="contact-email">
+                        <span className="sr-only">
+                          {contactPage.emailLabel}
+                        </span>
+                        <input
+                          id="contact-email"
+                          name="email"
+                          type="email"
+                          autoComplete="email"
+                          inputMode="email"
+                          placeholder={contactPage.emailLabel}
+                          aria-invalid={Boolean(errors.contact)}
+                          aria-describedby={
+                            errors.contact
+                              ? "contact-contact-error"
+                              : undefined
+                          }
+                          value={brief.email}
+                          onChange={(event) => {
+                            const email = event.target.value;
+                            setBrief((current) => ({ ...current, email }));
+                            clearFieldError("contact");
+                          }}
+                          className={cn(
+                            fieldClass,
+                            "mt-0",
+                            errors.contact && fieldErrorClass,
+                          )}
+                          suppressHydrationWarning
+                        />
+                      </label>
+
+                      <label className="block min-w-0" htmlFor="contact-phone">
+                        <span className="sr-only">
+                          {contactPage.phoneLabel}
+                        </span>
+                        <input
+                          id="contact-phone"
+                          name="phone"
+                          type="tel"
+                          autoComplete="tel"
+                          inputMode="tel"
+                          placeholder={contactPage.phoneLabel}
+                          aria-invalid={Boolean(errors.contact)}
+                          aria-describedby={
+                            errors.contact
+                              ? "contact-contact-error"
+                              : undefined
+                          }
+                          value={brief.phone}
+                          onChange={(event) => {
+                            const phone = event.target.value;
+                            setBrief((current) => ({ ...current, phone }));
+                            clearFieldError("contact");
+                          }}
+                          className={cn(
+                            fieldClass,
+                            "mt-0",
+                            errors.contact && fieldErrorClass,
+                          )}
+                        />
+                      </label>
+                    </div>
+                    <FieldError
+                      id="contact-contact-error"
+                      message={errors.contact}
+                    />
+                  </div>
+
+                  {formError ? (
+                    <p
+                      role="alert"
+                      className="border border-brand-orange/50 bg-wash-orange px-3 py-2 text-sm text-brand-navy"
+                    >
+                      {formError}
+                    </p>
+                  ) : null}
+
+                  <div className="flex flex-col gap-3 border-t border-dashed border-brand-navy/15 bg-wash-orange/40 -mx-4 -mb-4 px-4 py-4 sm:-mx-5 sm:-mb-5 sm:px-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="large"
+                        disabled={submitting}
+                      >
+                        {submitting
+                          ? contactPage.submitBusyLabel
+                          : contactPage.submitLabel}
+                      </Button>
+                      <p className="max-w-xs text-xs leading-snug text-brand-navy/55 sm:text-sm">
+                        {contactPage.submitReassurance}
+                      </p>
+                    </div>
+                    <a
+                      href="#contact-channels"
+                      className="font-display text-sm font-medium text-brand-navy/65 underline decoration-brand-orange/70 underline-offset-4 motion-safe:transition-colors hover:text-brand-navy"
+                    >
+                      {contactPage.escapeHint} →
+                    </a>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </Container>

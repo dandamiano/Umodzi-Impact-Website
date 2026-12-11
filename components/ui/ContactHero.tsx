@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { GalleryImage } from "@/components/ui/GalleryImage";
 import { Container } from "@/components/ui/Container";
+import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
 import { contactPage } from "@/lib/constants";
 import type { GalleryItem } from "@/types/content";
@@ -10,12 +9,15 @@ type ContactHeroProps = {
   photos?: readonly GalleryItem[];
 };
 
+/**
+ * Contact hero — task invite, not a Gallery plate twin.
+ * HCI: one clear goal (start the brief), proof photo for trust, escape hatch secondary.
+ */
 export function ContactHero({ photos = [] }: ContactHeroProps) {
   const photo = photos[0];
-  const support = photos[1];
 
   return (
-    <section className="motion-enter relative z-20 isolate overflow-visible bg-wash-orange text-brand-navy">
+    <section className="motion-enter relative isolate overflow-hidden bg-wash-orange text-brand-navy">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -24,134 +26,91 @@ export function ContactHero({ photos = [] }: ContactHeroProps) {
         <HeroDecor tone="accent" />
       </div>
 
-      <Container className="relative z-10 pt-12 pb-5 sm:pt-14 sm:pb-6 lg:pt-16 lg:pb-7">
-        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-[minmax(0,1.05fr)_minmax(16rem,1fr)] sm:items-center sm:gap-5 lg:gap-8">
-          <header className="home-rise relative order-1 min-w-0 pb-0 sm:pb-2 sm:pt-2 lg:pt-3">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-brand-orange uppercase sm:text-xs sm:tracking-[0.22em]">
-                {contactPage.brandLabel}
-              </p>
-              <span
-                className="gallery-stamp rotate-[-7deg] border border-brand-orange/80 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-orange uppercase sm:px-2.5 sm:py-1 sm:text-[0.65rem]"
-                aria-hidden="true"
-              >
-                {contactPage.stamp}
-              </span>
-            </div>
-
-            <h1 className="mt-3 max-w-xl font-display text-3xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.02]">
-              <span className="block text-brand-navy/88">{contactPage.headlineLead}</span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium text-brand-orange sm:mt-1.5">
-                {contactPage.headlinePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3.5"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c14-4 28 3 44-1 18-5 34 4 52 0 16-3 32-2 48 2 14 3 26-1 40-2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <p className="mt-4 max-w-md font-serif text-lg leading-snug text-brand-navy/75 sm:mt-5 sm:text-xl">
-              {contactPage.lede}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
-              <ButtonLink
-                href={contactPage.heroPrimary.href}
-                variant="primary"
-                size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
-              >
-                {contactPage.heroPrimary.label}
-              </ButtonLink>
-              <Link
-                href={contactPage.heroSecondary.href}
-                className="font-display text-sm font-medium text-brand-navy/70 underline decoration-brand-orange/80 underline-offset-4 motion-safe:transition-colors hover:text-brand-navy"
-              >
-                {contactPage.heroSecondary.label}
-              </Link>
-            </div>
-          </header>
-
-          {photo ? (
-            <div
+      <Container className="relative py-10 sm:py-12 lg:py-14">
+        <div className="mb-5 flex flex-wrap items-center gap-3 sm:mb-6">
+          <span className="inline-flex items-center gap-1.5 border border-brand-navy/15 bg-brand-navy px-2.5 py-1.5 font-display text-[0.6rem] font-semibold tracking-[0.16em] text-brand-orange uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)] sm:text-[0.65rem]">
+            <span
               aria-hidden="true"
-              className="gallery-rise relative order-2 z-30 mx-auto mb-[-2.5rem] w-full max-w-[19rem] sm:mb-[-4.5rem] sm:max-w-[22rem] sm:justify-self-end lg:mb-[-5.5rem] lg:max-w-[26rem]"
-            >
-              <div className="relative -rotate-2 sm:translate-y-3 lg:translate-y-4">
-                {/* Soft backlight so the frame reads against the wash */}
-                <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-brand-orange)_42%,transparent),transparent_70%)] opacity-90 sm:-inset-5" />
+              className="size-1.5 rotate-45 bg-brand-orange"
+            />
+            {contactPage.stamp}
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
+          />
+          <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/35 uppercase">
+            {contactPage.metaLabel}
+          </span>
+        </div>
 
-                {/* Offset scrapbook mat */}
-                <div className="absolute inset-3 translate-x-2.5 translate-y-2.5 rotate-[3deg] bg-paper/70 sm:inset-3.5 sm:translate-x-3 sm:translate-y-3" />
-                <div className="absolute -left-2 top-[20%] bottom-[24%] -z-10 w-[calc(100%+1rem)] rotate-[5deg] border border-dashed border-brand-orange/35" />
+        <div className="overflow-hidden border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]">
+          <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(12rem,0.7fr)] lg:items-stretch">
+            <header className="home-rise relative flex min-w-0 flex-col justify-center px-5 py-6 sm:px-7 sm:py-7 lg:px-8 lg:py-8">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
+              />
 
-                <span className="gallery-stamp absolute -top-4 left-1/2 z-20 -translate-x-1/2 -rotate-3 border border-brand-orange/80 bg-paper px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:-top-5 sm:px-3 sm:text-[0.65rem]">
+              <h1 className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase leading-[1.06]">
+                <span className="block">{contactPage.headlineLead}</span>
+                <span className="mt-1 block text-brand-orange">
+                  {contactPage.headlinePunch}
+                </span>
+              </h1>
+
+              <p className="relative mt-3 max-w-md border-l-2 border-brand-orange/70 pl-3.5 font-serif text-lg leading-snug text-brand-navy/80 sm:mt-4 sm:pl-4 sm:text-xl">
+                {contactPage.lede}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+                <ButtonLink
+                  href={contactPage.heroPrimary.href}
+                  variant="primary"
+                  size="large"
+                  className="w-full justify-center sm:w-auto"
+                >
+                  {contactPage.heroPrimary.label}
+                </ButtonLink>
+                <ButtonLink
+                  href={contactPage.heroSecondary.href}
+                  variant="secondary"
+                  size="large"
+                  className="w-full justify-center sm:w-auto"
+                >
+                  {contactPage.heroSecondary.label}
+                </ButtonLink>
+              </div>
+            </header>
+
+            {photo ? (
+              <div className="gallery-rise relative min-h-[12rem] border-t border-brand-navy/10 bg-mist sm:min-h-[14rem] lg:min-h-0 lg:border-t-0 lg:border-l">
+                <span className="absolute top-3 left-3 z-20 flex items-center gap-1.5 border border-brand-orange/70 bg-paper/95 px-2.5 py-1 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_35%,transparent)] backdrop-blur-[2px]">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rotate-45 bg-brand-orange"
+                  />
                   {contactPage.photoStamp}
                 </span>
-
-                <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-5 shadow-[0_18px_40px_rgb(49_65_114/0.16)] sm:p-2.5 sm:pb-6">
-                  <span className="gallery-tape absolute -top-1.5 left-[14%] z-10 -rotate-6" />
-                  <span className="gallery-tape absolute -top-1 right-[12%] z-10 rotate-[9deg] scale-90 opacity-95" />
-
-                  <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-                    <GalleryImage
-                      image={photo}
-                      priority
-                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 36vw, 80vw"
-                      className="aspect-[3/2] h-auto w-full object-cover object-[center_35%]"
-                    />
-                  </div>
-                </div>
-
-                <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85 sm:-right-3 sm:size-3" />
-                <span className="absolute -bottom-1 left-[12%] size-2.5 rounded-full border border-white/55" />
-                <span className="absolute top-[12%] -left-2 size-1.5 rounded-full bg-white/50" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3 right-3 z-10 h-5 w-5 border-t-2 border-r-2 border-brand-orange"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3 left-3 z-10 h-5 w-5 border-b-2 border-l-2 border-brand-orange"
+                />
+                <GalleryImage
+                  image={photo}
+                  priority
+                  sizes="(min-width: 1024px) 28vw, 90vw"
+                  className="absolute inset-0 size-full object-cover object-[center_35%]"
+                />
               </div>
-            </div>
-          ) : null}
-        </div>
-      </Container>
-
-      <div className="relative z-20 -mb-px" aria-hidden="true">
-        <svg
-          className="gallery-tear relative block w-full text-paper"
-          viewBox="0 0 1440 40"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="currentColor"
-            d="M0 18c40 12 80-8 120 2s80 14 120 3 80-14 120-3 80 14 120 3 80-12 120-2 80 12 120 2 80-10 120 0 80 14 120 3 80-14 120-3 80 8 120 0v18H0z"
-          />
-        </svg>
-      </div>
-
-      {support ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[6%] bottom-0 z-50 w-[6.5rem] translate-y-[45%] sm:right-[10%] sm:w-[7.75rem] lg:right-[12%] lg:w-[8.5rem] lg:translate-y-[48%]"
-        >
-          <div className="gallery-polaroid relative rotate-3 border border-brand-navy/10 bg-paper p-1.5 pb-4 shadow-[0_16px_32px_rgb(0_0_0/0.28)] sm:p-2 sm:pb-5">
-            <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-6 scale-90" />
-            <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-6 scale-75 opacity-90" />
-            <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-              <GalleryImage
-                image={support}
-                sizes="(min-width: 1024px) 10vw, 22vw"
-                className="aspect-[4/5] h-auto w-full object-cover"
-              />
-            </div>
+            ) : null}
           </div>
         </div>
-      ) : null}
+      </Container>
     </section>
   );
 }

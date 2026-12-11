@@ -8,40 +8,22 @@ import { cn } from "@/lib/utils";
 import type { FeaturedPhoto, GalleryItem } from "@/types/content";
 
 /**
- * Flexible columns by device; always 2 rows per page.
- * Spotlight (previous laptop look): 2 / 4 cols → 4 / 8 per page
- * Wall (previous laptop look): 2 / 3 / 4 cols → 4 / 6 / 8 per page
+ * Flexible columns by device; fixed page sizes for stable paging.
+ * Spotlight: 4 / 8 per page
+ * Wall (Keep flipping): always 8 per page → 3 pages with galleryWall
  */
 const LAYOUT = {
   spotlight: {
-    grid: "grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12",
+    grid: "grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-7",
     sizes: "(min-width: 1024px) 22vw, 50vw",
     pageSizeForWidth: (width: number) => (width >= 1024 ? 8 : 4),
   },
   wall: {
-    grid: "grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-11 xl:grid-cols-4 xl:gap-x-8 xl:gap-y-12",
-    sizes: "(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, 50vw",
-    pageSizeForWidth: (width: number) => {
-      if (width >= 1280) return 8;
-      if (width >= 1024) return 6;
-      return 4;
-    },
+    grid: "grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-7",
+    sizes: "(min-width: 1024px) 22vw, 50vw",
+    pageSizeForWidth: () => 8,
   },
 } as const;
-
-const TILTS = [
-  "-rotate-[1.5deg]",
-  "rotate-[1.25deg]",
-  "-rotate-[0.9deg]",
-  "rotate-[1.75deg]",
-] as const;
-
-const STICKY_TONES = [
-  "bg-wash-orange text-brand-navy",
-  "bg-wash-green text-brand-green",
-  "bg-wash-teal text-brand-teal",
-  "bg-mist text-brand-navy",
-] as const;
 
 type GalleryWallProps = {
   images: readonly GalleryItem[] | readonly FeaturedPhoto[];
@@ -95,7 +77,7 @@ export function GalleryWall({
 
   if (images.length === 0) {
     return (
-      <p className="mt-10 text-sm text-brand-navy/70">
+      <p className="mt-8 text-sm text-brand-navy/70">
         Photographs are on their way.
       </p>
     );
@@ -112,7 +94,7 @@ export function GalleryWall({
   };
 
   return (
-    <div className="mt-10 sm:mt-12">
+    <div className="mt-6 sm:mt-7">
       <ul aria-labelledby={labelId} className={cn("grid", config.grid)}>
         {visible.map((image, index) => {
           const caption =
@@ -124,43 +106,24 @@ export function GalleryWall({
               className="gallery-rise group"
               style={{ animationDelay: `${index * 40}ms` }}
             >
-              <figure
-                className={cn(
-                  "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-0 group-hover:scale-[1.02]",
-                  TILTS[index % TILTS.length],
-                )}
-              >
-                <div className="relative bg-paper p-1 pb-3 shadow-soft ring-1 ring-brand-navy/10 sm:p-1.5 sm:pb-4">
-                  {index % 2 === 0 ? (
-                    <span
-                      className={cn(
-                        "gallery-tape absolute -top-1 z-10",
-                        index % 4 === 0 ? "left-2 -rotate-6" : "right-2 rotate-6",
-                      )}
-                    />
-                  ) : null}
-                  {index % 3 === 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-1 -bottom-1 z-10 size-2.5 rotate-12 bg-brand-orange"
-                    />
-                  ) : null}
-                  <div className="overflow-hidden bg-mist">
-                    <GalleryImage
-                      image={image}
-                      sizes={config.sizes}
-                      className="aspect-[4/5] h-auto w-full object-cover"
-                    />
-                  </div>
+              <figure>
+                <div className="relative overflow-hidden border border-brand-navy/12 bg-mist shadow-[2px_3px_0_0_color-mix(in_srgb,var(--color-brand-navy)_8%,transparent)] motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-y-0.5">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1.5 left-1.5 z-10 h-2.5 w-2.5 border-t border-l border-brand-orange/85"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 h-2.5 w-2.5 border-r border-b border-brand-orange/85"
+                  />
+                  <GalleryImage
+                    image={image}
+                    sizes={config.sizes}
+                    className="aspect-[4/5] h-auto w-full object-cover"
+                  />
                 </div>
                 {caption ? (
-                  <figcaption
-                    className={cn(
-                      "gallery-sticky relative z-10 mx-auto -mt-2.5 w-[90%] px-2 py-1.5 text-center font-display text-xs font-semibold tracking-tight shadow-soft ring-1 ring-brand-navy/10 motion-safe:transition-transform motion-safe:duration-500 group-hover:rotate-0 sm:-mt-3 sm:text-sm",
-                      STICKY_TONES[index % STICKY_TONES.length],
-                      index % 2 === 0 ? "-rotate-1" : "rotate-1",
-                    )}
-                  >
+                  <figcaption className="mt-2 font-display text-[0.72rem] font-semibold tracking-tight text-brand-navy sm:text-sm">
                     {caption}
                   </figcaption>
                 ) : null}

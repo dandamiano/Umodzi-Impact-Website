@@ -36,7 +36,7 @@ export function TopBar() {
                   <a
                     href={item.href}
                     className={cn(
-                      "inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-md px-1.5 text-white/90 underline-offset-2 hover:bg-white/10 hover:text-brand-orange sm:px-2 sm:hover:underline",
+                      "inline-flex min-h-9 max-w-full items-center gap-1.5 px-1.5 text-white/90 underline-offset-2 motion-safe:transition-colors hover:bg-white/10 hover:text-brand-orange sm:px-2 sm:hover:underline",
                       !isPhone && "sm:gap-1.5",
                     )}
                   >

@@ -23,8 +23,8 @@ export function PrimaryNavigation({
       <ul
         className={cn(
           "flex",
-          variant === "desktop" && "items-center gap-1.5 lg:gap-2",
-          variant === "mobile" && "flex-col gap-1",
+          variant === "desktop" && "items-center gap-1 lg:gap-1.5",
+          variant === "mobile" && "flex-col gap-1.5",
         )}
       >
         {availableNavigation.map((item) => {
@@ -37,15 +37,45 @@ export function PrimaryNavigation({
                 aria-current={current ? "page" : undefined}
                 onClick={onNavigate}
                 className={cn(
-                  "inline-flex items-center rounded-md font-medium text-brand-navy motion-safe:transition-colors hover:bg-mist hover:text-brand-teal",
+                  "inline-flex items-center gap-1.5 font-display font-semibold tracking-[0.04em] text-brand-navy uppercase outline-offset-4 motion-safe:transition-[color,background-color,border-color,transform,box-shadow] motion-safe:duration-200",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange",
                   variant === "desktop" &&
-                    "min-h-11 px-3.5 text-[0.9375rem] lg:min-h-12 lg:px-4 lg:text-base",
-                  variant === "mobile" && "min-h-12 w-full px-3 text-base",
-                  current &&
-                    "bg-mist underline decoration-brand-teal decoration-2 underline-offset-4",
+                    "min-h-10 px-2.5 text-[0.7rem] lg:min-h-11 lg:px-3 lg:text-[0.75rem]",
+                  variant === "mobile" &&
+                    "min-h-12 w-full justify-between border-2 px-3.5 text-sm",
+                  variant === "desktop" &&
+                    !current &&
+                    "hover:text-brand-orange",
+                  variant === "desktop" &&
+                    current &&
+                    "relative text-brand-orange after:absolute after:right-2.5 after:bottom-1.5 after:left-2.5 after:h-0.5 after:bg-brand-orange lg:after:right-3 lg:after:left-3",
+                  variant === "mobile" &&
+                    !current &&
+                    "border-brand-navy/12 bg-mist/70 hover:border-brand-orange/50",
+                  variant === "mobile" &&
+                    current &&
+                    "border-brand-navy bg-brand-navy text-brand-orange shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)]",
                 )}
               >
-                {item.label}
+                {variant === "mobile" && current ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rotate-45 bg-brand-orange"
+                  />
+                ) : null}
+                <span>{item.label}</span>
+                {variant === "desktop" && current ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rotate-45 bg-brand-orange"
+                  />
+                ) : null}
+                {variant === "mobile" && !current ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rotate-45 bg-brand-navy/20"
+                  />
+                ) : null}
               </Link>
             </li>
           );

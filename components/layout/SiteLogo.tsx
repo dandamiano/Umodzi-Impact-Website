@@ -30,7 +30,7 @@ export function SiteLogo({
       className={cn(
         "inline-flex min-w-0 max-w-full",
         plate &&
-          "rounded-md bg-paper px-1.5 pt-1 pb-1.5 shadow-soft ring-1 ring-brand-navy/10",
+          "bg-paper px-1.5 pt-1 pb-1.5 shadow-[3px_3px_0_0_color-mix(in_srgb,var(--color-brand-navy)_12%,transparent)] ring-1 ring-brand-navy/10",
         className,
       )}
     >

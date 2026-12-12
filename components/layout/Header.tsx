@@ -8,7 +8,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-brand-navy/10 bg-paper">
       <TopBar />
-      <div className="h-1 bg-brand-orange" aria-hidden="true" />
+      <div className="relative h-1.5 bg-brand-orange" aria-hidden="true">
+        <span className="absolute top-1/2 left-4 size-1.5 -translate-y-1/2 rotate-45 bg-brand-navy sm:left-6 lg:left-10" />
+      </div>
 
       {/* Slim app bar; logo hangs below the bottom border only. */}
       <div className="relative overflow-visible">

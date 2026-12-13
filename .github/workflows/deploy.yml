@@ -2,7 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    # Old / client scrapbook design — live on GitHub Pages.
+    # New plate redesign is hosted on Vercel from main / plate-redesign.
+    branches: [client-scrapbook]
   workflow_dispatch:
 
 permissions:

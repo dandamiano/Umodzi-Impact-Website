@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
+import { ProofNote } from "@/components/ui/ProofNote";
 import type { CaseStudy } from "@/data/experiences";
 import { experiencesPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,6 @@ export function ExperiencePortfolio({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="home-dots absolute inset-0 opacity-[0.14]" />
             <span className="absolute top-16 right-[12%] size-2.5 rotate-12 bg-brand-orange/55" />
-            <span className="absolute bottom-24 left-[8%] size-8 -rotate-6 rounded-full border border-brand-teal/20" />
           </div>
 
           <Container className="relative">
@@ -118,21 +118,9 @@ function ExperiencesHero({
               <span className="block text-brand-navy/88">
                 {experiencesPage.headlineLead}
               </span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium text-brand-orange sm:mt-1.5">
+              <span className="gallery-punch relative mt-1 inline-block text-brand-orange sm:mt-1.5">
                 {experiencesPage.headlinePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3.5"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c14-4 28 3 44-1 18-5 34 4 52 0 16-3 32-2 48 2 14 3 26-1 40-2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </span>
             </h1>
 
@@ -145,7 +133,7 @@ function ExperiencesHero({
                 href={experiencesPage.heroPrimary.href}
                 variant="primary"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {experiencesPage.heroPrimary.label}
               </ButtonLink>
@@ -156,6 +144,8 @@ function ExperiencesHero({
                 {experiencesPage.heroSecondary.label}
               </Link>
             </div>
+
+            <ProofNote label="Latest feedback" className="mt-8" />
           </header>
 
           {photo ? (
@@ -185,7 +175,6 @@ function ExperiencesHero({
                 </div>
 
                 <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85" />
-                <span className="absolute -bottom-1 left-[12%] size-2.5 rounded-full border border-white/55" />
               </div>
             </div>
           ) : null}
@@ -462,7 +451,6 @@ function ExperiencesClosing({ photo }: { photo?: GalleryItem }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="home-dots absolute inset-0 opacity-[0.22]" />
         <span className="absolute top-14 left-[8%] size-2.5 rotate-12 bg-brand-navy/25" />
-        <span className="absolute top-24 right-[18%] size-9 rotate-6 rounded-full border border-dashed border-brand-navy/20" />
         <span className="absolute bottom-16 left-[14%] size-3 rounded-full border border-brand-green/40" />
       </div>
 
@@ -481,21 +469,9 @@ function ExperiencesClosing({ photo }: { photo?: GalleryItem }) {
               className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             >
               <span className="block">{experiencesPage.closingTitleLead}</span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium">
+              <span className="gallery-punch relative mt-1 inline-block">
                 {experiencesPage.closingTitlePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-navy sm:h-3.5"
-                  viewBox="0 0 120 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c10-4 20 3 32-1 14-5 24 4 38 0 12-3 22-1 34 2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </span>
             </h2>
 
@@ -508,7 +484,7 @@ function ExperiencesClosing({ photo }: { photo?: GalleryItem }) {
                 href={experiencesPage.closingPrimary.href}
                 variant="primary"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {experiencesPage.closingPrimary.label}
               </ButtonLink>
@@ -529,9 +505,7 @@ function ExperiencesClosing({ photo }: { photo?: GalleryItem }) {
             >
               <div className="relative rotate-2">
                 <div className="absolute inset-3 -translate-x-2 translate-y-2 -rotate-3 bg-wash-teal/70" />
-                <span className="gallery-stamp absolute -top-3 left-1/2 z-20 -translate-x-1/2 rotate-[-6deg] border border-brand-navy/30 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase sm:text-[0.65rem]">
-                  {experiencesPage.closingPhotoStamp}
-                </span>
+
                 <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-6 shadow-[0_16px_36px_rgb(49_65_114/0.18)] sm:p-2.5 sm:pb-7">
                   <span className="gallery-tape absolute -top-1.5 left-[20%] z-10 -rotate-6" />
                   <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">

@@ -41,21 +41,9 @@ export function ContactHero({ photos = [] }: ContactHeroProps) {
 
             <h1 className="mt-3 max-w-xl font-display text-3xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.02]">
               <span className="block text-brand-navy/88">{contactPage.headlineLead}</span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium text-brand-orange sm:mt-1.5">
+              <span className="gallery-punch relative mt-1 inline-block text-brand-orange sm:mt-1.5">
                 {contactPage.headlinePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3.5"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c14-4 28 3 44-1 18-5 34 4 52 0 16-3 32-2 48 2 14 3 26-1 40-2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </span>
             </h1>
 
@@ -68,7 +56,7 @@ export function ContactHero({ photos = [] }: ContactHeroProps) {
                 href={contactPage.heroPrimary.href}
                 variant="primary"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {contactPage.heroPrimary.label}
               </ButtonLink>
@@ -113,7 +101,6 @@ export function ContactHero({ photos = [] }: ContactHeroProps) {
                 </div>
 
                 <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85 sm:-right-3 sm:size-3" />
-                <span className="absolute -bottom-1 left-[12%] size-2.5 rounded-full border border-white/55" />
                 <span className="absolute top-[12%] -left-2 size-1.5 rounded-full bg-white/50" />
               </div>
             </div>

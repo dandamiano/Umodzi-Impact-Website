@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { homePage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import type { AudienceItem } from "@/data/audiences";
+import { audienceContactHref, type AudienceItem } from "@/data/audiences";
 import type { GalleryItem } from "@/types/content";
 
 type AudienceRosterProps = {
@@ -30,7 +31,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
   return (
     <section
       aria-labelledby={titleId}
-      className="relative z-0 -mt-px isolate overflow-x-clip bg-wash-green pt-10 pb-0 sm:pt-12 lg:pt-10 lg:pb-0"
+      className="relative z-0 -mt-px isolate overflow-x-clip bg-wash-green pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-16 lg:pb-14"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="topo-map absolute inset-0" />
@@ -56,9 +57,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
           />
         </svg>
 
-        <span className="gallery-stamp absolute top-[48%] right-[6%] hidden rotate-[8deg] border border-brand-navy/20 bg-paper/80 px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy/55 uppercase xl:inline-block">
-          Bring a friend
-        </span>
+
         <span className="gallery-tape absolute top-[18%] left-[22%] hidden h-2.5 w-10 -rotate-12 opacity-70 sm:block" />
       </div>
 
@@ -73,12 +72,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
                 >
                   {homePage.audienceStamp}
                 </span>
-                <span
-                  className="gallery-stamp rotate-[5deg] border border-brand-navy/20 bg-wash-orange px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase"
-                  aria-hidden="true"
-                >
-                  All welcome
-                </span>
+
               </div>
 
               <h2
@@ -86,21 +80,9 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
                 className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.45rem] lg:leading-[1.08]"
               >
                 <span className="block">{homePage.audienceTitleLead}</span>
-                <span className="gallery-punch relative mt-1 inline-block -rotate-1 text-brand-teal lg:mt-0.5">
+                <span className="gallery-punch relative mt-1 inline-block text-brand-teal lg:mt-0.5">
                   {homePage.audienceTitlePunch}
-                  <svg
-                    className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3"
-                    viewBox="0 0 140 10"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1 6c12-4 24 3 38-1 16-5 28 4 42 0 12-3 22-1 34 2"
-                      stroke="currentColor"
-                      strokeWidth="2.25"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+
                 </span>
               </h2>
               <p className="mt-2 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl lg:mt-1.5 lg:text-xl">
@@ -108,38 +90,51 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
               </p>
             </header>
 
-            <ul className="sr-only">
-              {items.map((item) => (
-                <li key={item.label}>{item.label}</li>
-              ))}
-            </ul>
+            <div className="audience-marquee mt-4 sm:mt-5 lg:mt-3">
+              <ul className="audience-marquee-track">
+                {loopItems.map((item, index) => {
+                  const isCopy = index >= items.length;
 
-            <div
-              className="audience-marquee mt-4 sm:mt-5 lg:mt-3"
-              aria-hidden="true"
-            >
-              <div className="audience-marquee-track">
-                {loopItems.map((item, index) => (
-                  <span
-                    key={`${item.label}-${index}`}
-                    className={cn(
-                      "gallery-stamp relative inline-flex shrink-0 items-center border-2 border-brand-navy/15 bg-paper px-3.5 py-2.5 font-display text-sm font-medium text-brand-navy shadow-[0_8px_18px_rgb(49_65_114/0.08)] sm:text-base",
-                      stampTilt[index % stampTilt.length],
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "gallery-tape absolute -top-1 z-10 h-2 w-8",
-                        index % 2 === 0
-                          ? "left-3 -rotate-6"
-                          : "right-3 rotate-6",
-                      )}
-                    />
-                    {item.label}
-                  </span>
-                ))}
-              </div>
+                  return (
+                    <li
+                      key={`${item.id}-${index}`}
+                      aria-hidden={isCopy || undefined}
+                      className={cn("shrink-0", isCopy && "audience-marquee-copy")}
+                    >
+                      <Link
+                        href={audienceContactHref(item.id)}
+                        tabIndex={isCopy ? -1 : undefined}
+                        className={cn(
+                          "gallery-stamp relative inline-flex items-center border-2 border-brand-navy/15 bg-paper px-3.5 py-2.5 font-display text-sm font-medium text-brand-navy shadow-[0_8px_18px_rgb(49_65_114/0.08)] motion-safe:transition-colors hover:border-brand-teal hover:text-brand-teal sm:text-base",
+                          stampTilt[index % stampTilt.length],
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "gallery-tape absolute -top-1 z-10 h-2 w-8",
+                            index % 2 === 0
+                              ? "left-3 -rotate-6"
+                              : "right-3 rotate-6",
+                          )}
+                        />
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
+
+            <p className="home-rise mt-4 text-sm text-brand-navy/70 sm:text-base">
+              {homePage.audienceMore}{" "}
+              <Link
+                href={homePage.audienceMoreAction.href}
+                className="font-display font-medium whitespace-nowrap text-brand-navy underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-teal"
+              >
+                {homePage.audienceMoreAction.label}
+              </Link>
+            </p>
           </div>
 
           {photo ? (
@@ -149,9 +144,10 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
             >
               {/* Mobile / tablet: landscape band at bottom */}
               <div className="relative lg:hidden">
-                <span className="gallery-stamp absolute top-3 left-6 z-20 rotate-[-8deg] border border-brand-orange/80 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                  Field team
-                </span>
+                  <span className="gallery-stamp absolute -top-3 left-1/2 z-20 -translate-x-1/2 rotate-[-6deg] border border-brand-orange bg-brand-navy px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase">
+                    {homePage.audiencePhotoStamp}
+                  </span>
+
                 <div className="gallery-polaroid relative border-y border-brand-navy/10 bg-paper p-2 pb-4 shadow-[0_12px_28px_rgb(49_65_114/0.14)] sm:p-2.5 sm:pb-5">
                   <span className="gallery-tape absolute -top-1 left-[18%] z-10 -rotate-6" />
                   <span className="gallery-tape absolute -top-1 right-[16%] z-10 rotate-8 scale-90" />
@@ -169,9 +165,10 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
               {/* Desktop: landscape scrapbook frame on the right */}
               <div className="relative mx-auto hidden w-full max-w-[28rem] rotate-[1.5deg] lg:block xl:max-w-[32rem]">
                 <div className="absolute inset-3 -translate-x-2 translate-y-2 -rotate-2 bg-brand-green/20" />
-                <span className="gallery-stamp absolute -top-2 -left-1 z-20 rotate-[-8deg] border border-brand-orange/80 bg-paper px-2.5 py-0.5 font-display text-[0.6rem] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                  Field team
-                </span>
+                  <span className="gallery-stamp absolute -top-4 left-1/2 z-20 -translate-x-1/2 rotate-[-8deg] border border-brand-orange bg-brand-navy px-2.5 py-0.5 font-display text-[0.65rem] font-semibold tracking-[0.14em] text-brand-orange uppercase">
+                    {homePage.audiencePhotoStamp}
+                  </span>
+
                 <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-5 shadow-[0_18px_40px_rgb(49_65_114/0.18)]">
                   <span className="gallery-tape absolute -top-1.5 left-[20%] z-10 -rotate-7" />
                   <span className="gallery-tape absolute -top-1 right-[18%] z-10 rotate-8 scale-90" />

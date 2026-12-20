@@ -30,15 +30,16 @@ type PackageCardProps = {
 const tierShell: Record<PackageTier, string> = {
   light: "bg-paper ring-1 ring-brand-navy/12",
   standard: "bg-wash-teal/55 ring-1 ring-brand-teal/20",
-  featured: "bg-wash-orange/80 ring-1 ring-brand-orange/35 sm:p-8",
-  executive: "bg-brand-orange text-brand-navy ring-1 ring-brand-orange",
+  featured: "bg-paper ring-2 ring-brand-navy/80 shadow-[0_18px_40px_rgb(49_65_114/0.14)] sm:p-8",
+  executive: "bg-brand-navy text-white ring-1 ring-brand-navy",
 };
 
+/** Lighter steps keep a playful hover tilt; senior steps stay straight. */
 const tierTilt: Record<PackageTier, string> = {
   light: "motion-safe:hover:-rotate-1",
   standard: "motion-safe:hover:rotate-1",
-  featured: "motion-safe:hover:-rotate-1",
-  executive: "motion-safe:hover:rotate-1",
+  featured: "motion-safe:hover:-translate-y-0.5",
+  executive: "motion-safe:hover:-translate-y-0.5",
 };
 
 function ctaVariant(tier: PackageTier): "primary" | "secondary" | "inverse" {
@@ -69,8 +70,10 @@ export function PackageCard({
   const Title = as;
   const isExecutive = tier === "executive";
   const isFeatured = tier === "featured";
-  const muted = isExecutive ? "text-brand-navy/75" : "text-brand-navy/65";
-  const body = "text-brand-navy";
+  /** Transform and Executive read calmer: no tape, no doodles. */
+  const isSenior = isExecutive || isFeatured;
+  const muted = isExecutive ? "text-white/75" : "text-brand-navy/65";
+  const body = isExecutive ? "text-white" : "text-brand-navy";
   const resolvedDetails =
     detailsHref ?? (id && variant === "preview" ? `/packages#${id}` : undefined);
 
@@ -85,47 +88,28 @@ export function PackageCard({
         className,
       )}
     >
-      <span
-        className={cn(
-          "gallery-tape absolute -top-1 z-20 h-2.5 w-12",
-          isFeatured || isExecutive ? "left-[22%] -rotate-6" : "right-[18%] rotate-[8deg]",
-        )}
-        aria-hidden="true"
-      />
-
-      <span
-        className={cn(
-          "absolute inset-x-0 top-0 z-[1] h-1",
-          isExecutive ? "bg-brand-navy" : "bg-brand-orange/90",
-        )}
-        aria-hidden="true"
-      />
-
-      {isExecutive ? (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-16 size-56 rounded-full bg-white/25"
-          />
-          <div
-            aria-hidden="true"
-            className="hero-energy-dots pointer-events-none absolute inset-0 opacity-[0.18]"
-          />
-        </>
-      ) : null}
-
-      {isFeatured ? (
-        <div
+      {isSenior ? null : (
+        <span
+          className="gallery-tape absolute -top-1 right-[18%] z-20 h-2.5 w-12 rotate-[8deg]"
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-brand-orange/15"
         />
-      ) : null}
+      )}
+
+      <span
+        className={cn(
+          "absolute inset-x-0 top-0 z-[1]",
+          isSenior ? "h-1.5 bg-brand-orange" : "h-1 bg-brand-orange/90",
+        )}
+        aria-hidden="true"
+      />
 
       <div className="relative z-[1] flex items-start justify-between gap-3">
         <span
           className={cn(
             "gallery-stamp inline-flex items-center border px-2 py-0.5 font-display text-[0.65rem] font-semibold tracking-[0.18em] uppercase",
-            "border-brand-navy/35 text-brand-navy",
+            isExecutive
+              ? "border-white/40 text-white"
+              : "border-brand-navy/35 text-brand-navy",
           )}
         >
           Step {String(step).padStart(2, "0")}
@@ -133,10 +117,10 @@ export function PackageCard({
         {badge ? (
           <span
             className={cn(
-              "gallery-stamp rotate-[4deg] border px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
+              "gallery-stamp border px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
               isExecutive
-                ? "border-brand-navy/30 bg-paper/80 text-brand-navy"
-                : "border-brand-navy/20 bg-paper text-brand-navy",
+                ? "border-white/30 bg-white/10 text-white"
+                : "border-brand-orange/50 bg-wash-orange text-brand-navy",
             )}
           >
             {badge}
@@ -144,7 +128,12 @@ export function PackageCard({
         ) : null}
       </div>
 
-      <Title className="relative z-[1] mt-4 font-display text-2xl font-medium tracking-tight text-brand-navy">
+      <Title
+        className={cn(
+          "relative z-[1] mt-4 font-display text-2xl font-medium tracking-tight",
+          body,
+        )}
+      >
         {name}
       </Title>
 
@@ -152,7 +141,7 @@ export function PackageCard({
         className={cn(
           "relative z-[1] mt-3 inline-flex w-fit border border-dashed px-2.5 py-1 text-xs font-medium",
           isExecutive
-            ? "border-brand-navy/35 text-brand-navy"
+            ? "border-white/40 text-white"
             : "border-brand-teal/35 text-brand-teal",
         )}
       >
@@ -235,7 +224,7 @@ export function PackageCard({
           className={cn(
             "relative z-[1] mt-6 inline-flex items-center gap-1.5 text-sm font-medium motion-safe:transition-colors",
             isExecutive
-              ? "text-brand-navy hover:text-brand-navy/70"
+              ? "text-white hover:text-brand-orange"
               : "text-brand-teal hover:text-brand-navy",
           )}
         >

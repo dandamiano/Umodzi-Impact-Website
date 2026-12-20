@@ -34,7 +34,6 @@ export function PackagePortfolio({
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="home-dots absolute inset-0 opacity-[0.14]" />
           <span className="absolute top-16 right-[12%] size-2.5 rotate-12 bg-brand-orange/55" />
-          <span className="absolute bottom-28 left-[8%] size-8 -rotate-6 rounded-full border border-brand-teal/20" />
           <span className="absolute top-[40%] left-[6%] hidden size-2 rounded-full bg-brand-green/35 sm:block" />
         </div>
 
@@ -109,21 +108,9 @@ function PackagesHero({
               <span className="block text-brand-navy/88">
                 {packagesPage.headlineLead}
               </span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium text-brand-orange sm:mt-1.5">
+              <span className="gallery-punch relative mt-1 inline-block text-brand-orange sm:mt-1.5">
                 {packagesPage.headlinePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3.5"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c14-4 28 3 44-1 18-5 34 4 52 0 16-3 32-2 48 2 14 3 26-1 40-2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </span>
             </h1>
 
@@ -136,7 +123,7 @@ function PackagesHero({
                 href={packagesPage.heroPrimary.href}
                 variant="primary"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {packagesPage.heroPrimary.label}
               </ButtonLink>
@@ -176,7 +163,6 @@ function PackagesHero({
                 </div>
 
                 <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85" />
-                <span className="absolute -bottom-1 left-[12%] size-2.5 rounded-full border border-white/55" />
               </div>
             </div>
           ) : null}
@@ -244,9 +230,7 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="home-dots absolute inset-0 opacity-[0.22]" />
         <span className="absolute top-14 left-[8%] size-2.5 rotate-12 bg-brand-navy/25" />
-        <span className="absolute top-24 right-[18%] size-9 rotate-6 rounded-full border border-dashed border-brand-navy/20" />
         <span className="absolute bottom-16 left-[14%] size-3 rounded-full border border-brand-green/40" />
-        <span className="absolute right-[10%] bottom-20 hidden size-2 bg-brand-orange sm:block" />
       </div>
 
       <Container className="relative py-12 sm:py-14 lg:py-16">
@@ -264,21 +248,9 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
               className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
             >
               <span className="block">{packagesPage.closingTitleLead}</span>
-              <span className="gallery-punch relative mt-1 inline-block -rotate-1 font-medium">
+              <span className="gallery-punch relative mt-1 inline-block">
                 {packagesPage.closingTitlePunch}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-navy sm:h-3.5"
-                  viewBox="0 0 120 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 6c10-4 20 3 32-1 14-5 24 4 38 0 12-3 22-1 34 2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </span>
             </h2>
 
@@ -291,7 +263,7 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
                 href={packagesPage.closingPrimary.href}
                 variant="primary"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {packagesPage.closingPrimary.label}
               </ButtonLink>
@@ -313,9 +285,7 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
               <div className="relative rotate-2">
                 <div className="absolute inset-3 -translate-x-2 translate-y-2 -rotate-3 bg-wash-teal/70" />
 
-                <span className="gallery-stamp absolute -top-3 left-1/2 z-20 -translate-x-1/2 rotate-[-6deg] border border-brand-navy/30 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase sm:-top-4 sm:text-[0.65rem]">
-                  {packagesPage.closingPhotoStamp}
-                </span>
+
 
                 <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-6 shadow-[0_16px_36px_rgb(49_65_114/0.18)] sm:p-2.5 sm:pb-7">
                   <span className="gallery-tape absolute -top-1.5 left-[20%] z-10 -rotate-6" />
@@ -330,7 +300,6 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
                 </div>
 
                 <span className="absolute -right-2 top-[38%] size-2.5 rotate-12 bg-brand-navy/70" />
-                <span className="absolute -bottom-1 left-[14%] size-2 rounded-full border border-brand-navy/30" />
               </div>
             </div>
           ) : null}

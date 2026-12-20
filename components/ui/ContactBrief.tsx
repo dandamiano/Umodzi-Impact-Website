@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { findAudience } from "@/data/audiences";
 import { contactPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,14 @@ const emptyBrief: BriefState = {
   phone: "",
 };
 
-function composeBrief(brief: BriefState) {
+/** Group picked on the home page (`?group=…`), e.g. "Schools & institutions". */
+const noSubscribe = () => () => {};
+const readUrlGroup = () =>
+  findAudience(new URLSearchParams(window.location.search).get("group"))
+    ?.label ?? "";
+const noUrlGroup = () => "";
+
+function composeBrief(brief: BriefState, group: string) {
   const vibeLabels = brief.vibes
     .map((id) => VIBES.find((vibe) => vibe.id === id)?.label ?? id)
     .join(", ");
@@ -49,6 +57,7 @@ function composeBrief(brief: BriefState) {
   return [
     "Umodzi Impact mission brief",
     "",
+    group ? `Group: ${group}` : null,
     `Name: ${brief.name}`,
     brief.organisation ? `Organisation: ${brief.organisation}` : null,
     `Group size: ${brief.size}`,
@@ -92,7 +101,11 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
 
-  const message = useMemo(() => composeBrief(brief), [brief]);
+  const urlGroup = useSyncExternalStore(noSubscribe, readUrlGroup, noUrlGroup);
+  const [groupCleared, setGroupCleared] = useState(false);
+  const group = groupCleared ? "" : urlGroup;
+
+  const message = useMemo(() => composeBrief(brief, group), [brief, group]);
 
   const toggleVibe = (id: string) => {
     setBrief((current) => {
@@ -151,7 +164,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
         const subject = encodeURIComponent(
           `Team brief from ${brief.name.trim()}`,
         );
-        const body = encodeURIComponent(composeBrief(brief));
+        const body = encodeURIComponent(composeBrief(brief, group));
         window.location.href = `mailto:${enquiryEmail}?subject=${subject}&body=${body}`;
       }
     } catch {
@@ -196,19 +209,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
             className="relative w-fit font-display text-2xl font-medium tracking-tight text-brand-navy sm:text-3xl"
           >
             {contactPage.briefTitle}
-            <svg
-              className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-[65%] text-brand-orange"
-              viewBox="0 0 180 10"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 6c18-4 36 3 54-1s36-3 54 2 36 1 52-2"
-                stroke="currentColor"
-                strokeWidth="2.25"
-                strokeLinecap="round"
-              />
-            </svg>
+
           </h2>
           <p className="mt-3 max-w-md font-serif text-lg leading-snug text-brand-navy/70 sm:text-xl">
             {contactPage.briefLede}
@@ -282,6 +283,23 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-4" noValidate>
+                {group ? (
+                  <p className="flex flex-wrap items-center gap-2 text-sm text-brand-navy/70">
+                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                      {contactPage.groupLabel}
+                    </span>
+                    <span className="gallery-stamp border border-brand-teal/40 bg-wash-teal/60 px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
+                      {group}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setGroupCleared(true)}
+                      className="font-display text-xs text-brand-navy/55 underline underline-offset-4 hover:text-brand-navy"
+                    >
+                      {contactPage.groupClear}
+                    </button>
+                  </p>
+                ) : null}
                 <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr_1fr]">
                   <label className="block min-w-0" htmlFor="contact-name">
                     <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">

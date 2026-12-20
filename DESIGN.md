@@ -1,6 +1,6 @@
 # Umodzi Impact — Design Guide
 
-**Direction:** Creative, a bit crazy, funny, and youthful — like team building itself. Visitors should feel out-of-office energy, not a corporate brochure.
+**Direction:** Warm, energetic and credible — playful in the details, professional in the message. Visitors should feel out-of-office energy *and* trust us with their team, from a youth group to a board.
 
 Same brand assets (logo, hex colours, fonts). We change **voice, colour roles, layout energy, and interaction** — not invent a new brand.
 
@@ -17,7 +17,9 @@ Same brand assets (logo, hex colours, fonts). We change **voice, colour roles, l
 
 **Voice test:** If the first screen could belong to any generic NGO after removing the logo, the branding is too weak. If it could belong to a bank, it’s too corporate.
 
-**Copy tone:** Short, punchy, human. Sticky captions and stamps welcome. Never bury the next step in a joke.
+**Copy tone:** Short, warm, human. Lead with the outcome in plain words; add at most one playful touch per section. Avoid invented jargon (“mission brief”, “crew”, “the trail”). Never bury the next step in a joke.
+
+**Balance rule:** the scrapbook lives in the *frame* (photos, tape, stamps). The *message* (headlines, body copy, buttons) sits straight and reads clearly.
 
 ---
 
@@ -71,9 +73,9 @@ Source of truth: `lib/brand.ts` + `color-usage-guide.html`.
 
 **Type moves that feel youthful:**
 
-- Split headlines (“Proof we” + tilted “had fun.”)  
-- Hand-drawn orange squiggle underlines (SVG)  
-- Stamp labels in small tracked caps  
+- Split headlines: Montserrat lead + EB Garamond *italic* punchline (`.gallery-punch`), sitting straight  
+- Hand-drawn squiggle underline — **Home hero only**  
+- Stamp labels in small tracked caps — one per section  
 - Short paragraphs; scannable chunks (HCI: impatient, visual-first readers)  
 
 ---
@@ -83,9 +85,12 @@ Source of truth: `lib/brand.ts` + `color-usage-guide.html`.
 **Do**
 
 - Full-bleed photo energy; overlapping polaroids; torn section edges  
-- Sticky captions, tape bars, light tilts (±1–3°)  
-- Section stamps (“Field notes”, “Top picks”, “Keep flipping”)  
+- Sticky captions, tape bars, light tilts (±1–3°) — **on photos, stamps and tape only**  
+- One section stamp per section; heroes may add one photo stamp  
 - One job per section: one headline + short support  
+- Confetti: full on the Home hero and closings; about half elsewhere  
+- Senior offers (Transform, Executive Leadership Forum) use a calm card: no tape, no tilt, navy or crisp white  
+- One line of real proof (from an approved case study) beats a stat strip  
 
 **Don’t**
 
@@ -93,6 +98,8 @@ Source of truth: `lib/brand.ts` + `color-usage-guide.html`.
 - Cards in the hero  
 - Detached badges / chips floating on hero media  
 - Dense newspaper columns or corporate “stat strip” clutter  
+- Tilted headlines, body text or buttons  
+- Decorative stamps that carry no meaning (“Bring a friend”, “All welcome”)  
 
 **Gallery pattern (reference):** scrapbook hero → max 2-row spotlight → paginated wall → playful CTA.
 
@@ -148,10 +155,10 @@ Play raises emotion **without blocking tasks**.
 
 Before shipping a page, ask:
 
-1. Does the first viewport feel like **Umodzi + fun**, not any corporate site?  
+1. Does the first viewport feel like **Umodzi + fun**, not any corporate site — and would a CEO still trust it?  
 2. Are brand colours used with the **energetic roles** above?  
 3. Is there a clear next step that humour doesn’t hide?  
-4. Does it work on mobile without chaos (reduce tilt; keep stamps)?  
+4. Does it work on mobile without chaos? (Photo frames sit straight below 640px; stamps and tape keep their tilt.)  
 5. Does reduced-motion still make sense?  
 
 ---

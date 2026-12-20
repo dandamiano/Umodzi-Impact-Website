@@ -628,6 +628,18 @@ export const homePackagesPhoto = galleryItems.find(
 export const homeClosingPhoto =
   galleryItems.find((item) => item.src === "/photos/IMG_2519.jpg") ?? heroPhoto;
 
+/** Home services cards: one photo per service group, none repeated elsewhere on Home. */
+const homeServicePhotoSrc: Record<string, string> = {
+  "design-facilitation": "/photos/IMG_2536.jpg",
+  logistics: "/photos/IMG_9460.jpg",
+  "brand-capture": "/photos/IMG_9769.jpg",
+};
+
+export function homeServicePhoto(groupId: string): GalleryItem | undefined {
+  const src = homeServicePhotoSrc[groupId];
+  return src ? galleryItems.find((item) => item.src === src) : undefined;
+}
+
 function featuredFrom(
   src: string,
   caption: string,
@@ -641,10 +653,17 @@ export const featuredPhotograph = featuredFrom(
   "Guided reflection",
 );
 
+/** Home "From the field" strip: varied moments, none repeated elsewhere on Home. */
 export const featuredPhotographSupports = [
-  featuredFrom("/photos/IMG_2510.jpg", "Trust outdoors"),
   featuredFrom("/photos/IMG_2545.jpg", "Problem-solving together"),
-  featuredFrom("/photos/IMG_9493.jpg", "Facilitated reflection"),
+  featuredFrom("/photos/IMG_9496.jpg", "Trust walk"),
+  featuredFrom("/photos/IMG_9493.jpg", "Watching every move"),
+  featuredFrom("/photos/IMG_9629.jpg", "Guiding a teammate"),
+  featuredFrom("/photos/IMG_9666.jpg", "Close-circle talk"),
+  featuredFrom("/photos/IMG_9645.jpg", "Notes on the flipchart"),
+  featuredFrom("/photos/IMG_9466.jpg", "Wild company"),
+  featuredFrom("/photos/IMG_9457.jpg", "On the move"),
+  featuredFrom("/photos/IMG_9298.jpg", "By the rhino wall"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
 
 export const aboutHeroPhoto = galleryItems.find(

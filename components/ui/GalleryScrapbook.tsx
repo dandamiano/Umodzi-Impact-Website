@@ -53,38 +53,14 @@ export function GalleryScrapbook({
 
               <h1 className="relative mt-3 w-fit font-display text-4xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-6xl lg:text-[4.75rem] lg:leading-[0.92]">
                 {galleryPage.title}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -right-2 -bottom-1 h-3 w-[72%] text-brand-orange sm:-right-5 sm:h-5"
-                  viewBox="0 0 120 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 8c18-6 36 4 54-2s34-3 52 3"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </h1>
 
               <p className="mt-4 max-w-xl font-serif text-2xl leading-snug text-brand-navy sm:mt-6 sm:text-3xl lg:text-[2.5rem] lg:leading-tight">
                 <span className="text-brand-navy/80">{galleryPage.headlineLead} </span>
-                <span className="gallery-punch relative inline-block -rotate-2 font-medium text-brand-orange">
+                <span className="gallery-punch relative inline-block text-brand-orange">
                   {galleryPage.headlinePunch}
-                  <svg
-                    className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full text-brand-orange sm:h-3.5"
-                    viewBox="0 0 160 10"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1 6c12-4 24 3 38-1 16-5 28 4 44 0 14-3 28-2 42 2 12 3 22-1 34-2"
-                      stroke="currentColor"
-                      strokeWidth="2.25"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+
                 </span>
               </p>
 
@@ -97,7 +73,7 @@ export function GalleryScrapbook({
                   href={galleryPage.heroPrimary.href}
                   variant="primary"
                   size="large"
-                  className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                  className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
                 >
                   {galleryPage.heroPrimary.label}
                 </ButtonLink>
@@ -148,7 +124,6 @@ export function GalleryScrapbook({
                 );
               })}
               <span className="absolute top-1 right-1 size-2 rotate-12 bg-brand-orange sm:top-2 sm:right-6 sm:size-2.5" />
-              <span className="absolute bottom-4 left-0 size-2.5 rounded-full border-2 border-white/50 sm:bottom-8 sm:left-2 sm:size-3" />
             </div>
           </div>
         </Container>
@@ -227,9 +202,7 @@ export function GalleryScrapbook({
           >
             <div className="home-dots absolute inset-0 opacity-[0.28]" />
             <span className="absolute top-16 right-[8%] size-3 rotate-12 bg-brand-orange/70" />
-            <span className="absolute top-28 left-[6%] size-8 -rotate-6 rounded-full border border-brand-green/25" />
             <span className="absolute right-[18%] bottom-20 size-2 rounded-full bg-brand-teal/50" />
-            <span className="absolute bottom-24 left-[12%] size-4 rotate-12 bg-brand-green/25" />
           </div>
 
           <Container className="relative">
@@ -245,19 +218,7 @@ export function GalleryScrapbook({
                 className="relative w-fit font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem]"
               >
                 {galleryPage.spotlightTitle}
-                <svg
-                  className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-3 w-[85%] text-brand-orange"
-                  viewBox="0 0 200 10"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 6c20-4 40 3 60-1s40-3 60 2 40 1 58-2"
-                    stroke="currentColor"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
+
               </h2>
               <p className="mt-4 max-w-lg font-serif text-xl leading-snug text-brand-navy/80 sm:text-2xl">
                 {galleryPage.spotlightLede}
@@ -284,9 +245,7 @@ export function GalleryScrapbook({
           className="pointer-events-none absolute inset-0"
         >
           <span className="absolute top-12 left-[10%] size-2 rotate-12 bg-brand-orange/60" />
-          <span className="absolute top-24 right-[12%] size-10 rotate-6 rounded-full border border-dashed border-brand-teal/30" />
           <span className="absolute bottom-16 left-[20%] size-3 rounded-full border border-brand-green/40" />
-          <span className="absolute top-1/2 right-[6%] size-3 rotate-45 bg-brand-orange/35" />
         </div>
 
         <Container className="relative">
@@ -302,19 +261,7 @@ export function GalleryScrapbook({
               className="relative w-fit font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem]"
             >
               {galleryPage.wallTitle}
-              <svg
-                className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-3 w-[70%] text-brand-orange"
-                viewBox="0 0 220 10"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 7c24-5 48 3 72-1 26-4 50 4 74 0 22-3 44-2 68 2"
-                  stroke="currentColor"
-                  strokeWidth="2.25"
-                  strokeLinecap="round"
-                />
-              </svg>
+
             </h2>
             <p className="mt-4 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
               {galleryPage.wallLede}

@@ -97,7 +97,7 @@ export function CallToAction({
                 href={action.href}
                 variant="inverse"
                 size="large"
-                className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
               >
                 {action.label}
                 <ArrowRight aria-hidden="true" className="ml-2 size-4" />

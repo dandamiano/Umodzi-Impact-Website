@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: pagesBasePath,
   },
+  allowedDevOrigins: ['172.31.208.1'],
   ...(pagesBasePath
     ? { basePath: pagesBasePath, assetPrefix: pagesBasePath }
     : {}),

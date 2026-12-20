@@ -14,11 +14,13 @@ export const site = {
 
 export const footer = {
   punch: "Team days with room to laugh.",
-  cta: { href: "/contact", label: "Plan your day →" },
-  exploreStamp: "Map",
+  exploreStamp: "Explore",
+  contactStamp: "Get in touch",
+  whatsappLabel: "WhatsApp",
+  backToTop: "Back to top ↑",
   valuesStamp: "We stand for",
   valuesAction: { href: "/about#values", label: "What guides us →" },
-  valueHighlights: ["Good Vibes", "Integrity", "Intentionality"] as const,
+  valueHighlights: ["Good vibes", "Integrity", "Intentionality"] as const,
   wink: "Serious about connection. Light on stiff formality.",
   location: "Based in Malawi",
 } as const;
@@ -30,56 +32,67 @@ export const notFoundPage = {
   headlinePunch: "wandered off.",
   lede: "That trail does not exist, or it packed up early. Let's get you back to the fun.",
   primary: { href: "/", label: "Back to home →" },
-  secondary: { href: "/contact", label: "Or start a brief" },
+  secondary: { href: "/contact", label: "Or plan your day" },
 } as const;
 
 export const homePage = {
   brandLabel: "Umodzi Impact",
-  stamp: "Team Experience",
+  stamp: "Team building · Malawi",
   /** Hero scrapbook tag — brand lives in the top bar, not repeated here. */
-  heroTags: ["Team Experience"] as const,
+  heroTags: ["Team building · Malawi"] as const,
   photoStamp: "In the moment",
   headlineLead: "Gather your team.",
   headlinePunch: "We'll spark the day.",
   lede: "We bring people together through experiences that spark connection, build stronger teams, and create lasting memories.",
-  heroPrimary: { href: "/contact", label: "Plan Your Day" },
-  heroSecondary: { href: "/gallery", label: "See days like yours" },
+  heroPrimary: { href: "/contact", label: "Plan your day" },
+  heroSecondary: { href: "/gallery", label: "See past experiences" },
   audienceStamp: "Who we serve",
   audienceTitleLead: "Bring your people.",
   audienceTitlePunch: "We'll bring the energy.",
   audienceLede:
-    "Organisations, schools, youth groups, faith communities, and families. If you have people, we can shape a day.",
+    "From boardrooms to classrooms, faith groups to families, we design every experience around who's in the room.",
   audienceTitle: "Bring your people.",
-  packagesStamp: "Pick your depth",
-  packagesPhotoStamp: "Your depth",
+  audiencePhotoStamp: "Every group welcome",
+  audienceMore: "Don't see your group?",
+  audienceMoreAction: { href: "/contact#mission-brief", label: "Tell us who's coming →" },
+  packagesStamp: "Our packages",
   packagesTitleLead: "From a short session",
   packagesTitlePunch: "to a full retreat.",
   packagesLede:
-    "Choose how deep the day goes, from a quick connect to a leadership reset.",
+    "Four packages that build on each other, from a two-hour session to an executive retreat.",
   packagesAction: "Compare packages →",
-  photographsStamp: "Field notes",
-  photographsTitleLead: "Good times.",
-  photographsTitlePunch: "Stronger connections.",
+  packagesCardAction: "See what's included →",
+  packagesHelp: "Not sure which fits?",
+  packagesHelpAction: {
+    href: "/contact#mission-brief",
+    label: "Tell us your goal and we'll recommend one →",
+  },
+  photographsStamp: "From the field",
+  photographsTitleLead: "This is what",
+  photographsTitlePunch: "a day looks like.",
   photographsLede:
     "Circles, challenges, and quiet pauses from experiences across Malawi.",
-  photographsAction: "Keep browsing →",
-  servicesStamp: "Toolkit",
-  servicesTitle: "Mix the pieces.",
-  servicesLede: "Facilitation, logistics, and capture. We'll help run the day.",
-  servicesAction: "Open the toolkit →",
-  approachStamp: "How we work",
-  approachTitle: "More than games. Experiences with purpose.",
-  approachLede:
-    "Connection, collaboration, fun, reflection, and purposeful learning woven into every experience.",
-  approachAction: { href: "/about", label: "Who we are →" },
+  photographsAction: "See the full gallery →",
+  photographsPause: "Pause photos",
+  photographsPlay: "Play photos",
+  photographsPrev: "Previous photo",
+  photographsNext: "Next photo",
+  servicesStamp: "Our services",
+  servicesTitle: "Everything the day needs.",
+  servicesLede:
+    "Facilitation, logistics and event capture. Choose one service, or let us run the whole day.",
+  servicesAction: "Explore our services →",
+  approachAction: { href: "/about", label: "How we work →" },
   closingStamp: "Your turn",
-  closingTitleLead: "Bring this energy",
-  closingTitlePunch: "to your team.",
-  closingLede:
-    "Tell us your group size and goals. We'll shape a day that feels this alive.",
+  closingTitleLead: "You bring the team.",
+  closingTitlePunch: "We'll handle the rest.",
+  closingLede: "Tell us who's coming and what you need. We'll reply with a plan.",
   closingPhotoStamp: "Next up: you",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
-  closingSecondary: { href: "/packages", label: "Or view packages" },
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
+  closingWhatsApp: "Or WhatsApp us →",
+  closingCall: "Or call",
+  closingSignoff: "Umodzi Impact team",
+  proofAction: { href: "/experiences", label: "Read the story →" },
 } as const;
 
 export const galleryPage = {
@@ -112,7 +125,7 @@ export const aboutPage = {
   headlinePunch: "we are.",
   lede: "A Malawi-based team-building partner helping organisations connect, collaborate, and grow outdoors and on purpose.",
   heroPrimary: { href: "#mission-heading", label: "See our purpose →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  heroSecondary: { href: "/contact", label: "Or plan your day" },
   purposeStamp: "Purpose and ambition",
   purposeTitle: "Why we show up.",
   purposeLede: "Clear commitments, kept short so the work stays front and centre.",
@@ -125,15 +138,14 @@ export const aboutPage = {
   approachTitle: "More than games. Experiences with purpose.",
   approachLede:
     "Connection, collaboration, fun, reflection, and purposeful learning woven into every experience.",
-  approachAction: "See the approach on Home →",
-  approachSecondary: "Or view real days",
+  approachSecondary: "View real days →",
   closingStamp: "Work with us",
   closingTitleLead: "Ready to shape a day",
   closingTitlePunch: "with your team?",
   closingLede:
     "Tell us your group size and goals. We'll shape a team experience that feels this alive.",
   closingPhotoStamp: "Your team could be next",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
   closingSecondary: { href: "/packages", label: "Or explore packages" },
 } as const;
 
@@ -159,7 +171,7 @@ export const experiencesPage = {
   closingTitleLead: "Ready for a day",
   closingTitlePunch: "like this?",
   closingLede: "Tell us your group size and goals. We'll shape the next chapter.",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
   closingSecondary: { href: "/packages", label: "Or explore packages" },
   closingPhotoStamp: "Next up: your team",
 } as const;
@@ -173,7 +185,7 @@ export const servicesPage = {
   headlinePunch: "Your way.",
   lede: "Facilitation, logistics, and capture. Mix the modules your programme needs.",
   heroPrimary: { href: "#pathways", label: "Browse pathways →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  heroSecondary: { href: "/contact", label: "Or plan your day" },
   pathwayStamp: "The toolkit",
   pathwayTitle: "Three pathways. Plenty of pieces.",
   pathwayLede:
@@ -189,7 +201,7 @@ export const servicesPage = {
   closingLede:
     "We'll shape a clear next step: a full retreat, or just the modules that matter.",
   closingPhotoStamp: "Your programme starts here",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
   closingSecondary: { href: "/packages", label: "Or view packages" },
 } as const;
 
@@ -202,7 +214,7 @@ export const packagesPage = {
   headlinePunch: "to a full retreat.",
   lede: "Four experiences on one pathway, from a quick connect to a customised leadership day.",
   heroPrimary: { href: "#pathway", label: "See the pathway →" },
-  heroSecondary: { href: "/contact", label: "Or start a brief" },
+  heroSecondary: { href: "/contact", label: "Or plan your day" },
   pathwayStamp: "The trail",
   pathwayTitle: "Choose how deep you go.",
   pathwayLede:
@@ -213,7 +225,7 @@ export const packagesPage = {
   closingLede:
     "Share group size, goals, and the energy you want. That is enough for us to recommend a step.",
   closingPhotoStamp: "Your team could be next",
-  closingPrimary: { href: "/contact", label: "Start a brief →" },
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
   closingSecondary: { href: "/experiences", label: "Or view real days" },
 } as const;
 
@@ -231,6 +243,8 @@ export const contactPage = {
   briefTitle: "Tell us about your team.",
   briefLede: "A few field notes are enough. We'll shape the rest together.",
   nameLabel: "Name",
+  groupLabel: "Planning for",
+  groupClear: "Change",
   orgLabel: "Organisation",
   orgHint: "Optional",
   sizeLabel: "Group size",

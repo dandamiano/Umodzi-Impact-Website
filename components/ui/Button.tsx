@@ -18,7 +18,7 @@ type ButtonLinkProps = {
 };
 
 /**
- * Ticket-stub buttons — notched left edge, flat sides, slight tilt.
+ * Ticket-stub buttons — notched left edge, flat sides, sitting straight.
  * Reads scrapbook without soft pills or sharp shards.
  */
 function buttonClassName(
@@ -28,11 +28,11 @@ function buttonClassName(
 ) {
   return cn(
     "gallery-stamp shape-ticket inline-flex items-center justify-center text-center font-medium font-display",
-    "-rotate-1 [filter:drop-shadow(3px_4px_0_color-mix(in_srgb,var(--color-brand-navy)_20%,transparent))]",
+    "[filter:drop-shadow(3px_4px_0_color-mix(in_srgb,var(--color-brand-navy)_20%,transparent))]",
     "motion-safe:transition-[transform,colors,filter] motion-safe:duration-300",
-    "hover:rotate-0 hover:-translate-y-0.5 hover:[filter:drop-shadow(4px_6px_0_color-mix(in_srgb,var(--color-brand-navy)_24%,transparent))]",
+    "hover:-translate-y-0.5 hover:[filter:drop-shadow(4px_6px_0_color-mix(in_srgb,var(--color-brand-navy)_24%,transparent))]",
     "active:translate-y-0 active:[filter:drop-shadow(2px_2px_0_color-mix(in_srgb,var(--color-brand-navy)_18%,transparent))]",
-    "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:rotate-[-1deg]",
+    "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
     size === "large" ? "min-h-12 px-6 py-3 pl-7 text-base" : "min-h-11 px-4 py-2 pl-6 text-sm",
     variant === "primary" &&
       "border-2 border-brand-navy/15 bg-brand-orange text-brand-navy hover:bg-[#e07a00]",

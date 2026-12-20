@@ -16,6 +16,11 @@ export type CaseStudy = {
   participants: string;
   themes: readonly string[];
   feedback?: string;
+  /** Survey counts behind the feedback line, for the short proof note. */
+  proof?: {
+    respondents: number;
+    wouldRecommend: number;
+  };
   /** Lead + support photographs for the editorial presentation. */
   photos?: {
     lead: GalleryItem;
@@ -83,6 +88,7 @@ const caseStudies: readonly CaseStudy[] = [
     ],
     feedback:
       "12 respondents rated the overall experience Excellent or Good, and 11 indicated they would recommend Umodzi.",
+    proof: { respondents: 12, wouldRecommend: 11 },
     photos: resolvePhotos("/photos/IMG_9765.jpg", [
       "/photos/IMG_9666.jpg",
       "/photos/IMG_9667.jpg",
@@ -92,6 +98,26 @@ const caseStudies: readonly CaseStudy[] = [
 ];
 
 export const publishedCaseStudies = caseStudies.filter((study) => study.approved);
+
+export type ProofPoint = {
+  client: string;
+  place: string;
+  participants: string;
+  result: string;
+};
+
+/** One line of real proof, from the first published study that has survey counts. */
+export const featuredProof: ProofPoint | undefined = (() => {
+  const study = publishedCaseStudies.find((item) => item.proof);
+  if (!study?.proof) return undefined;
+
+  return {
+    client: study.client,
+    place: study.location.split(",")[0].trim(),
+    participants: study.participants,
+    result: `${study.proof.wouldRecommend} of ${study.proof.respondents} respondents would recommend us`,
+  };
+})();
 
 export const experiencesHeroPhoto: GalleryItem | undefined = photo(
   "/photos/IMG_9674.jpg",

@@ -33,7 +33,6 @@ export function MissionVision({
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="home-dots absolute inset-0 opacity-[0.14]" />
         <span className="absolute top-16 right-[14%] size-2.5 rotate-12 bg-brand-orange/50" />
-        <span className="absolute bottom-24 left-[10%] size-8 -rotate-6 rounded-full border border-brand-teal/20" />
       </div>
 
       <Container className="relative">

@@ -487,6 +487,31 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-orange) 35%, transparent);
 }
 
+/*
+  Punchline: the second half of a split headline.
+  Sits straight in the brand serif (italic) so it reads warm but grown-up.
+  Only the Home hero keeps the hand-drawn squiggle underneath.
+*/
+.gallery-punch {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
+}
+
+/*
+  Phones: photo frames and sticky captions sit straight so small screens stay calm.
+  Stamps and tape keep their tilt. The Home hero fan opts out with data-keep-tilt.
+*/
+@media (max-width: 639px) {
+  main [class*="rotate-"]:has(> .gallery-polaroid):not([data-keep-tilt] *),
+  main .gallery-polaroid[class*="rotate-"]:not([data-keep-tilt] *),
+  main .gallery-sticky[class*="rotate-"] {
+    rotate: none !important;
+  }
+}
+
 /* Cut-corner stamp — all four corners clipped. */
 .stamp-cut {
   clip-path: polygon(
@@ -622,7 +647,8 @@
     animation: audience-marquee 32s linear infinite;
   }
 
-  .audience-marquee:hover .audience-marquee-track {
+  .audience-marquee:hover .audience-marquee-track,
+  .audience-marquee:focus-within .audience-marquee-track {
     animation-play-state: paused;
   }
 
@@ -638,7 +664,7 @@
       width: 100%;
     }
 
-    .audience-marquee-track > :nth-child(n + 7) {
+    .audience-marquee-copy {
       display: none;
     }
   }
@@ -658,13 +684,15 @@
     display: flex;
     width: max-content;
     align-items: flex-end;
-    padding-block: 1.25rem 0.75rem;
+    /* Room for the centre card's lift and scale, so it never clips. */
+    padding-block: 3rem 1.75rem;
     animation: audience-marquee 48s linear infinite;
     will-change: transform;
   }
 
   .photo-strip:hover .photo-strip-track,
-  .photo-strip:focus-within .photo-strip-track {
+  .photo-strip:focus-within .photo-strip-track,
+  .photo-strip.is-paused .photo-strip-track {
     animation-play-state: paused;
   }
 

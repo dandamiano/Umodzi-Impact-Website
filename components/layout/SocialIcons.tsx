@@ -1,4 +1,5 @@
 import type { SocialChannel } from "@/types/content";
+import { site } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 type SocialIconProps = {
@@ -76,7 +77,7 @@ export function SocialIconLinks({
               href={channel.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={channel.label}
+              aria-label={`${site.wordmark} on ${channel.label}`}
               className={cn(
                 "inline-flex size-8 items-center justify-center rounded-md text-current motion-safe:transition-colors",
                 linkClassName,

@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container";
 import { contactPage } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 import type { ContactLink } from "@/data/contact";
 import type { SocialChannel } from "@/types/content";
 
@@ -27,7 +26,6 @@ export function ContactChannels({
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="absolute top-12 left-[12%] size-2 rotate-12 bg-brand-navy/25" />
-        <span className="absolute top-24 right-[14%] size-10 rotate-6 rounded-full border border-dashed border-brand-orange/40" />
       </div>
 
       <Container className="relative">
@@ -50,27 +48,21 @@ export function ContactChannels({
         </header>
 
         <ul className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
-          {links.map((item, index) => (
+          {links.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className={cn(
-                  "inline-flex border-2 border-brand-navy bg-paper px-4 py-2.5 font-display text-sm font-semibold text-brand-navy shadow-soft motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0 hover:bg-wash-teal",
-                  index % 2 === 0 ? "-rotate-2" : "rotate-1",
-                )}
+                className="inline-flex border-2 border-brand-navy bg-paper px-4 py-2.5 font-display text-sm font-semibold text-brand-navy shadow-soft motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:bg-wash-teal"
               >
                 {item.label}
               </a>
             </li>
           ))}
-          {social.map((channel, index) => (
+          {social.map((channel) => (
             <li key={channel.id}>
               <a
                 href={channel.href}
-                className={cn(
-                  "inline-flex border-2 border-brand-teal bg-paper px-4 py-2.5 font-display text-sm font-semibold text-brand-teal shadow-soft motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0 hover:bg-wash-green",
-                  index % 2 === 0 ? "rotate-2" : "-rotate-1",
-                )}
+                className="inline-flex border-2 border-brand-teal bg-paper px-4 py-2.5 font-display text-sm font-semibold text-brand-teal shadow-soft motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:bg-wash-green"
               >
                 {channel.label}
               </a>

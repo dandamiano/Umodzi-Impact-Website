@@ -12,6 +12,7 @@ type HeroDecorProps = {
  */
 export function HeroDecor({ tone = "accent", className }: HeroDecorProps) {
   const energy = tone === "energy";
+  // Inner-page heroes ("accent") show half the marks so the page reads calmer.
 
   return (
     <div
@@ -35,24 +36,22 @@ export function HeroDecor({ tone = "accent", className }: HeroDecorProps) {
           energy ? "bg-white/85" : "bg-brand-orange/90",
         )}
       />
-      <span
-        className={cn(
-          "absolute top-[18%] right-[16%] size-1.5 rounded-full",
-          energy ? "bg-white/55" : "bg-brand-navy/40",
-        )}
-      />
+      {energy ? (
+        <span
+          className="absolute top-[18%] right-[16%] size-1.5 rounded-full bg-white/55"
+        />
+      ) : null}
       <span
         className={cn(
           "absolute top-[26%] right-[11%] size-3.5 rounded-full border",
           energy ? "border-white/45" : "border-brand-orange/65",
         )}
       />
-      <span
-        className={cn(
-          "absolute top-[32%] right-[22%] size-1 rotate-45",
-          energy ? "bg-white/70" : "bg-brand-orange/70",
-        )}
-      />
+      {energy ? (
+        <span
+          className="absolute top-[32%] right-[22%] size-1 rotate-45 bg-white/70"
+        />
+      ) : null}
 
       {/* Left-edge play marks */}
       <span
@@ -61,12 +60,11 @@ export function HeroDecor({ tone = "accent", className }: HeroDecorProps) {
           energy ? "border-white/30" : "border-brand-orange/40",
         )}
       />
-      <span
-        className={cn(
-          "absolute top-[46%] left-[7%] size-2 rotate-45",
-          energy ? "bg-white/65" : "bg-brand-orange/75",
-        )}
-      />
+      {energy ? (
+        <span
+          className="absolute top-[46%] left-[7%] size-2 rotate-45 bg-white/65"
+        />
+      ) : null}
       <span
         className={cn(
           "absolute bottom-[30%] left-[12%] hidden size-8 rotate-12 rounded-full border lg:block",
@@ -75,24 +73,22 @@ export function HeroDecor({ tone = "accent", className }: HeroDecorProps) {
       />
 
       {/* Lower-right quiet accents */}
-      <span
-        className={cn(
-          "absolute right-[8%] bottom-[36%] hidden size-14 rotate-6 rounded-full border border-dashed lg:block",
-          energy ? "border-white/28" : "border-brand-orange/35",
-        )}
-      />
+      {energy ? (
+        <span
+          className="absolute right-[8%] bottom-[36%] hidden size-14 rotate-6 rounded-full border border-dashed lg:block border-white/28"
+        />
+      ) : null}
       <span
         className={cn(
           "absolute right-[18%] bottom-[22%] size-1.5 rounded-full",
           energy ? "bg-white/50" : "bg-brand-orange/55",
         )}
       />
-      <span
-        className={cn(
-          "absolute top-[58%] right-[28%] hidden size-2 rotate-12 sm:block",
-          energy ? "bg-white/40" : "bg-brand-navy/30",
-        )}
-      />
+      {energy ? (
+        <span
+          className="absolute top-[58%] right-[28%] hidden size-2 rotate-12 sm:block bg-white/40"
+        />
+      ) : null}
 
       {/* Tiny squiggle — home energy only, keeps secondary heroes quieter */}
       {energy ? (

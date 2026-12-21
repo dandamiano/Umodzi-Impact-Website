@@ -132,16 +132,6 @@
     8px 8px;
 }
 
-/* Legacy aliases — keep PackageCard / CallToAction working. */
-.hero-energy-dots {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, white 34%, transparent) 1.1px,
-    transparent 1.1px
-  );
-  background-size: 15px 15px;
-}
-
 /* Secondary heroes — warm wash + orange accents (energy without fatigue). */
 .hero-accent-glow {
   background-image:
@@ -594,7 +584,68 @@
      About: mission/vision + values scroll reveals.
   Hover transitions and form feedback stay; other below-fold rise/scribble stay static.
 */
+/*
+  Top picks: each polaroid drops onto the page, settles, and develops from pale to full colour.
+  GalleryStrip sets data-animate (only when motion is allowed) and data-shown per photo in view.
+*/
+@keyframes photo-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-2rem) rotate(-5deg) scale(1.06);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0.25rem) rotate(1deg) scale(0.99);
+  }
+  80% {
+    transform: translateY(-0.1rem) rotate(-0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes photo-develop {
+  from {
+    filter: sepia(0.55) saturate(0.25) brightness(1.45) contrast(0.8) blur(1px);
+  }
+  to {
+    filter: none;
+  }
+}
+
+/* Full view: each photo eases in as you move between them */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .lightbox-in {
+    animation: lightbox-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-animate] > .photo-drop:not([data-shown]) {
+    opacity: 0;
+  }
+
+  [data-animate] > .photo-drop[data-shown] {
+    animation: photo-drop 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--drop-delay, 0ms) both;
+  }
+
+  [data-animate] > .photo-drop[data-shown] button img {
+    animation: photo-develop 1.6s ease-out calc(var(--drop-delay, 0ms) + 0.2s)
+      both;
+  }
+
   .motion-enter .home-rise {
     animation: home-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   }

@@ -21,7 +21,7 @@ type PageHeroProps = {
   support?: GalleryItem;
 };
 
-/** Scrapbook hero shared by the Services and Packages pages (same layout as the About hero). */
+/** Scrapbook hero shared by the Services, Packages, Experiences and Gallery pages (same layout as the About hero). */
 export function PageHero({
   brandLabel,
   headlineLead,

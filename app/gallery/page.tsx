@@ -1,38 +1,29 @@
 import type { Metadata } from "next";
-import { CallToAction } from "@/components/ui/CallToAction";
-import { GalleryScrapbook } from "@/components/ui/GalleryScrapbook";
+import { GalleryPortfolio } from "@/components/ui/GalleryPortfolio";
 import {
-  galleryHeroCollage,
-  galleryItems,
+  galleryClosingPhoto,
+  galleryHeroPhoto,
+  galleryPhrases,
   gallerySpotlight,
+  gallerySupportPhoto,
+  galleryWall,
 } from "@/data/gallery";
 import { galleryPage } from "@/lib/constants";
-import { enquiryLink } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description:
-    "Good times and stronger connections. Photographs from Umodzi Impact Hub team experiences across Malawi.",
+  title: galleryPage.title,
+  description: galleryPage.description,
 };
 
 export default function GalleryPage() {
   return (
-    <>
-      <GalleryScrapbook
-        collage={galleryHeroCollage}
-        spotlight={gallerySpotlight}
-        wall={galleryItems}
-      />
-      <CallToAction
-        decorated
-        eyebrow={galleryPage.ctaEyebrow}
-        title={galleryPage.ctaTitle}
-        description={galleryPage.ctaDescription}
-        action={{
-          href: enquiryLink.href,
-          label: enquiryLink.label,
-        }}
-      />
-    </>
+    <GalleryPortfolio
+      spotlight={gallerySpotlight}
+      wall={galleryWall}
+      heroPhoto={galleryHeroPhoto}
+      supportPhoto={gallerySupportPhoto}
+      closingPhoto={galleryClosingPhoto}
+      phrases={galleryPhrases}
+    />
   );
 }

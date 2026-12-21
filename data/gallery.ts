@@ -259,7 +259,7 @@ export const galleryItems: readonly GalleryItem[] = [
   },
   {
     src: "/photos/IMG_9528.jpg",
-    alt: "A facilitator speaks with participants who are holding blue bands.",
+    alt: "A laughing participant hands a small object to a teammate while blindfolded participants walk past.",
     width: 1600,
     height: 1067,
   },
@@ -640,10 +640,7 @@ export function homeServicePhoto(groupId: string): GalleryItem | undefined {
   return src ? galleryItems.find((item) => item.src === src) : undefined;
 }
 
-function featuredFrom(
-  src: string,
-  caption: string,
-): FeaturedPhoto | undefined {
+function featuredFrom(src: string, caption: string): FeaturedPhoto | undefined {
   const item = galleryItems.find((photo) => photo.src === src);
   return item ? { ...item, caption } : undefined;
 }
@@ -678,35 +675,134 @@ export const aboutClosingPhoto =
   galleryItems.find((item) => item.src === "/photos/IMG_9447.jpg") ??
   aboutHeroPhoto;
 
-/** Edge-to-edge scrapbook strip on the gallery hero. */
-export const galleryHeroCollage = [
-  "/photos/IMG_9447.jpg",
-  "/photos/IMG_2510.jpg",
-  "/photos/IMG_9289.jpg",
-  "/photos/IMG_2545.jpg",
-  "/photos/IMG_9783.jpg",
-]
-  .map((src) => galleryItems.find((photo) => photo.src === src))
-  .filter((photo): photo is GalleryItem => Boolean(photo));
+/** Gallery hero, its tucked-in support photo and the closing postcard: none used on other pages. */
+export const galleryHeroPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_9564.jpg",
+);
+
+export const gallerySupportPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_9770.jpg",
+);
+
+export const galleryClosingPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_9417.jpg",
+);
 
 /**
- * Captioned spotlight — witty labels, separate from accessibility alt text.
- * Paginated 4 at a time (2 columns × 2 rows on every device).
+ * Captioned spotlight: short labels, separate from accessibility alt text.
+ * Two rows per page (4 photos on phones and tablets, 8 on desktop).
  */
 export const gallerySpotlight = [
   featuredFrom("/photos/IMG_9289.jpg", "Guided reflection"),
   featuredFrom("/photos/IMG_2510.jpg", "Building trust"),
   featuredFrom("/photos/IMG_2545.jpg", "Problem-solving together"),
-  featuredFrom("/photos/IMG_9447.jpg", "Shared goals"),
   featuredFrom("/photos/IMG_9493.jpg", "A moment to notice"),
   featuredFrom("/photos/IMG_9783.jpg", "Thumbs up"),
+  featuredFrom("/photos/IMG_9447.jpg", "Shared goals"),
   featuredFrom("/photos/IMG_2519.jpg", "Playful pose"),
   featuredFrom("/photos/IMG_9795.jpg", "Front and centre"),
   featuredFrom("/photos/IMG_2534.jpg", "Hands in"),
   featuredFrom("/photos/IMG_9762.jpg", "Outdoor focus"),
-  featuredFrom("/photos/IMG_2522.jpg", "Side by side"),
-  featuredFrom("/photos/IMG_2515.jpg", "On safari"),
+  featuredFrom("/photos/IMG_9670.jpg", "Show and tell"),
+  featuredFrom("/photos/IMG_9528.jpg", "Passing it on"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
+
+/**
+ * The paged wall: one photo per moment, ordered so similar shots never sit together.
+ * Burst shots and repeats of the hero, Top picks and closing photos are left out here;
+ * they stay in galleryItems because other pages use some of them.
+ */
+export const galleryWall = [
+  "/photos/IMG_2497.jpg",
+  "/photos/IMG_2502.jpg",
+  "/photos/IMG_2511.jpg",
+  "/photos/IMG_9466.jpg",
+  "/photos/IMG_2539.jpg",
+  "/photos/IMG_9540.jpg",
+  "/photos/IMG_9422.jpg",
+  "/photos/IMG_9645.jpg",
+  "/photos/IMG_9482.jpg",
+  "/photos/IMG_2531.jpg",
+  "/photos/IMG_9608.jpg",
+  "/photos/IMG_9748.jpg",
+  "/photos/IMG_9457.jpg",
+  "/photos/IMG_9629.jpg",
+  "/photos/IMG_9334.jpg",
+  "/photos/IMG_9666.jpg",
+  "/photos/IMG_2553.jpg",
+  "/photos/IMG_9777.jpg",
+  "/photos/IMG_9489.jpg",
+  "/photos/IMG_9571.jpg",
+  "/photos/IMG_9475.jpg",
+  "/photos/IMG_9637.jpg",
+  "/photos/IMG_9298.jpg",
+  "/photos/IMG_9544.jpg",
+  "/photos/IMG_9785.jpg",
+  "/photos/IMG_9621.jpg",
+  "/photos/IMG_2528.jpg",
+  "/photos/IMG_9697.jpg",
+  "/photos/IMG_9755.jpg",
+  "/photos/IMG_9649.jpg",
+  "/photos/IMG_9496.jpg",
+  "/photos/IMG_9674.jpg",
+]
+  .map((src) => galleryItems.find((photo) => photo.src === src))
+  .filter((photo): photo is GalleryItem => Boolean(photo));
+
+/**
+ * Full-view lines: a short team-building phrase about what is happening in each photo.
+ * The alt text stays the description for screen readers.
+ */
+export const galleryPhrases: Readonly<Record<string, string>> = {
+  "/photos/IMG_9289.jpg": "Every voice gets heard when the circle is open.",
+  "/photos/IMG_2510.jpg": "Trust starts when you can't see where you're going.",
+  "/photos/IMG_2545.jpg":
+    "Many hands, one puzzle: the answer comes from everyone.",
+  "/photos/IMG_9447.jpg": "Bigger team, same goal, everyone in the picture.",
+  "/photos/IMG_9493.jpg": "A whole circle cheering on one careful reach.",
+  "/photos/IMG_9783.jpg": "Confidence grows when the team has your back.",
+  "/photos/IMG_2519.jpg":
+    "A team that can be silly together can be honest together.",
+  "/photos/IMG_9795.jpg": "Standing tall, proud of the team.",
+  "/photos/IMG_2534.jpg": "Heads together until the pieces fit.",
+  "/photos/IMG_9762.jpg": "Different roles, one line, one team.",
+  "/photos/IMG_9670.jpg": "Small finds spark big conversations.",
+  "/photos/IMG_9528.jpg": "A smile and a handover keep the whole team moving.",
+  "/photos/IMG_2497.jpg": "Two thumbs up for a day well spent.",
+  "/photos/IMG_2502.jpg": "Slow down and notice the small things.",
+  "/photos/IMG_2511.jpg":
+    "Guide well, and your teammate walks with confidence.",
+  "/photos/IMG_9466.jpg": "Out here, patience is part of the lesson.",
+  "/photos/IMG_2539.jpg": "Sorting ideas, one card at a time.",
+  "/photos/IMG_9540.jpg": "Clear instructions, then it's over to the team.",
+  "/photos/IMG_9422.jpg": "Good teams start with good company.",
+  "/photos/IMG_9645.jpg": "Turning what we learned into what we'll do.",
+  "/photos/IMG_9482.jpg": "Blindfolds on, trust switched on.",
+  "/photos/IMG_2531.jpg": "Ready to set up the next challenge.",
+  "/photos/IMG_9608.jpg": "Real conversations happen across the table.",
+  "/photos/IMG_9748.jpg": "All smiles once the ice is broken.",
+  "/photos/IMG_9457.jpg": "Leaning out for a better view, together.",
+  "/photos/IMG_9629.jpg": "Nobody figures it out alone.",
+  "/photos/IMG_9334.jpg": "Conservation lessons, up close.",
+  "/photos/IMG_9666.jpg": "Close circle, open talk.",
+  "/photos/IMG_2553.jpg": "Plans get better with every voice at the table.",
+  "/photos/IMG_9777.jpg": "Arms crossed, ready for the next round.",
+  "/photos/IMG_9489.jpg":
+    "Listen closely: your teammates' words are your eyes.",
+  "/photos/IMG_9571.jpg": "Small groups, big ideas.",
+  "/photos/IMG_9475.jpg": "Quiet company on the walk.",
+  "/photos/IMG_9637.jpg": "Good teammates listen first.",
+  "/photos/IMG_9298.jpg": "Stronger together, like a herd.",
+  "/photos/IMG_9544.jpg": "Hold on together and the line stays strong.",
+  "/photos/IMG_9785.jpg": "A breather between challenges.",
+  "/photos/IMG_9621.jpg": "One step at a time, guided by the team.",
+  "/photos/IMG_2528.jpg": "Working it out, side by side.",
+  "/photos/IMG_9697.jpg": "Quick huddle, clear plan.",
+  "/photos/IMG_9755.jpg": "Proud to be part of the team.",
+  "/photos/IMG_9649.jpg": "Ideas shared around the picnic table.",
+  "/photos/IMG_9496.jpg": "Hand on a shoulder, follow the lead.",
+  "/photos/IMG_9674.jpg": "Everyone gathers round to finish the task.",
+};
 
 /** Look up a gallery photo by its src (used by data files that reference photos by path). */
 export function galleryPhoto(src: string): GalleryItem | undefined {

@@ -100,24 +100,42 @@ export const homePage = {
 } as const;
 
 export const galleryPage = {
+  brandLabel: "Umodzi Impact",
   title: "Gallery",
+  description:
+    "Good times and stronger connections. Photographs from Umodzi Impact team experiences across Malawi.",
   headlineLead: "Good times.",
   headlinePunch: "Stronger connections.",
-  lede: "Circles, challenges, and quiet pauses from experiences across Malawi.",
-  stamp: "Field notes",
-  heroPrimary: { href: "/contact", label: "Plan your day →" },
-  heroSecondary: { href: "#gallery-spotlight", label: "Keep browsing" },
+  lede: "Photos from our team days across Malawi: circles, challenges and quiet pauses.",
+  heroPrimary: { href: "#gallery-spotlight", label: "See the photos →" },
+  heroSecondary: { href: "/contact", label: "Or plan your day" },
+  photoStamp: "Straight from the field",
+  stamp: "Photo album",
+  spotlightStamp: "Top picks",
   spotlightTitle: "Moments worth naming",
-  spotlightLede: "Two rows at a time. More photos on bigger screens. Flip for more.",
+  wallStamp: "Keep flipping",
   wallTitle: "The rest of the scrapbook",
-  wallLede: "Two rows that flex with your screen. Flip for more team energy.",
+  wallLede: "Every other moment, a page at a time.",
+  wallNavLabel: "Scrapbook pages",
+  wallEmpty: "More photographs are on their way.",
   wallPrev: "Back a page",
   wallNext: "Next page",
   wallPageOf: "Page",
-  ctaEyebrow: "Your turn",
-  ctaTitle: "Bring this energy to your team",
-  ctaDescription:
-    "Tell us your group size and goals. We will shape a day that feels this alive.",
+  stripPrev: "Scroll back",
+  stripNext: "Scroll for more",
+  enlargeLabel: "Enlarge photo",
+  lightboxPhoto: "Photo",
+  lightboxPrev: "Previous photo",
+  lightboxNext: "Next photo",
+  lightboxClose: "Close",
+  closingStamp: "Your turn",
+  closingTitleLead: "Bring this energy",
+  closingTitlePunch: "to your team.",
+  closingLede:
+    "Tell us your group size and goals. We'll shape a day that feels this alive.",
+  closingSignoff: "Umodzi Impact team",
+  closingPhotoStamp: "Your team, next",
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
 } as const;
 
 export const aboutPage = {

@@ -647,20 +647,23 @@ function featuredFrom(src: string, caption: string): FeaturedPhoto | undefined {
 
 export const featuredPhotograph = featuredFrom(
   "/photos/IMG_9289.jpg",
-  "Guided reflection",
+  "Every voice heard",
 );
 
-/** Home "From the field" strip: varied moments, none repeated elsewhere on Home. */
+/**
+ * Home "From the field" strip: varied moments, none repeated elsewhere on Home.
+ * Captions say what the moment builds, not what the photo shows (that's the alt text).
+ */
 export const featuredPhotographSupports = [
-  featuredFrom("/photos/IMG_2545.jpg", "Problem-solving together"),
-  featuredFrom("/photos/IMG_9496.jpg", "Trust walk"),
-  featuredFrom("/photos/IMG_9493.jpg", "Watching every move"),
-  featuredFrom("/photos/IMG_9629.jpg", "Guiding a teammate"),
-  featuredFrom("/photos/IMG_9666.jpg", "Close-circle talk"),
-  featuredFrom("/photos/IMG_9645.jpg", "Notes on the flipchart"),
-  featuredFrom("/photos/IMG_9466.jpg", "Wild company"),
-  featuredFrom("/photos/IMG_9457.jpg", "On the move"),
-  featuredFrom("/photos/IMG_9298.jpg", "By the rhino wall"),
+  featuredFrom("/photos/IMG_2545.jpg", "Pieces click together"),
+  featuredFrom("/photos/IMG_9496.jpg", "Trust the lead"),
+  featuredFrom("/photos/IMG_9493.jpg", "Everyone's rooting for you"),
+  featuredFrom("/photos/IMG_9629.jpg", "Nobody goes it alone"),
+  featuredFrom("/photos/IMG_9666.jpg", "Room to speak up"),
+  featuredFrom("/photos/IMG_9645.jpg", "Lessons into action"),
+  featuredFrom("/photos/IMG_9466.jpg", "Patience, practised"),
+  featuredFrom("/photos/IMG_9457.jpg", "Seeing it together"),
+  featuredFrom("/photos/IMG_9298.jpg", "Stronger as a herd"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
 
 export const aboutHeroPhoto = galleryItems.find(

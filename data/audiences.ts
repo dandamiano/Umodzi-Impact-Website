@@ -15,11 +15,11 @@ export type AudienceItem = {
 };
 
 export const audienceItems: readonly AudienceItem[] = [
-  { label: "Organisations", icon: "organisations" },
-  { label: "Institutions", icon: "institutions" },
-  { label: "Youth and student groups", icon: "youth" },
-  { label: "Faith communities", icon: "faith" },
-  { label: "Families", icon: "families" },
+  { label: "Companies & NGOs", icon: "organisations" },
+  { label: "Schools & institutions", icon: "institutions" },
+  { label: "Youth & student groups", icon: "youth" },
+  { label: "Churches & faith groups", icon: "faith" },
+  { label: "Families & reunions", icon: "families" },
   { label: "Other groups", icon: "other" },
 ] as const;
 

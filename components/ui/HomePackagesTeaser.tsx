@@ -114,7 +114,7 @@ export function HomePackagesTeaser({ items, photo }: HomePackagesTeaserProps) {
                 style={{ clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)" }}
               />
               <span className="font-display text-[0.55rem] font-semibold tracking-[0.18em] text-brand-navy/45 uppercase">
-                Depth runway
+                Four steps
               </span>
               <span
                 aria-hidden="true"

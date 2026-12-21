@@ -11,7 +11,7 @@ import { servicesPage } from "@/lib/constants";
 export const metadata: Metadata = {
   title: servicesPage.title,
   description:
-    "Facilitation, logistics, and capture. Modules you can assemble into a full team experience.",
+    "Facilitation, logistics and photography for team days in Malawi. Pick one service, or let us look after the whole day.",
 };
 
 export default function ServicesPage() {

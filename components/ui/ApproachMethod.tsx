@@ -15,7 +15,7 @@ export function ApproachMethod({
   title,
   lede,
   pillars,
-  cta = { href: "/about", label: "About Umodzi Impact Hub" },
+  cta = { href: "/about", label: "About Umodzi Impact" },
 }: ApproachMethodProps) {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)] lg:gap-12 xl:gap-16">

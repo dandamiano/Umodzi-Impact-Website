@@ -10,7 +10,7 @@ import { galleryPage } from "@/lib/constants";
 export const metadata: Metadata = {
   title: galleryPage.title,
   description:
-    "Good times and stronger connections. Photographs from Umodzi Impact Hub team experiences across Malawi.",
+    "Good times and stronger connections. Photographs from Umodzi Impact team experiences across Malawi.",
 };
 
 export default function GalleryPage() {

@@ -11,63 +11,63 @@ export const services: readonly ServiceOffering[] = [
     id: "team-building",
     name: "Team Building and Facilitation",
     bullets: [
-      "Engaging activities that strengthen communication, trust, collaboration, leadership, and team cohesion.",
+      "Hands-on activities that build trust and get people talking.",
     ],
   },
   {
     id: "retreat-planning",
     name: "Team Retreat Planning and Coordination",
     bullets: [
-      "End-to-end retreat coordination, from programme design and scheduling to on-the-day support.",
+      "We plan and run the day, so your team only has to show up.",
     ],
   },
   {
     id: "venue-sourcing",
     name: "Venue Sourcing and Booking",
     bullets: [
-      "Find and secure venues that fit your team size, budget, location, and experience goals.",
+      "A place that fits your group, found and booked for you.",
     ],
   },
   {
     id: "transport",
     name: "Transport Coordination",
     bullets: [
-      "Smooth participant transfers to and from team-building and retreat venues.",
+      "Everyone there and back, on time.",
     ],
   },
   {
     id: "catering",
     name: "Catering and Refreshments",
     bullets: [
-      "Meals, snacks, and refreshments planned around your programme, budget, and dietary needs.",
+      "Meals and breaks timed to keep the energy up.",
     ],
   },
   {
     id: "event-branding",
     name: "Event Branding and Setup",
     bullets: [
-      "Banners, signage, and branded spaces that make the day feel professional and memorable.",
+      "Simple branding and setup so the day feels like yours.",
     ],
   },
   {
     id: "merchandise",
     name: "Team T-Shirts and Merchandise",
     bullets: [
-      "Custom team apparel and merchandise that build identity and lasting memories.",
+      "Matching shirts or takeaways your team will keep.",
     ],
   },
   {
     id: "photography",
     name: "Photography and Event Documentation",
     bullets: [
-      "Professional photography of key moments so teams can keep and share the experience.",
+      "Photos of the day, taken without getting in the way.",
     ],
   },
   {
     id: "team-dynamics",
     name: "Team Dynamics Assessment",
     bullets: [
-      "Assessments that reveal strengths, working styles, communication patterns, and growth areas.",
+      "We watch how your team works together and share what we see.",
     ],
   },
   {
@@ -82,14 +82,14 @@ export const services: readonly ServiceOffering[] = [
     id: "leadership-retreats",
     name: "Leadership and Executive Retreats",
     bullets: [
-      "Custom retreats for leadership teams seeking strategic alignment, development, and stronger performance.",
+      "Time away for leaders to think, decide and reconnect.",
     ],
   },
   {
     id: "customised-experiences",
     name: "Customised Team Experiences",
     bullets: [
-      "Tailor-made experiences shaped around your objectives, team size, budget, and location.",
+      "A day built around your people, place and purpose.",
     ],
   },
 ];

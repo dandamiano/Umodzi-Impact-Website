@@ -638,13 +638,13 @@ function featuredFrom(
 
 export const featuredPhotograph = featuredFrom(
   "/photos/IMG_9289.jpg",
-  "Looking back",
+  "Every voice heard",
 );
 
 export const featuredPhotographSupports = [
-  featuredFrom("/photos/IMG_2510.jpg", "Circle up"),
-  featuredFrom("/photos/IMG_2545.jpg", "Heads together"),
-  featuredFrom("/photos/IMG_9493.jpg", "Soft landing"),
+  featuredFrom("/photos/IMG_2510.jpg", "Trust, eyes closed"),
+  featuredFrom("/photos/IMG_2545.jpg", "Pieces click together"),
+  featuredFrom("/photos/IMG_9493.jpg", "Everyone's rooting for you"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
 
 export const aboutHeroPhoto = galleryItems.find(

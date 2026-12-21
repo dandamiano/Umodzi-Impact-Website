@@ -11,10 +11,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Connect",
     step: 1,
     duration: "2–3 hours",
-    outcome: "Trust and first-team chemistry",
+    outcome: "Trust and team chemistry",
     summary:
       "A fun and engaging introductory team-building experience designed to help teams connect, communicate, build trust, and enjoy working together.",
-    idealFor: "Small businesses, NGOs, schools, and teams looking to strengthen relationships.",
+    idealFor: "Small businesses, NGOs, schools and new teams.",
     inclusionsLead: "Activities include",
     inclusions: [
       "Icebreakers",
@@ -23,7 +23,8 @@ export const packages: readonly PackageOffering[] = [
       "Guided reflection",
     ],
     tier: "light",
-    enquiryLabel: "Enquire about Connect",
+    badge: "Start here",
+    enquiryLabel: "Ask about Connect",
     photo: galleryItems.find((photo) => photo.src === "/photos/IMG_2510.jpg"),
     pricing: {
       approved: false,
@@ -36,11 +37,11 @@ export const packages: readonly PackageOffering[] = [
     name: "Collaborate",
     step: 2,
     duration: "4–5 hours",
-    outcome: "Stronger collaboration and healthy dynamics",
+    outcome: "Better teamwork and healthy dynamics",
     summary:
       "A deeper team-building experience focused on collaboration, problem-solving, leadership, and healthy team dynamics.",
-    idealFor: "Corporate departments, organisations, NGOs, and established teams.",
-    inclusionsLead: "Includes Connect activities plus",
+    idealFor: "Departments, organisations, NGOs and established teams.",
+    inclusionsLead: "Everything in Connect, plus",
     inclusions: [
       "Problem-solving",
       "Leadership",
@@ -50,7 +51,7 @@ export const packages: readonly PackageOffering[] = [
       "Certificates",
     ],
     tier: "standard",
-    enquiryLabel: "Enquire about Collaborate",
+    enquiryLabel: "Ask about Collaborate",
     photo: galleryItems.find((photo) => photo.src === "/photos/IMG_2545.jpg"),
     pricing: {
       approved: false,
@@ -63,11 +64,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Transform",
     step: 3,
     duration: "Full day · 8 hours",
-    outcome: "Leadership, strategy, and lasting alignment",
+    outcome: "Leadership, strategy and alignment",
     summary:
       "A full-day immersive team experience designed to strengthen teamwork, leadership, strategic thinking, and organisational alignment.",
-    idealFor:
-      "Annual staff retreats, leadership teams, organisations, and teams seeking a deeper transformation experience.",
+    idealFor: "Annual staff retreats and leadership teams.",
     inclusionsLead: "Includes",
     inclusions: [
       "Customised leadership simulations",
@@ -79,7 +79,8 @@ export const packages: readonly PackageOffering[] = [
       "A final report",
     ],
     tier: "featured",
-    enquiryLabel: "Plan Transform",
+    badge: "Full team, full day",
+    enquiryLabel: "Plan a Transform day",
     photo: galleryItems.find((photo) => photo.src === "/photos/IMG_9289.jpg"),
     pricing: {
       approved: false,
@@ -92,10 +93,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Executive Leadership Forum",
     step: 4,
     duration: "1–2 day retreat",
-    outcome: "Board-level clarity and organisational performance",
+    outcome: "Clearer leadership and strategy",
     summary:
       "A customised retreat designed to strengthen leadership, strategic alignment, team dynamics, and organisational performance.",
-    idealFor: "CEOs, senior management, boards, and leadership teams.",
+    idealFor: "CEOs, senior managers and boards.",
     inclusionsLead: "May include",
     inclusions: [
       "Leadership coaches or speakers",
@@ -105,12 +106,12 @@ export const packages: readonly PackageOffering[] = [
       "Action planning",
     ],
     tier: "executive",
-    enquiryLabel: "Book a forum",
+    enquiryLabel: "Ask about the forum",
     photo: galleryItems.find((photo) => photo.src === "/photos/IMG_9645.jpg"),
     pricing: {
       approved: false,
       starting: "MWK 2,500,000",
-      note: "Accommodation is excluded from the supplied package information.",
+      note: "Accommodation not included.",
     },
   },
 ];

@@ -9,26 +9,26 @@ export const approachPillars: readonly ApproachPillar[] = [
   {
     id: "connection",
     name: "Connection",
-    summary: "Build genuine rapport so people feel safe enough to show up as a team.",
+    summary: "Names, laughs and quick games, so everyone feels safe to show up.",
   },
   {
     id: "collaboration",
     name: "Collaboration",
-    summary: "Practice working together under shared goals, roles, and real constraints.",
+    summary: "Hands-on tasks the group can only solve by planning and talking together.",
   },
   {
     id: "fun",
     name: "Fun",
-    summary: "Keep energy high so learning sticks and participation stays natural.",
+    summary: "Guide and be guided. The energy stays high, so the lessons stick.",
   },
   {
     id: "reflection",
     name: "Reflection",
-    summary: "Pause to notice what worked, what strained, and what the team can carry forward.",
+    summary: "A facilitated talk on what worked, what was hard, and why.",
   },
   {
     id: "purposeful-learning",
-    name: "Purposeful learning",
-    summary: "Close with clear takeaways that strengthen communication, trust, and leadership.",
+    name: "Learning",
+    summary: "Clear lessons on trust and leadership to take back to work.",
   },
 ] as const;

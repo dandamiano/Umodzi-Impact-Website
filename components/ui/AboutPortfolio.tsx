@@ -138,8 +138,8 @@ function AboutHero({
                 />
 
                 <h1 className="font-billboard text-[clamp(1.85rem,4.2vw,3rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase leading-[1.05] lg:whitespace-nowrap">
-                  <span>{aboutPage.headlineLead} </span>
-                  <span className="text-brand-orange">
+                  <span className="block">{aboutPage.headlineLead}</span>
+                  <span className="block text-brand-orange">
                     {aboutPage.headlinePunch}
                   </span>
                 </h1>

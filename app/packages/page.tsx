@@ -11,7 +11,7 @@ import { packagesPage } from "@/lib/constants";
 export const metadata: Metadata = {
   title: packagesPage.title,
   description:
-    "Connect, Collaborate, Transform, and the Executive Leadership Forum. Four package depths from a short session to a full retreat.",
+    "Connect, Collaborate, Transform and the Executive Leadership Forum: four team experiences, from a two-hour session to a two-day leadership retreat.",
 };
 
 export default function PackagesPage() {

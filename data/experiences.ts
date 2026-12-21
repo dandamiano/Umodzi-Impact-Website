@@ -71,7 +71,7 @@ const caseStudies: readonly CaseStudy[] = [
     approved: true,
     shortTitle: "Lessons in Conservation",
     title: "Lessons in Conservation Team-Building Experience",
-    summary: "Team-building experience in Liwonde National Park",
+    summary: "Three days of talking, teamwork and reflection.",
     client: "Lessons in Conservation",
     date: "28–30 August 2026",
     location: "Liwonde National Park, Malawi",
@@ -86,9 +86,10 @@ const caseStudies: readonly CaseStudy[] = [
       "Alignment",
     ],
     testimonial: {
+      // Survey result, not a client's own words: keep the counts exact.
       quote:
-        "Most of the team rated the experience Excellent or Good, and nearly everyone said they would recommend Umodzi.",
-      attribution: "Lessons in Conservation",
+        "All 12 respondents rated the overall experience Excellent or Good, and 11 of 12 would recommend Umodzi.",
+      attribution: "Participant survey, Lessons in Conservation",
     },
     photos: resolvePhotos("/photos/IMG_9765.jpg", [
       "/photos/IMG_9666.jpg",

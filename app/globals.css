@@ -47,7 +47,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-orange);
+    outline: 2px solid var(--color-brand-teal);
     outline-offset: 3px;
   }
 
@@ -698,7 +698,8 @@
   }
 
   .audience-marquee:hover .audience-marquee-track,
-  .audience-marquee:focus-within .audience-marquee-track {
+  .audience-marquee:focus-within .audience-marquee-track,
+  .audience-marquee.is-paused .audience-marquee-track {
     animation-play-state: paused;
   }
 

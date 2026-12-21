@@ -3,6 +3,7 @@ import { EB_Garamond, Montserrat } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/lib/constants";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -20,6 +21,8 @@ const garamond = EB_Garamond({
 });
 
 export const metadata: Metadata = {
+  // Trailing slash keeps the GitHub Pages subpath when relative URLs resolve.
+  metadataBase: new URL(`${siteUrl}/`),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,

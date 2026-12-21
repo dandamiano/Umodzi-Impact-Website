@@ -27,11 +27,13 @@ export function TeamShowcase() {
     if (total < 2 || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const timer = window.setTimeout(() => {
+    // An interval (not a one-shot timeout) so a tick skipped while the tab is
+    // hidden does not stop the rotation for good.
+    const timer = window.setInterval(() => {
       if (!document.hidden) setActive((current) => (current + 1) % total);
     }, AUTO_ADVANCE_MS);
 
-    return () => window.clearTimeout(timer);
+    return () => window.clearInterval(timer);
   }, [total, paused, active]);
 
   if (total === 0) return null;
@@ -60,8 +62,9 @@ export function TeamShowcase() {
         </span>
       </div>
 
+      {/* Announce only changes the visitor makes, not every auto-advance. */}
       <div
-        aria-live="polite"
+        aria-live={paused ? "polite" : "off"}
         className="flex flex-col gap-6 px-5 pt-8 pb-6 sm:px-7 lg:flex-row lg:items-center lg:gap-12 lg:px-10 lg:py-10"
       >
         <div className="relative mx-auto w-[18rem] shrink-0 sm:w-[20rem] lg:mx-0 lg:w-[22rem]">

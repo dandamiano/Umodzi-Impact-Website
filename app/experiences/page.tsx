@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ExperiencePortfolio } from "@/components/ui/ExperiencePortfolio";
 import {
   experiencePortfolioThemes,
@@ -9,10 +10,11 @@ import {
 } from "@/data/experiences";
 import { experiencesPage } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: experiencesPage.title,
   description: experiencesPage.description,
-};
+  path: "/experiences/",
+});
 
 export default function ExperiencesPage() {
   return (

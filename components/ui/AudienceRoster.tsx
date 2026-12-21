@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AudienceMarquee } from "@/components/ui/AudienceMarquee";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { homePage } from "@/lib/constants";
@@ -90,7 +91,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
               </p>
             </header>
 
-            <div className="audience-marquee mt-4 sm:mt-5 lg:mt-3">
+            <AudienceMarquee>
               <ul className="audience-marquee-track">
                 {loopItems.map((item, index) => {
                   const isCopy = index >= items.length;
@@ -124,7 +125,7 @@ export function AudienceRoster({ titleId, items, photo }: AudienceRosterProps) {
                   );
                 })}
               </ul>
-            </div>
+            </AudienceMarquee>
 
             <p className="home-rise mt-4 text-sm text-brand-navy/70 sm:text-base">
               {homePage.audienceMore}{" "}

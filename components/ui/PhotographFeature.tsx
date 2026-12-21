@@ -262,7 +262,6 @@ export function PhotographFeature({
         <button
           type="button"
           onClick={() => setStopped((value) => !value)}
-          aria-pressed={stopped}
           className="inline-flex min-h-9 items-center gap-1.5 border border-brand-navy/20 bg-paper px-3 font-display text-xs font-medium text-brand-navy/75 motion-safe:transition-colors hover:border-brand-teal hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal motion-reduce:hidden"
         >
           {stopped ? (

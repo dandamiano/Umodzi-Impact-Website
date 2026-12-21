@@ -20,6 +20,7 @@ export function MobileNavigation() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const dialogRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   function closeMenu() {
     setOpenPath(null);
@@ -44,7 +45,11 @@ export function MobileNavigation() {
         return;
       }
 
-      const focusable = focusableItems(dialogRef.current);
+      // The close (X) toggle sits outside the panel; keep it in the Tab cycle.
+      const focusable = [
+        ...(toggleRef.current ? [toggleRef.current] : []),
+        ...focusableItems(dialogRef.current),
+      ];
       if (focusable.length === 0) {
         return;
       }
@@ -77,6 +82,7 @@ export function MobileNavigation() {
   return (
     <div className="md:hidden">
       <button
+        ref={toggleRef}
         type="button"
         className="relative z-50 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-brand-navy/15 bg-mist text-brand-navy"
         aria-expanded={open}

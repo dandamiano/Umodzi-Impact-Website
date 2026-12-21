@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { findAudience } from "@/data/audiences";
@@ -68,6 +68,15 @@ const readUrlService = () => {
   );
 };
 
+/** A package that matches a focus (`?package=transform`) pre-ticks that focus. */
+const readUrlVibe = () => {
+  const id = new URLSearchParams(window.location.search).get("package");
+  return VIBES.some((vibe) => vibe.id === id) ? (id as string) : "";
+};
+
+/** Loose check: something@something.tld, no spaces. */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function composeBrief(brief: BriefState, group: string, service: string) {
   const vibeLabels = brief.vibes
     .map((id) => VIBES.find((vibe) => vibe.id === id)?.label ?? id)
@@ -99,6 +108,8 @@ function validateBrief(brief: BriefState): FieldErrors {
   if (!brief.goal.trim()) errors.goal = contactPage.errors.goal;
   if (!brief.email.trim() && !brief.phone.trim()) {
     errors.contact = contactPage.errors.contact;
+  } else if (brief.email.trim() && !EMAIL_PATTERN.test(brief.email.trim())) {
+    errors.contact = contactPage.errors.email;
   }
 
   return errors;
@@ -114,7 +125,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
-  const [brief, setBrief] = useState<BriefState>(emptyBrief);
+  const [typedBrief, setBrief] = useState<BriefState>(emptyBrief);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -129,19 +140,36 @@ export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
   const [serviceCleared, setServiceCleared] = useState(false);
   const service = serviceCleared ? "" : urlService;
 
+  const urlVibe = useSyncExternalStore(noSubscribe, readUrlVibe, noUrlGroup);
+  const [vibesTouched, setVibesTouched] = useState(false);
+  const brief = useMemo(
+    () =>
+      !vibesTouched && urlVibe ? { ...typedBrief, vibes: [urlVibe] } : typedBrief,
+    [typedBrief, vibesTouched, urlVibe],
+  );
+
+  // The form (and its focused submit button) unmounts on success; move focus
+  // to the success heading so keyboard and screen reader users aren't dropped
+  // at the top of the page.
+  const successHeadingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (submitted) successHeadingRef.current?.focus();
+  }, [submitted]);
+
   const message = useMemo(
     () => composeBrief(brief, group, service),
     [brief, group, service],
   );
 
   const toggleVibe = (id: string) => {
+    const startVibes = brief.vibes;
+    setVibesTouched(true);
     setBrief((current) => {
-      const exists = current.vibes.includes(id);
+      const vibes = vibesTouched ? current.vibes : startVibes;
+      const exists = vibes.includes(id);
       return {
         ...current,
-        vibes: exists
-          ? current.vibes.filter((vibe) => vibe !== id)
-          : [...current.vibes, id],
+        vibes: exists ? vibes.filter((vibe) => vibe !== id) : [...vibes, id],
       };
     });
     setErrors((current) => {
@@ -277,7 +305,11 @@ export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
                 <p className="gallery-stamp inline-block rotate-[-4deg] border-2 border-brand-orange/70 bg-wash-orange px-3 py-1 font-display text-xs font-semibold tracking-[0.16em] text-brand-navy uppercase">
                   {contactPage.successStamp}
                 </p>
-                <h3 className="font-display text-2xl font-medium tracking-tight text-white">
+                <h3
+                  ref={successHeadingRef}
+                  tabIndex={-1}
+                  className="font-display text-2xl font-medium tracking-tight text-white outline-none"
+                >
                   {contactPage.successTitle}
                 </h3>
                 <p className="text-sm leading-relaxed text-white/80 sm:text-base">
@@ -313,6 +345,7 @@ export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
                     onClick={() => {
                       setSubmitted(false);
                       setBrief(emptyBrief);
+                      setVibesTouched(true);
                       setCopied(false);
                       setErrors({});
                       setFormError(null);

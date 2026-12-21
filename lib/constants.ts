@@ -1,5 +1,5 @@
 export const site = {
-  name: "Umodzi Impact Hub",
+  name: "Umodzi Impact",
   wordmark: "Umodzi Impact",
   description:
     "A Malawi-based team-building and experiential learning provider serving organisations, companies, NGOs, schools, youth groups, faith communities, leadership teams and other groups.",
@@ -20,7 +20,7 @@ export const footer = {
   backToTop: "Back to top ↑",
   valuesStamp: "We stand for",
   valuesAction: { href: "/about#values", label: "What guides us →" },
-  valueHighlights: ["Good vibes", "Integrity", "Intentionality"] as const,
+  valueHighlights: ["Good Vibes", "Integrity", "Intentionality"] as const,
   wink: "Serious about connection. Light on stiff formality.",
   location: "Based in Malawi",
 } as const;
@@ -57,8 +57,9 @@ export const homePage = {
   audienceTitlePunch: "We'll bring the energy.",
   audienceLede:
     "From boardrooms to classrooms, faith groups to families, we design every experience around who's in the room.",
-  audienceTitle: "Bring your people.",
   audiencePhotoStamp: "Every group welcome",
+  audiencePause: "Pause list",
+  audiencePlay: "Play list",
   audienceMore: "Don't see your group?",
   audienceMoreAction: { href: "/contact#mission-brief", label: "Tell us who's coming →" },
   packagesStamp: "Our packages",
@@ -370,6 +371,7 @@ export const contactPage = {
     vibes: "Pick at least one focus so we know the energy you want.",
     goal: "A short goal helps us shape the day.",
     contact: "Add an email or a WhatsApp/phone number.",
+    email: "That email doesn't look right. Check it, or leave it blank and add a number.",
     submit: "Something went wrong. Try again, or copy the brief below.",
   },
   vibes: [
@@ -396,24 +398,11 @@ export const contactPage = {
   ],
 } as const;
 
-export const audiences = [
-  "Organisations",
-  "Companies",
-  "NGOs",
-  "Schools",
-  "Youth groups",
-  "Faith communities",
-  "Leadership teams",
-  "Other groups",
-] as const;
-
 /**
  * Facts that are still missing. Keep them here until they are confirmed.
  * Do not publish invented contact details, prices, testimonials, or case studies.
  */
 export const pendingContent = {
-  tradingName:
-    "The project brief uses “Umodzi Impact Hub”. The supplied logo wordmark reads “Umodzi Impact”.",
   contactDetails: "Email, phone, and address are not confirmed.",
   socialProfiles:
     "The branding guideline shows Facebook, TikTok, and LinkedIn icons. Profile URLs are not confirmed.",

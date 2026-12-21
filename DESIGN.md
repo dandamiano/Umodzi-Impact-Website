@@ -51,7 +51,7 @@ Source of truth: `lib/brand.ts` + `color-usage-guide.html`.
 **Surfaces (derived, not brand swatches):**
 
 - Paper `#FFFFFF` — header, footer, calm reading  
-- Mist `#F4F7F8` — cool quiet bands  
+- Mist `#FFF7EF` — warm peach-tinted quiet bands  
 - Wash orange / green / teal — scrapbook fills (`wash-orange`, `wash-green`, `wash-teal`)
 
 **Rules:**

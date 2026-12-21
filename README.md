@@ -1,7 +1,7 @@
-# Umodzi Impact Hub Website
+# Umodzi Impact Website
 ## Website Implementation Guide — Cursor Agent
 
-**Project:** Umodzi Impact Hub Website  
+**Project:** Umodzi Impact Website  
 **Purpose:** Implement a professional, responsive marketing website  
 **Framework:** Next.js, TypeScript and Tailwind CSS  
 **Initial release:** Static website with contact and enquiry functionality  
@@ -11,7 +11,7 @@
 
 ## 1. Project objective
 
-Implement a complete, professional website for Umodzi Impact Hub, a Malawi-based team-building and experiential learning provider.
+Implement a complete, professional website for Umodzi Impact, a Malawi-based team-building and experiential learning provider.
 
 The website must communicate the organisation's purpose, showcase its services and team-building packages, present approved client experiences, and encourage potential customers to make enquiries.
 
@@ -27,7 +27,7 @@ Use the following information as the initial content foundation.
 
 ### Business identity
 
-**Name:** Umodzi Impact Hub — provisional until confirmed.
+**Name:** Umodzi Impact (confirmed).
 
 **Business description:** A team-building and experiential learning provider serving organisations, companies, NGOs, schools, youth groups, faith communities, leadership teams and other groups.
 
@@ -80,7 +80,7 @@ Purpose: Introduce the business and guide visitors towards services and enquirie
 Recommended sections:
 1. Header and primary navigation.
 2. Hero section with a compelling headline, supporting description, imagery and primary call to action.
-3. Short introduction to Umodzi Impact Hub.
+3. Short introduction to Umodzi Impact.
 4. Overview of the main services.
 5. Team-building package previews.
 6. Explanation of the Umodzi approach and values.

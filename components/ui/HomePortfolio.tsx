@@ -327,7 +327,7 @@ function HomeHero({
   );
 }
 
-/** One line of real proof, right under the hero. Renders nothing without approved data. */
+/** Home › the four packages as cards, linking through to the Packages page. */
 function HomePackagesTeaser({ items }: { items: readonly PackageOffering[] }) {
   return (
     <section
@@ -424,16 +424,6 @@ function HomePackageCards({ items }: { items: readonly PackageOffering[] }) {
                   : "border border-brand-navy/10",
               )}
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "gallery-tape absolute -top-1 z-10 h-2.5 w-10",
-                  index % 2 === 0
-                    ? "left-[22%] -rotate-6"
-                    : "right-[18%] rotate-6",
-                )}
-              />
-
               {item.badge ? (
                 <span className="gallery-stamp absolute -top-3 right-4 z-20 rotate-3 bg-brand-orange px-2 py-0.5 font-display text-[0.6rem] font-semibold tracking-[0.14em] text-white uppercase">
                   {item.badge}

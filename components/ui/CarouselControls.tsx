@@ -59,7 +59,6 @@ export function CarouselControls({
         <button
           type="button"
           onClick={onToggle}
-          aria-pressed={stopped}
           className={cn(controlClass, "motion-reduce:hidden")}
         >
           {stopped ? (

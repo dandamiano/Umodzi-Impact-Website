@@ -32,21 +32,8 @@ export default function NotFound() {
 
           <h1 className="mt-4 font-display text-4xl font-medium tracking-tight text-brand-navy sm:mt-5 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.02]">
             <span className="block">{notFoundPage.headlineLead}</span>
-            <span className="gallery-punch relative mt-1 inline-block -rotate-2 font-medium text-brand-navy sm:mt-1.5">
+            <span className="gallery-punch relative mt-1 inline-block font-medium text-brand-teal sm:mt-1.5">
               {notFoundPage.headlinePunch}
-              <svg
-                className="gallery-scribble pointer-events-none absolute -bottom-1 left-0 h-3 w-full text-brand-orange sm:h-4"
-                viewBox="0 0 200 12"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M1 8c16-5 32 4 50-1 20-6 38 5 58 0 18-4 34-2 52 2 16 3 30-2 38-1"
-                  stroke="currentColor"
-                  strokeWidth="2.75"
-                  strokeLinecap="round"
-                />
-              </svg>
             </span>
           </h1>
 
@@ -59,7 +46,7 @@ export default function NotFound() {
               href={notFoundPage.primary.href}
               variant="primary"
               size="large"
-              className="-rotate-1 motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5 hover:rotate-0"
+              className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
             >
               {notFoundPage.primary.label}
             </ButtonLink>

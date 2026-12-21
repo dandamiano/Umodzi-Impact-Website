@@ -703,8 +703,8 @@ export const contactClosingPhoto = galleryItems.find(
 );
 
 /**
- * Captioned spotlight: short labels, separate from accessibility alt text.
- * Two rows per page (4 photos on phones and tablets, 8 on desktop).
+ * Captioned spotlight for the scrolling Top picks strip: short labels,
+ * separate from accessibility alt text.
  */
 export const gallerySpotlight = [
   featuredFrom("/photos/IMG_9289.jpg", "Guided reflection"),

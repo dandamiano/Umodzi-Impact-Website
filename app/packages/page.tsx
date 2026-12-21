@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PackagePortfolio } from "@/components/ui/PackagePortfolio";
 import {
   packages,
@@ -8,10 +9,11 @@ import {
 } from "@/data/packages";
 import { packagesPage } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: packagesPage.title,
   description: packagesPage.description,
-};
+  path: "/packages/",
+});
 
 export default function PackagesPage() {
   return (

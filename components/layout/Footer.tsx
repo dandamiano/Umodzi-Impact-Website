@@ -1,3 +1,4 @@
+import { CurrentYear } from "@/components/layout/CurrentYear";
 import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { SiteLogo } from "@/components/layout/SiteLogo";
@@ -46,7 +47,6 @@ function contactRows(): ContactRow[] {
 }
 
 export function Footer() {
-  const year = new Date().getFullYear();
   const contacts = contactRows();
   // Contact has its own column, so the nav list skips Home and Contact.
   const exploreLinks = availableNavigation.filter(
@@ -151,7 +151,7 @@ export function Footer() {
       <div className="border-t border-brand-navy/10 bg-mist">
         <Container className="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-brand-navy/65">
-            © {year} {site.wordmark}
+            © <CurrentYear /> {site.wordmark}
             <span aria-hidden="true" className="mx-2 text-brand-orange/80">
               ·
             </span>

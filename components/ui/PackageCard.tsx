@@ -1,6 +1,7 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { inclusionIcon } from "@/components/ui/packageInclusionIcons";
 import { packagesPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { PackagePricing, PackageTier } from "@/types/content";
@@ -25,7 +26,7 @@ type PackageCardProps = {
 };
 
 const tierShell: Record<PackageTier, string> = {
-  light: "bg-paper ring-1 ring-brand-navy/12",
+  light: "bg-wash-orange/55 ring-1 ring-brand-orange/25",
   standard: "bg-wash-teal/55 ring-1 ring-brand-teal/20",
   featured: "bg-paper ring-2 ring-brand-navy/80 shadow-[0_18px_40px_rgb(49_65_114/0.14)] sm:p-8",
   executive: "bg-brand-navy text-white ring-1 ring-brand-navy",
@@ -37,6 +38,14 @@ const tierTilt: Record<PackageTier, string> = {
   standard: "motion-safe:hover:rotate-1",
   featured: "motion-safe:hover:-translate-y-0.5",
   executive: "motion-safe:hover:-translate-y-0.5",
+};
+
+/** Each inclusion gets its own icon on a small stamped tile. */
+const tileStyle: Record<PackageTier, string> = {
+  light: "border-brand-orange/40 bg-paper text-brand-orange",
+  standard: "border-brand-teal/35 bg-paper text-brand-teal",
+  featured: "border-brand-orange/40 bg-wash-orange/70 text-brand-orange",
+  executive: "border-white/25 bg-white/10 text-brand-orange",
 };
 
 export function PackageCard({
@@ -150,20 +159,25 @@ export function PackageCard({
         </p>
       ) : null}
 
-      <ul className="relative z-[1] mt-3 grid flex-1 content-start gap-x-4 gap-y-2 text-sm leading-relaxed sm:grid-cols-2">
-        {inclusions.map((item) => (
-          <li key={item} className="flex gap-2.5">
-            <Check
-              className={cn(
-                "mt-0.5 size-4 shrink-0",
-                isExecutive ? "text-brand-orange" : "text-brand-teal",
-              )}
-              aria-hidden="true"
-              strokeWidth={2.25}
-            />
-            <span className={body}>{item}</span>
-          </li>
-        ))}
+      <ul className="relative z-[1] mt-3 grid flex-1 content-start gap-x-4 gap-y-2.5 text-sm leading-relaxed sm:grid-cols-2">
+        {inclusions.map((item) => {
+          const Icon = inclusionIcon(item);
+          return (
+            <li key={item} className="group/item flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "inline-flex size-7 shrink-0 items-center justify-center border",
+                  "motion-safe:transition-transform motion-safe:duration-300 group-hover/item:-rotate-6",
+                  tileStyle[tier],
+                )}
+              >
+                <Icon className="size-4" strokeWidth={2} />
+              </span>
+              <span className={body}>{item}</span>
+            </li>
+          );
+        })}
       </ul>
 
       {pricing?.approved ? (

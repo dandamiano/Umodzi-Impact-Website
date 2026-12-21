@@ -11,10 +11,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Connect",
     step: 1,
     duration: "2–3 hours",
-    outcome: "Trust and first-team chemistry",
+    outcome: "Trust and team chemistry",
     summary:
       "A fun and engaging introductory team-building experience designed to help teams connect, communicate, build trust, and enjoy working together.",
-    idealFor: "Small businesses, NGOs, schools, and teams looking to strengthen relationships.",
+    idealFor: "Small businesses, NGOs, schools and new teams.",
     inclusionsLead: "Activities include",
     inclusions: [
       "Icebreakers",
@@ -23,7 +23,8 @@ export const packages: readonly PackageOffering[] = [
       "Guided reflection",
     ],
     tier: "light",
-    enquiryLabel: "Enquire about Connect",
+    badge: "Start here",
+    enquiryLabel: "Ask about Connect",
     pricing: {
       approved: false,
       perPerson: "MWK 10,000",
@@ -35,11 +36,11 @@ export const packages: readonly PackageOffering[] = [
     name: "Collaborate",
     step: 2,
     duration: "4–5 hours",
-    outcome: "Stronger collaboration and healthy dynamics",
+    outcome: "Better teamwork and healthy dynamics",
     summary:
       "A deeper team-building experience focused on collaboration, problem-solving, leadership, and healthy team dynamics.",
-    idealFor: "Corporate departments, organisations, NGOs, and established teams.",
-    inclusionsLead: "Includes Connect activities plus",
+    idealFor: "Departments, organisations, NGOs and established teams.",
+    inclusionsLead: "Everything in Connect, plus",
     inclusions: [
       "Problem-solving",
       "Leadership",
@@ -49,7 +50,7 @@ export const packages: readonly PackageOffering[] = [
       "Certificates",
     ],
     tier: "standard",
-    enquiryLabel: "Enquire about Collaborate",
+    enquiryLabel: "Ask about Collaborate",
     pricing: {
       approved: false,
       perPerson: "MWK 30,000",
@@ -61,11 +62,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Transform",
     step: 3,
     duration: "Full day · 8 hours",
-    outcome: "Leadership, strategy, and lasting alignment",
+    outcome: "Leadership, strategy and alignment",
     summary:
       "A full-day immersive team experience designed to strengthen teamwork, leadership, strategic thinking, and organisational alignment.",
-    idealFor:
-      "Annual staff retreats, leadership teams, organisations, and teams seeking a deeper transformation experience.",
+    idealFor: "Annual staff retreats and leadership teams.",
     inclusionsLead: "Includes",
     inclusions: [
       "Customised leadership simulations",
@@ -77,8 +77,8 @@ export const packages: readonly PackageOffering[] = [
       "A final report",
     ],
     tier: "featured",
-    badge: "Most immersive",
-    enquiryLabel: "Plan Transform",
+    badge: "Full team, full day",
+    enquiryLabel: "Plan a Transform day",
     pricing: {
       approved: false,
       perPerson: "MWK 50,000",
@@ -90,10 +90,10 @@ export const packages: readonly PackageOffering[] = [
     name: "Executive Leadership Forum",
     step: 4,
     duration: "1–2 day retreat",
-    outcome: "Board-level clarity and organisational performance",
+    outcome: "Clearer leadership and strategy",
     summary:
       "A customised retreat designed to strengthen leadership, strategic alignment, team dynamics, and organisational performance.",
-    idealFor: "CEOs, senior management, boards, and leadership teams.",
+    idealFor: "CEOs, senior managers and boards.",
     inclusionsLead: "May include",
     inclusions: [
       "Leadership coaches or speakers",
@@ -103,7 +103,7 @@ export const packages: readonly PackageOffering[] = [
       "Action planning",
     ],
     tier: "executive",
-    enquiryLabel: "Book a forum",
+    enquiryLabel: "Ask about the forum",
     pricing: {
       approved: false,
       starting: "MWK 2,500,000",

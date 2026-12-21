@@ -1,13 +1,24 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { ApproachSteps } from "@/components/ui/ApproachSteps";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
 import { MissionVision } from "@/components/ui/MissionVision";
+import { PostcardClosing } from "@/components/ui/PostcardClosing";
+import { TeamShowcase } from "@/components/ui/TeamShowcase";
 import { ValuesList } from "@/components/ui/ValuesList";
-import { approachPillars } from "@/data/approach";
+import { approachSteps } from "@/data/approach";
+import { galleryPhoto } from "@/data/gallery";
 import { aboutPage, site } from "@/lib/constants";
 import type { GalleryItem } from "@/types/content";
+
+/**
+ * Placeholders (story) show while developing so the layout can be
+ * reviewed, and are left out of production builds until real content lands.
+ */
+const showDrafts = process.env.NODE_ENV !== "production";
 
 type AboutPortfolioProps = {
   heroPhoto?: GalleryItem;
@@ -24,17 +35,16 @@ export function AboutPortfolio({
     <>
       <AboutHero photo={heroPhoto} support={supportPhoto} />
 
-      <MissionVision
-        missionId="mission-heading"
-        visionId="vision-heading"
-        mission={site.mission}
-        vision={site.vision}
-      />
+      <AboutStory />
+
+      <AboutTeam />
+
+      <AboutApproach />
 
       <section
         id="values"
         aria-labelledby="values-heading"
-        className="relative isolate overflow-x-clip bg-wash-green py-14 sm:py-16 lg:py-20"
+        className="relative isolate scroll-mt-20 overflow-x-clip bg-wash-green py-14 sm:py-16 lg:py-20"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="home-dots absolute inset-0 opacity-[0.16]" />
@@ -44,7 +54,7 @@ export function AboutPortfolio({
         <Container className="relative">
           <header className="home-rise max-w-2xl">
             <span
-              className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
+              className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 bg-paper px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
               aria-hidden="true"
             >
               {aboutPage.valuesStamp}
@@ -53,7 +63,10 @@ export function AboutPortfolio({
               id="values-heading"
               className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
             >
-              {aboutPage.valuesTitle}
+              {aboutPage.valuesTitleLead}{" "}
+              <span className="gallery-punch relative inline-block text-brand-orange">
+                {aboutPage.valuesTitlePunch}
+              </span>
             </h2>
             <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
               {aboutPage.valuesLede}
@@ -64,10 +77,36 @@ export function AboutPortfolio({
         </Container>
       </section>
 
-      <AboutApproachBridge />
+      <MissionVision
+        titleId="mission-heading"
+        mission={site.mission}
+        vision={site.vision}
+      />
 
-      <AboutClosing photo={closingPhoto ?? heroPhoto} />
+      <PostcardClosing
+        titleId="about-closing-heading"
+        stamp={aboutPage.closingStamp}
+        titleLead={aboutPage.closingTitleLead}
+        titlePunch={aboutPage.closingTitlePunch}
+        lede={aboutPage.closingLede}
+        signoff={aboutPage.closingSignoff}
+        photoStamp={aboutPage.closingPhotoStamp}
+        primary={aboutPage.closingPrimary}
+        photo={closingPhoto ?? heroPhoto}
+      />
     </>
+  );
+}
+
+/** Dashed "fill me in" note. Only rendered when showDrafts is true. */
+function DraftNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="border-2 border-dashed border-brand-orange/60 bg-wash-orange/60 px-4 py-3 font-display text-sm text-brand-navy/80">
+      <span className="mr-2 font-semibold tracking-[0.14em] text-brand-orange uppercase">
+        Draft
+      </span>
+      {children}
+    </p>
   );
 }
 
@@ -89,19 +128,11 @@ function AboutHero({
       </div>
 
       <Container className="relative z-40 pt-12 pb-5 sm:pt-14 sm:pb-6 lg:pt-16 lg:pb-7">
-        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-[minmax(0,1.05fr)_minmax(16rem,1fr)] sm:items-center sm:gap-5 lg:gap-8">
+        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-[minmax(0,1.05fr)_minmax(16rem,1fr)] sm:items-start sm:gap-5 lg:gap-8">
           <header className="home-rise relative order-1 min-w-0 sm:pt-2 lg:pt-3">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-brand-orange uppercase sm:text-xs sm:tracking-[0.22em]">
-                {aboutPage.brandLabel}
-              </p>
-              <span
-                className="gallery-stamp rotate-[-7deg] border border-brand-orange/80 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-orange uppercase sm:px-2.5 sm:py-1 sm:text-[0.65rem]"
-                aria-hidden="true"
-              >
-                {aboutPage.stamp}
-              </span>
-            </div>
+            <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-brand-orange uppercase sm:text-xs sm:tracking-[0.22em]">
+              {aboutPage.brandLabel}
+            </p>
 
             <h1 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight text-brand-navy sm:mt-4 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.02]">
               <span className="block text-brand-navy/88">
@@ -109,7 +140,6 @@ function AboutHero({
               </span>
               <span className="gallery-punch relative mt-1 inline-block text-brand-orange sm:mt-1.5">
                 {aboutPage.headlinePunch}
-
               </span>
             </h1>
 
@@ -138,13 +168,13 @@ function AboutHero({
           {photo ? (
             <div
               aria-hidden="true"
-              className="gallery-rise relative order-2 mx-auto mb-[-2.5rem] w-full max-w-[19rem] sm:mb-[-4.5rem] sm:max-w-[22rem] sm:justify-self-end lg:mb-[-5.5rem] lg:max-w-[26rem]"
+              className="gallery-rise relative order-2 mx-auto mb-16 w-full max-w-[19rem] sm:mt-10 sm:mb-0 sm:mb-0 sm:max-w-[22rem] sm:justify-self-end lg:mt-14 lg:max-w-[28rem]"
             >
-              <div className="relative -rotate-2 sm:translate-y-2 lg:translate-y-3">
+              <div className="relative -rotate-2">
                 <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-brand-orange)_42%,transparent),transparent_70%)] opacity-90" />
                 <div className="absolute inset-3 translate-x-2.5 translate-y-2.5 rotate-[3deg] bg-wash-orange/80" />
 
-                <span className="gallery-stamp absolute -top-4 left-1/2 z-20 -translate-x-1/2 -rotate-3 border border-brand-orange/80 bg-paper px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:-top-5 sm:text-[0.65rem]">
+                <span className="gallery-stamp absolute -top-4 left-1/2 z-20 -translate-x-1/2 -rotate-3 whitespace-nowrap border border-brand-orange/80 bg-paper px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:-top-5 sm:text-[0.65rem]">
                   {aboutPage.photoStamp}
                 </span>
 
@@ -162,6 +192,23 @@ function AboutHero({
                 </div>
 
                 <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85" />
+
+                {/* Second photo: tucked into the main photo's lower-right corner and hanging below it (matches the Services hero) */}
+                {support ? (
+                  <div className="absolute right-3 -bottom-20 z-30 w-[6.5rem] sm:right-4 sm:-bottom-24 sm:w-[7.75rem] lg:right-5 lg:-bottom-28 lg:w-[8.5rem]">
+                    <div className="gallery-polaroid relative rotate-3 border border-brand-navy/10 bg-paper p-1.5 pb-4 shadow-[0_16px_32px_rgb(0_0_0/0.28)] sm:p-2 sm:pb-5">
+                      <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-6 scale-90" />
+                      <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-6 scale-75 opacity-90" />
+                      <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
+                        <GalleryImage
+                          image={support}
+                          sizes="(min-width: 1024px) 9rem, (min-width: 640px) 8rem, 7rem"
+                          className="aspect-[4/5] h-auto w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </div>
           ) : null}
@@ -169,18 +216,8 @@ function AboutHero({
       </Container>
 
       <div className="relative z-20 -mb-px" aria-hidden="true">
-        <div className="absolute inset-x-0 bottom-0 h-2 bg-brand-orange" />
-
-        <svg
-          className="gallery-tear relative block h-10 w-full text-mist sm:h-12"
-          viewBox="0 0 1440 48"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="currentColor"
-            d="M0 22c36 14 72-10 108 2s72 16 108 4 72-14 108-4 72 14 108 4 72-12 108-2 72 12 108 2 72-10 108 0 72 14 108 4 72-14 108-4 72 8 108 0v20H0z"
-          />
-        </svg>
+        {/* Straight, borderless bottom edge */}
+        <div className="h-10 sm:h-12" />
 
         <div className="pointer-events-none absolute bottom-0 left-[12%] z-30 translate-y-[35%] sm:left-[18%] lg:left-[42%] lg:translate-y-[42%]">
           <div className="relative -rotate-2">
@@ -196,76 +233,69 @@ function AboutHero({
         </div>
       </div>
 
-      {support ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[6%] bottom-0 z-50 w-[6.5rem] translate-y-[45%] sm:right-[10%] sm:w-[7.75rem] lg:right-[12%] lg:w-[8.5rem] lg:translate-y-[48%]"
-        >
-          <div className="gallery-polaroid relative rotate-3 border border-brand-navy/10 bg-paper p-1.5 pb-4 shadow-[0_16px_32px_rgb(0_0_0/0.28)] sm:p-2 sm:pb-5">
-            <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-6 scale-90" />
-            <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-6 scale-75 opacity-90" />
-            <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-              <GalleryImage
-                image={support}
-                sizes="(min-width: 1024px) 10vw, 22vw"
-                className="aspect-[4/5] h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }
 
-function AboutApproachBridge() {
+function AboutStory() {
   return (
     <section
-      aria-labelledby="about-approach-heading"
-      className="relative isolate overflow-hidden bg-paper py-14 sm:py-16"
+      aria-labelledby="story-heading"
+      className="relative z-0 isolate -mt-px overflow-x-clip bg-mist pt-20 pb-14 sm:pt-24 sm:pb-16 lg:pb-20"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.12]" />
-        <span className="absolute top-12 left-[10%] size-2 rotate-12 bg-brand-orange/50" />
+        <div className="home-dots absolute inset-0 opacity-[0.14]" />
+        <span className="absolute bottom-16 left-[8%] size-3 rounded-full border border-brand-green/40" />
       </div>
 
       <Container className="relative">
-        <div className="relative max-w-2xl">
-          <span
-            className="gallery-stamp mb-4 inline-block rotate-[-5deg] border border-brand-navy/25 bg-wash-teal px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-navy uppercase"
-            aria-hidden="true"
-          >
-            {aboutPage.approachStamp}
-          </span>
-
-          <h2
-            id="about-approach-heading"
-            className="max-w-xl font-display text-2xl font-medium tracking-tight text-brand-navy sm:text-3xl"
-          >
-            {aboutPage.approachTitle}
-          </h2>
-          <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-[1.35rem]">
-            {aboutPage.approachLede}
-          </p>
-
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {approachPillars.map((pillar) => (
-              <li
-                key={pillar.id}
-                className="gallery-stamp border border-brand-navy/15 bg-paper px-3 py-1.5 font-display text-sm font-medium text-brand-navy"
-              >
-                {pillar.name}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link
-              href="/experiences"
-              className="font-display text-sm font-medium text-brand-navy underline decoration-brand-orange/70 underline-offset-4 motion-safe:transition-colors hover:text-brand-teal"
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-14">
+          <div className="home-rise max-w-xl">
+            <span
+              className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 bg-paper px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
+              aria-hidden="true"
             >
-              {aboutPage.approachSecondary}
-            </Link>
+              {aboutPage.storyStamp}
+            </span>
+            <h2
+              id="story-heading"
+              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
+            >
+              {aboutPage.storyTitleLead}{" "}
+              <span className="gallery-punch relative inline-block text-brand-orange">
+                {aboutPage.storyTitlePunch}
+              </span>
+            </h2>
+            <p className="mt-4 font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
+              {aboutPage.storyLede}
+            </p>
+            {showDrafts ? (
+              <div className="mt-6">
+                <DraftNote>{aboutPage.storyPlaceholder}</DraftNote>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Dictionary-entry card: the name, pinned like a clipping */}
+          <div
+            aria-hidden="true"
+            className="home-rise relative mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end"
+            style={{ animationDelay: "90ms" }}
+          >
+            <div className="relative rotate-2 border border-brand-navy/10 bg-paper px-6 pt-8 pb-7 shadow-[0_16px_36px_rgb(49_65_114/0.14)] sm:px-8">
+              <span className="gallery-tape absolute -top-1.5 left-1/2 z-10 -translate-x-1/2 -rotate-3" />
+              <p className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl">
+                u·mo·dzi
+              </p>
+              <p className="mt-1 font-display text-[0.65rem] font-semibold tracking-[0.18em] text-brand-teal uppercase">
+                Chichewa
+              </p>
+              <span className="mt-4 block h-px w-full border-t border-dashed border-brand-navy/20" />
+              <p className="mt-4 font-serif text-xl text-brand-navy/80 italic sm:text-2xl">
+                {aboutPage.storyDefinition}
+              </p>
+              <span className="absolute -right-2 -bottom-2 size-3 rotate-12 bg-brand-orange" />
+            </div>
           </div>
         </div>
       </Container>
@@ -273,91 +303,97 @@ function AboutApproachBridge() {
   );
 }
 
-function AboutClosing({ photo }: { photo?: GalleryItem }) {
+/** How we work: five ideas, each shown at the moment of the day where it happens. */
+function AboutApproach() {
+  const steps = approachSteps.map((step) => ({
+    ...step,
+    image: galleryPhoto(step.photo),
+  }));
+
   return (
     <section
-      aria-labelledby="about-closing-heading"
-      className="relative isolate overflow-hidden bg-wash-orange"
+      aria-labelledby="how-we-work-heading"
+      className="relative isolate overflow-x-clip bg-wash-teal py-14 sm:py-16 lg:py-20"
     >
-      <div className="h-1 bg-brand-orange" aria-hidden="true" />
-
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.22]" />
-        <span className="absolute top-14 left-[8%] size-2.5 rotate-12 bg-brand-navy/25" />
-        <span className="absolute bottom-16 left-[14%] size-3 rounded-full border border-brand-green/40" />
+        <div className="home-dots absolute inset-0 opacity-[0.14]" />
+        <span className="absolute top-14 right-[10%] size-2.5 rotate-12 bg-brand-orange/55" />
+        <span className="absolute bottom-16 left-[6%] hidden size-8 rounded-full border border-dashed border-brand-navy/20 sm:block" />
       </div>
 
-      <Container className="relative py-12 sm:py-14 lg:py-16">
-        <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(10rem,0.75fr)] lg:gap-14">
-          <div className="home-rise max-w-xl">
+      <Container className="relative">
+        <header className="home-rise flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
             <span
               className="gallery-stamp mb-4 inline-block rotate-[-5deg] border border-brand-navy/25 bg-paper px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-navy uppercase"
               aria-hidden="true"
             >
-              {aboutPage.closingStamp}
+              {aboutPage.approachStamp}
             </span>
-
             <h2
-              id="about-closing-heading"
-              className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]"
+              id="how-we-work-heading"
+              className="scroll-mt-28 font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
             >
-              <span className="block">{aboutPage.closingTitleLead}</span>
-              <span className="gallery-punch relative mt-1 inline-block">
-                {aboutPage.closingTitlePunch}
-
+              {aboutPage.approachTitleLead}{" "}
+              <span className="gallery-punch relative inline-block text-brand-orange">
+                {aboutPage.approachTitlePunch}
               </span>
             </h2>
-
-            <p className="mt-4 max-w-md font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
-              {aboutPage.closingLede}
+            <p className="mt-3 max-w-lg font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
+              {aboutPage.approachLede}
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <ButtonLink
-                href={aboutPage.closingPrimary.href}
-                variant="primary"
-                size="large"
-                className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
-              >
-                {aboutPage.closingPrimary.label}
-              </ButtonLink>
-              <Link
-                href={aboutPage.closingSecondary.href}
-                className="font-display text-sm font-medium text-brand-navy/70 underline decoration-brand-orange/70 underline-offset-4 motion-safe:transition-colors hover:text-brand-navy"
-              >
-                {aboutPage.closingSecondary.label}
-              </Link>
-            </div>
           </div>
+          <ButtonLink
+            href={aboutPage.approachAction.href}
+            variant="secondary"
+            size="large"
+            className="self-start lg:self-auto"
+          >
+            {aboutPage.approachAction.label}
+          </ButtonLink>
+        </header>
 
-          {photo ? (
-            <div
-              aria-hidden="true"
-              className="gallery-rise relative mx-auto w-full max-w-[20rem] sm:max-w-[22rem] lg:mx-0 lg:max-w-[24rem] lg:justify-self-end"
-              style={{ animationDelay: "90ms" }}
-            >
-              <div className="relative rotate-2">
-                <div className="absolute inset-3 -translate-x-2 translate-y-2 -rotate-3 bg-wash-teal/70" />
+        <ApproachSteps steps={steps} />
+      </Container>
+    </section>
+  );
+}
 
+function AboutTeam() {
+  return (
+    <section
+      aria-labelledby="team-heading"
+      className="relative isolate overflow-x-clip bg-paper py-14 sm:py-16 lg:py-20"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-brand-orange)_12%,transparent),transparent_44%),radial-gradient(ellipse_at_90%_100%,color-mix(in_srgb,var(--color-brand-teal)_10%,transparent),transparent_48%)]" />
+        <div className="home-dots absolute inset-0 opacity-[0.08]" />
+      </div>
 
+      <Container className="relative">
+        <header className="home-rise max-w-2xl lg:max-w-none">
+          <span
+            className="gallery-stamp mb-4 inline-block rotate-[-6deg] border border-brand-orange/70 bg-paper px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
+            aria-hidden="true"
+          >
+            {aboutPage.teamStamp}
+          </span>
+          <h2
+            id="team-heading"
+            className="font-display text-3xl font-medium tracking-tight text-brand-navy sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]"
+          >
+            {aboutPage.teamTitleLead}{" "}
+            <span className="gallery-punch relative inline-block">
+              {aboutPage.teamTitlePunch}
+            </span>
+          </h2>
+          <p className="mt-3 font-serif text-xl leading-snug text-brand-navy/75 sm:text-2xl">
+            <span className="lg:block lg:whitespace-nowrap">{aboutPage.teamLedeLead}</span>{" "}
+            <span className="lg:block">{aboutPage.teamLedeRest}</span>
+          </p>
+        </header>
 
-                <div className="gallery-polaroid relative border border-brand-navy/10 bg-paper p-2 pb-6 shadow-[0_16px_36px_rgb(49_65_114/0.18)] sm:p-2.5 sm:pb-7">
-                  <span className="gallery-tape absolute -top-1.5 left-[20%] z-10 -rotate-6" />
-                  <span className="gallery-tape absolute -top-1 right-[18%] z-10 rotate-[8deg] scale-90 opacity-90" />
-                  <div className="overflow-hidden bg-mist ring-1 ring-brand-navy/10">
-                    <GalleryImage
-                      image={photo}
-                      sizes="(min-width: 1024px) 24vw, (min-width: 640px) 34vw, 80vw"
-                      className="aspect-[4/3] h-auto w-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                <span className="absolute -right-2 top-[38%] size-2.5 rotate-12 bg-brand-navy/70" />
-              </div>
-            </div>
-          ) : null}
-        </div>
+        <TeamShowcase />
       </Container>
     </section>
   );

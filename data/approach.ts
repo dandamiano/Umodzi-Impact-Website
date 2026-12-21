@@ -1,34 +1,52 @@
-export type ApproachPillar = {
+export type ApproachStep = {
   id: string;
+  /** The idea behind this part of the day. */
   name: string;
+  /** The moment in the day where it happens. */
+  moment: string;
   summary: string;
+  /** Photo src from data/gallery.ts. */
+  photo: string;
 };
 
-/** Five method ideas from the homepage approach lede — not company values. */
-export const approachPillars: readonly ApproachPillar[] = [
+/**
+ * How we work (About): the five ideas behind every session, each paired with
+ * the moment of the day where it happens. Not company values.
+ */
+export const approachSteps: readonly ApproachStep[] = [
   {
     id: "connection",
     name: "Connection",
-    summary: "Build genuine rapport so people feel safe enough to show up as a team.",
+    moment: "Warm up",
+    summary: "Names, laughs and quick games, so everyone feels safe to show up.",
+    photo: "/photos/IMG_9783.jpg",
   },
   {
     id: "collaboration",
     name: "Collaboration",
-    summary: "Practice working together under shared goals, roles, and real constraints.",
+    moment: "Take on the challenge",
+    summary: "Hands-on tasks the group can only solve by planning and talking together.",
+    photo: "/photos/IMG_2545.jpg",
   },
   {
     id: "fun",
     name: "Fun",
-    summary: "Keep energy high so learning sticks and participation stays natural.",
+    moment: "Trust games",
+    summary: "Guide and be guided. The energy stays high, so the lessons stick.",
+    photo: "/photos/IMG_9496.jpg",
   },
   {
     id: "reflection",
     name: "Reflection",
-    summary: "Pause to notice what worked, what strained, and what the team can carry forward.",
+    moment: "Pause in a circle",
+    summary: "A facilitated talk on what worked, what was hard, and why.",
+    photo: "/photos/IMG_9666.jpg",
   },
   {
     id: "purposeful-learning",
-    name: "Purposeful learning",
-    summary: "Close with clear takeaways that strengthen communication, trust, and leadership.",
+    name: "Learning",
+    moment: "Leave with takeaways",
+    summary: "Clear lessons on trust and leadership to take back to work.",
+    photo: "/photos/IMG_9645.jpg",
   },
 ] as const;

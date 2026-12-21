@@ -1,4 +1,3 @@
-import { BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import { AudienceRoster } from "@/components/ui/AudienceRoster";
 import { ButtonLink } from "@/components/ui/Button";
@@ -6,9 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
 import { HeroDecor } from "@/components/ui/HeroDecor";
 import { PhotographFeature } from "@/components/ui/PhotographFeature";
+import { PostcardClosing } from "@/components/ui/PostcardClosing";
+import { ProofBanner } from "@/components/ui/ProofBanner";
 import type { AudienceItem } from "@/data/audiences";
-import { featuredProof } from "@/data/experiences";
-import { contactDetails } from "@/data/contact";
 import { homeServicePhoto } from "@/data/gallery";
 import type { ServiceGroup } from "@/data/services";
 import { homePage } from "@/lib/constants";
@@ -54,7 +53,7 @@ export function HomePortfolio({
     <>
       <HomeHero photo={heroPhoto} support={supportPhoto} accent={accentPhoto} />
 
-      <HomeProof />
+      <ProofBanner action={homePage.proofAction} />
 
       <AudienceRoster
         titleId="audiences-heading"
@@ -73,7 +72,17 @@ export function HomePortfolio({
 
       <HomeServicesPeek groups={serviceGroups} />
 
-      <HomeClosing photo={closingPhoto ?? heroPhoto} />
+      <PostcardClosing
+        titleId="home-closing-heading"
+        stamp={homePage.closingStamp}
+        titleLead={homePage.closingTitleLead}
+        titlePunch={homePage.closingTitlePunch}
+        lede={homePage.closingLede}
+        signoff={homePage.closingSignoff}
+        photoStamp={homePage.closingPhotoStamp}
+        primary={homePage.closingPrimary}
+        photo={closingPhoto ?? heroPhoto}
+      />
     </>
   );
 }
@@ -319,48 +328,6 @@ function HomeHero({
 }
 
 /** One line of real proof, right under the hero. Renders nothing without approved data. */
-function HomeProof() {
-  if (!featuredProof) return null;
-
-  const { client, place } = featuredProof;
-
-  return (
-    <section
-      aria-label="Recent experience"
-      className="relative z-10 border-b border-dashed border-brand-navy/15 bg-paper"
-    >
-      <Container className="py-3 sm:pt-5 sm:pb-3.5">
-        <Link
-          href={homePage.proofAction.href}
-          className="group flex items-center gap-3 outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-teal sm:gap-4"
-        >
-          <BadgeCheck
-            aria-hidden="true"
-            className="size-5 shrink-0 text-brand-green sm:size-6"
-            strokeWidth={2.25}
-          />
-
-          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="gallery-stamp border border-brand-navy/25 bg-paper px-2 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-teal uppercase sm:text-[0.65rem] sm:tracking-[0.16em]">
-              Recent experience
-            </span>
-            <span className="text-sm text-brand-navy/65 sm:text-base">
-              <span className="font-display font-medium text-brand-navy group-hover:text-brand-teal">
-                {client}
-              </span>
-              , {place}
-            </span>
-          </span>
-
-          <span className="shrink-0 font-display text-sm font-medium whitespace-nowrap text-brand-navy underline decoration-brand-orange/70 underline-offset-4 group-hover:text-brand-teal">
-            {homePage.proofAction.label}
-          </span>
-        </Link>
-      </Container>
-    </section>
-  );
-}
-
 function HomePackagesTeaser({ items }: { items: readonly PackageOffering[] }) {
   return (
     <section
@@ -617,128 +584,6 @@ function HomeServicesPeek({ groups }: { groups: readonly ServiceGroup[] }) {
           <ButtonLink href="/services" variant="secondary" size="large">
             {homePage.servicesAction}
           </ButtonLink>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/** Direct line under the closing CTA: WhatsApp when set, otherwise a call link. */
-function closingContact(): { href: string; label: string; external: boolean } | null {
-  if (contactDetails.whatsapp) {
-    return {
-      href: contactDetails.whatsapp,
-      label: homePage.closingWhatsApp,
-      external: true,
-    };
-  }
-  if (contactDetails.phone) {
-    return {
-      href: `tel:${contactDetails.phone.replace(/\s/g, "")}`,
-      label: `${homePage.closingCall} ${contactDetails.phone}`,
-      external: false,
-    };
-  }
-  return null;
-}
-
-/** Closing postcard: photo on the front, a short note and the next step on the back. */
-function HomeClosing({ photo }: { photo?: GalleryItem }) {
-  const contact = closingContact();
-
-  return (
-    <section
-      aria-labelledby="home-closing-heading"
-      className="relative isolate overflow-hidden bg-wash-orange py-14 sm:py-16 lg:py-20"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.14]" />
-        <span className="absolute top-12 left-[7%] size-2.5 rotate-12 bg-brand-orange/50" />
-        <span className="absolute right-[9%] bottom-14 hidden size-9 rotate-6 rounded-full border border-dashed border-brand-navy/20 sm:block" />
-        <span className="absolute bottom-20 left-[12%] hidden size-2 rotate-45 bg-brand-green/40 sm:block" />
-      </div>
-
-      <Container className="relative">
-        <div className="home-rise relative mx-auto max-w-5xl -rotate-[0.6deg] sm:-rotate-1">
-          {/* Tape holding the postcard to the page */}
-          <span
-            aria-hidden="true"
-            className="gallery-tape absolute -top-2 left-8 z-20 -rotate-12"
-          />
-          <span
-            aria-hidden="true"
-            className="gallery-tape absolute -top-2 right-8 z-20 rotate-12"
-          />
-
-          <div className="grid border border-brand-navy/10 bg-paper p-2.5 shadow-[0_24px_60px_rgb(49_65_114/0.18)] sm:p-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-            {/* Front: the photo (right on desktop, bottom on phones) */}
-            {photo ? (
-              <div
-                aria-hidden="true"
-                className="relative order-last overflow-hidden bg-mist"
-              >
-                <GalleryImage
-                  image={photo}
-                  decorative
-                  sizes="(min-width: 1024px) 34rem, (min-width: 768px) 50vw, 92vw"
-                  className="aspect-[4/3] h-auto w-full object-cover object-center md:absolute md:inset-0 md:aspect-auto md:h-full"
-                />
-                <span className="gallery-stamp absolute top-4 left-4 z-10 rotate-[-6deg] border border-brand-orange bg-brand-navy px-2.5 py-0.5 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:text-[0.65rem]">
-                  {homePage.closingPhotoStamp}
-                </span>
-              </div>
-            ) : null}
-
-            {/* Back: the note */}
-            <div className="relative px-5 pt-7 pb-6 sm:px-8 sm:pt-9 sm:pb-8 md:border-r md:border-dashed md:border-brand-navy/20 lg:px-10 lg:pt-11 lg:pb-10">
-              {/* Postage stamp */}
-              <span
-                aria-hidden="true"
-                className="absolute top-4 right-4 z-10 rotate-6 border-2 border-dotted border-brand-orange bg-wash-orange px-2 py-2.5 text-center font-display text-[0.55rem] leading-tight font-semibold tracking-[0.14em] text-brand-orange uppercase sm:top-6 sm:right-6 sm:text-[0.6rem]"
-              >
-                {homePage.closingStamp}
-              </span>
-
-              <h2
-                id="home-closing-heading"
-                className="relative font-display text-[1.6rem] font-medium tracking-tight text-brand-navy sm:text-4xl md:text-[1.75rem] lg:text-[2.25rem] lg:leading-[1.08]"
-              >
-                <span className="block pr-20 sm:pr-24">{homePage.closingTitleLead}</span>
-                <span className="gallery-punch relative mt-1 inline-block whitespace-nowrap text-brand-teal">
-                  {homePage.closingTitlePunch}
-                </span>
-              </h2>
-
-              <p className="mt-6 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_calc(2rem-1px),color-mix(in_srgb,var(--color-brand-navy)_14%,transparent)_calc(2rem-1px),color-mix(in_srgb,var(--color-brand-navy)_14%,transparent)_2rem)] font-serif text-lg leading-8 text-brand-navy/80 sm:text-xl sm:leading-8">
-                {homePage.closingLede}
-              </p>
-              <p className="mt-2 font-serif text-base text-brand-navy/60 italic">
-                &mdash; {homePage.closingSignoff}
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <ButtonLink
-                  href={homePage.closingPrimary.href}
-                  variant="primary"
-                  size="large"
-                  className="motion-safe:transition-transform motion-safe:duration-300 hover:-translate-y-0.5"
-                >
-                  {homePage.closingPrimary.label}
-                </ButtonLink>
-                {contact ? (
-                  <a
-                    href={contact.href}
-                    {...(contact.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="font-display text-sm font-medium text-brand-navy/75 underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-navy"
-                  >
-                    {contact.label}
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </div>
         </div>
       </Container>
     </section>

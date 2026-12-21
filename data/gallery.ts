@@ -707,3 +707,8 @@ export const gallerySpotlight = [
   featuredFrom("/photos/IMG_2522.jpg", "Side by side"),
   featuredFrom("/photos/IMG_2515.jpg", "On safari"),
 ].filter((photo): photo is FeaturedPhoto => Boolean(photo));
+
+/** Look up a gallery photo by its src (used by data files that reference photos by path). */
+export function galleryPhoto(src: string): GalleryItem | undefined {
+  return galleryItems.find((item) => item.src === src);
+}

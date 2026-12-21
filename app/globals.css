@@ -199,6 +199,16 @@
   }
 }
 
+@keyframes team-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes home-draw {
   from {
     transform: scaleX(0);
@@ -780,8 +790,5 @@
       var(--values-row-delay, 0ms) both;
   }
 
-  .values-reveal.is-visible .values-good-vibes {
-    animation: audience-icon-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-  }
 }
 

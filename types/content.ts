@@ -47,6 +47,8 @@ export type PackageOffering = {
 
 export type Value = {
   name: string;
+  /** One-line version shown on the compact values grid. */
+  short: string;
   description: string;
 };
 

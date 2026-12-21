@@ -688,6 +688,20 @@ export const galleryClosingPhoto = galleryItems.find(
   (item) => item.src === "/photos/IMG_9417.jpg",
 );
 
+/** Contact hero and closing postcard: neither used on other pages. */
+export const contactHeroPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_9558.jpg",
+);
+
+/** A team planning around a table: background behind the brief form. */
+export const contactBriefPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_9612.jpg",
+);
+
+export const contactClosingPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_2515.jpg",
+);
+
 /**
  * Captioned spotlight: short labels, separate from accessibility alt text.
  * Two rows per page (4 photos on phones and tablets, 8 on desktop).

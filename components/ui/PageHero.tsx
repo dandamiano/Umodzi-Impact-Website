@@ -21,7 +21,7 @@ type PageHeroProps = {
   support?: GalleryItem;
 };
 
-/** Scrapbook hero shared by the Services, Packages, Experiences and Gallery pages (same layout as the About hero). */
+/** Scrapbook hero shared by the Services, Packages, Experiences, Gallery and Contact pages (same layout as the About hero). */
 export function PageHero({
   brandLabel,
   headlineLead,
@@ -85,9 +85,9 @@ export function PageHero({
           {photo ? (
             <div
               aria-hidden="true"
-              className="gallery-rise relative order-2 mx-auto mb-16 w-full max-w-[19rem] sm:mt-10 sm:mb-0 sm:max-w-[22rem] sm:justify-self-end lg:mt-14 lg:max-w-[28rem]"
+              className="gallery-rise relative order-2 mb-6 w-full sm:mx-auto sm:mt-10 sm:mb-0 sm:max-w-[22rem] sm:justify-self-end lg:mt-14 lg:max-w-[28rem]"
             >
-              <div className="relative -rotate-2">
+              <div className="relative sm:-rotate-2">
                 <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-brand-orange)_42%,transparent),transparent_70%)] opacity-90" />
                 <div className="absolute inset-3 translate-x-2.5 translate-y-2.5 rotate-[3deg] bg-wash-green/65" />
 
@@ -102,7 +102,7 @@ export function PageHero({
                     <GalleryImage
                       image={photo}
                       priority
-                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 36vw, 80vw"
+                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 36vw, 92vw"
                       className="aspect-[3/2] h-auto w-full object-cover object-[center_35%]"
                     />
                   </div>
@@ -110,9 +110,9 @@ export function PageHero({
 
                 <span className="absolute -right-2.5 top-[42%] size-2.5 rotate-12 bg-brand-orange/85" />
 
-                {/* Second photo: tucked into the main photo's lower-right corner and hanging below it (same as the About hero) */}
+                {/* Second photo: tucked into the main photo's lower-right corner and hanging below it (same as the About hero). Hidden on phones, where the main photo takes the full width. */}
                 {support ? (
-                  <div className="absolute right-3 -bottom-20 z-30 w-[6.5rem] sm:right-4 sm:-bottom-24 sm:w-[7.75rem] lg:right-5 lg:-bottom-28 lg:w-[8.5rem]">
+                  <div className="absolute right-3 -bottom-20 z-30 hidden w-[6.5rem] sm:block sm:right-4 sm:-bottom-24 sm:w-[7.75rem] lg:right-5 lg:-bottom-28 lg:w-[8.5rem]">
                     <div className="gallery-polaroid relative rotate-3 border border-brand-navy/10 bg-paper p-1.5 pb-4 shadow-[0_16px_32px_rgb(0_0_0/0.28)] sm:p-2 sm:pb-5">
                       <span className="gallery-tape absolute -top-1 left-2 z-10 -rotate-6 scale-90" />
                       <span className="gallery-tape absolute -top-0.5 right-2 z-10 rotate-6 scale-75 opacity-90" />

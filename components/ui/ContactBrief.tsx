@@ -7,7 +7,9 @@ import { findAudience } from "@/data/audiences";
 import { findPackageLabel } from "@/data/packages";
 import { findServiceLabel } from "@/data/services";
 import { contactPage } from "@/lib/constants";
+import { withBasePath } from "@/lib/paths";
 import { cn } from "@/lib/utils";
+import type { GalleryItem } from "@/types/content";
 
 const VIBES = contactPage.vibes;
 
@@ -18,6 +20,8 @@ const fieldErrorClass = "border-brand-orange focus:border-brand-orange";
 
 type ContactBriefProps = {
   enquiryEmail?: string;
+  /** Section background under a navy glass overlay: fixed (parallax) on desktop, scrolls normally on touch screens. */
+  photo?: GalleryItem;
 };
 
 type BriefState = {
@@ -70,7 +74,7 @@ function composeBrief(brief: BriefState, group: string, service: string) {
     .join(", ");
 
   return [
-    "Umodzi Impact mission brief",
+    contactPage.briefHeading,
     "",
     group ? `Group: ${group}` : null,
     service ? `Asking about: ${service}` : null,
@@ -109,7 +113,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
+export function ContactBrief({ enquiryEmail, photo }: ContactBriefProps) {
   const [brief, setBrief] = useState<BriefState>(emptyBrief);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -212,34 +216,48 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
     <section
       id="mission-brief"
       aria-labelledby="mission-brief-heading"
-      className="relative z-0 -mt-px scroll-mt-28 overflow-hidden bg-paper pt-14 pb-10 sm:pt-16 sm:pb-12 lg:pt-20"
+      className="relative z-0 -mt-px scroll-mt-20 overflow-x-clip bg-brand-navy pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-20"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="home-dots absolute inset-0 opacity-[0.16]" />
-        <span className="absolute top-12 right-[10%] size-2 rotate-12 bg-brand-orange/55" />
+        {photo ? (
+          <>
+            <div
+              className="absolute inset-0 bg-cover bg-[center_40%] bg-no-repeat pointer-fine:bg-fixed motion-reduce:bg-scroll"
+              style={{ backgroundImage: `url(${withBasePath(photo.src)})` }}
+            />
+            {/* Navy glass overlay: darkest behind the heading, letting more photo through towards the form */}
+            <div className="absolute inset-0 bg-brand-navy/80 backdrop-blur-[2px] lg:bg-transparent lg:bg-gradient-to-r lg:from-brand-navy/92 lg:via-brand-navy/80 lg:to-brand-navy/60" />
+          </>
+        ) : null}
+        {/* Soft shadow under the hero's edge, so the hero sits on top of this section */}
+        <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/30 to-transparent sm:h-14" />
+        {/* Warm glow so the navy doesn't feel flat */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,color-mix(in_srgb,var(--color-brand-orange)_22%,transparent),transparent_55%)]" />
+        <span className="absolute top-12 right-[10%] size-2 rotate-12 bg-brand-orange/80" />
       </div>
 
       <Container className="relative">
-        <header className="home-rise max-w-xl">
+        <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-14">
+        <header className="home-rise relative max-w-xl lg:sticky lg:top-28">
           <span
-            className="gallery-stamp mb-3 inline-block rotate-[-5deg] border border-brand-orange/70 px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
+            className="gallery-stamp mb-3 inline-block rotate-[-6deg] border border-brand-orange/70 bg-paper px-2.5 py-1 font-display text-[0.65rem] font-semibold tracking-[0.16em] text-brand-orange uppercase"
             aria-hidden="true"
           >
             {contactPage.briefStamp}
           </span>
           <h2
             id="mission-brief-heading"
-            className="relative w-fit font-display text-2xl font-medium tracking-tight text-brand-navy sm:text-3xl"
+            className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.75rem]"
           >
             {contactPage.briefTitle}
-
           </h2>
-          <p className="mt-3 max-w-md font-serif text-lg leading-snug text-brand-navy/70 sm:text-xl">
+          <p className="mt-4 max-w-lg font-serif text-xl leading-snug text-white/80 sm:text-2xl">
             {contactPage.briefLede}
           </p>
+
         </header>
 
-        <div className="gallery-rise relative mx-auto mt-7 max-w-xl sm:mt-8">
+        <div className="gallery-rise relative w-full max-w-2xl lg:justify-self-end">
           <span
             aria-hidden="true"
             className="gallery-tape absolute -top-2 left-8 z-20 -rotate-6 sm:left-12"
@@ -249,7 +267,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
             className="gallery-tape absolute -top-1 right-8 z-20 rotate-6 sm:right-12"
           />
 
-          <div className="relative border-2 border-brand-navy/10 bg-paper p-4 shadow-soft sm:p-6">
+          <div className="relative border border-white/20 bg-white/10 p-4 shadow-[0_24px_60px_rgb(0_0_0/0.35)] ring-1 ring-white/5 ring-inset backdrop-blur-md sm:p-6">
             {submitted ? (
               <div
                 className="space-y-4 motion-safe:animate-[home-rise_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
@@ -259,13 +277,13 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                 <p className="gallery-stamp inline-block rotate-[-4deg] border-2 border-brand-orange/70 bg-wash-orange px-3 py-1 font-display text-xs font-semibold tracking-[0.16em] text-brand-navy uppercase">
                   {contactPage.successStamp}
                 </p>
-                <h3 className="font-display text-2xl font-medium tracking-tight text-brand-navy">
+                <h3 className="font-display text-2xl font-medium tracking-tight text-white">
                   {contactPage.successTitle}
                 </h3>
-                <p className="text-sm leading-relaxed text-brand-navy/80 sm:text-base">
+                <p className="text-sm leading-relaxed text-white/80 sm:text-base">
                   {contactPage.successBody}
                 </p>
-                <p className="text-sm leading-relaxed text-brand-navy/70">
+                <p className="text-sm leading-relaxed text-white/70">
                   {enquiryEmail ? (
                     <>
                       {contactPage.successWithEmail} {contactPage.successFollowUp}
@@ -274,7 +292,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                     contactPage.successWithoutEmail
                   )}
                 </p>
-                <pre className="overflow-x-auto whitespace-pre-wrap border-2 border-dashed border-brand-navy/20 bg-wash-teal/50 p-3 font-sans text-sm leading-relaxed text-brand-navy">
+                <pre className="overflow-x-auto whitespace-pre-wrap border-2 border-dashed border-brand-navy/20 bg-wash-teal p-3 font-sans text-sm leading-relaxed text-brand-navy">
                   {message}
                 </pre>
                 {formError ? (
@@ -307,34 +325,34 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
             ) : (
               <form onSubmit={onSubmit} className="space-y-4" noValidate>
                 {group ? (
-                  <p className="flex flex-wrap items-center gap-2 text-sm text-brand-navy/70">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                  <p className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+                    <span className="font-display text-xs font-medium text-white sm:text-sm">
                       {contactPage.groupLabel}
                     </span>
-                    <span className="gallery-stamp border border-brand-teal/40 bg-wash-teal/60 px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
+                    <span className="gallery-stamp border border-brand-teal/40 bg-wash-teal px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
                       {group}
                     </span>
                     <button
                       type="button"
                       onClick={() => setGroupCleared(true)}
-                      className="font-display text-xs text-brand-navy/55 underline underline-offset-4 hover:text-brand-navy"
+                      className="font-display text-xs text-white/70 underline underline-offset-4 hover:text-white"
                     >
                       {contactPage.groupClear}
                     </button>
                   </p>
                 ) : null}
                 {service ? (
-                  <p className="flex flex-wrap items-center gap-2 text-sm text-brand-navy/70">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                  <p className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+                    <span className="font-display text-xs font-medium text-white sm:text-sm">
                       {contactPage.serviceLabel}
                     </span>
-                    <span className="gallery-stamp border border-brand-orange/40 bg-wash-orange/60 px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
+                    <span className="gallery-stamp border border-brand-orange/40 bg-wash-orange px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
                       {service}
                     </span>
                     <button
                       type="button"
                       onClick={() => setServiceCleared(true)}
-                      className="font-display text-xs text-brand-navy/55 underline underline-offset-4 hover:text-brand-navy"
+                      className="font-display text-xs text-white/70 underline underline-offset-4 hover:text-white"
                     >
                       {contactPage.groupClear}
                     </button>
@@ -342,7 +360,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                 ) : null}
                 <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr_1fr]">
                   <label className="block min-w-0" htmlFor="contact-name">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                    <span className="font-display text-xs font-medium text-white sm:text-sm">
                       {contactPage.nameLabel}{" "}
                       <span className="text-brand-orange" aria-hidden="true">
                         *
@@ -369,7 +387,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                   </label>
 
                   <label className="block min-w-0" htmlFor="contact-size">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                    <span className="font-display text-xs font-medium text-white sm:text-sm">
                       {contactPage.sizeLabel}{" "}
                       <span className="text-brand-orange" aria-hidden="true">
                         *
@@ -397,9 +415,9 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                   </label>
 
                   <label className="block min-w-0 sm:col-span-1" htmlFor="contact-org">
-                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                    <span className="font-display text-xs font-medium text-white sm:text-sm">
                       {contactPage.orgLabel}{" "}
-                      <span className="font-normal text-brand-navy/45">
+                      <span className="font-normal text-white/65">
                         ({contactPage.orgHint})
                       </span>
                     </span>
@@ -418,13 +436,13 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                 </div>
 
                 <fieldset aria-describedby="contact-vibe-hint">
-                  <legend className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                  <legend className="font-display text-xs font-medium text-white sm:text-sm">
                     {contactPage.vibeLabel}{" "}
                     <span className="text-brand-orange" aria-hidden="true">
                       *
                     </span>
                   </legend>
-                  <p id="contact-vibe-hint" className="mt-0.5 text-xs text-brand-navy/50">
+                  <p id="contact-vibe-hint" className="mt-0.5 text-xs text-white/65">
                     {contactPage.vibeHint}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -435,10 +453,10 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                           key={vibe.id}
                           title={vibe.blurb}
                           className={cn(
-                            "cursor-pointer border-2 px-2.5 py-1.5 font-display text-xs font-semibold tracking-tight uppercase motion-safe:transition-[background-color,border-color] motion-safe:duration-200 sm:text-sm",
+                            "cursor-pointer border-2 px-2.5 py-1.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-orange font-display text-xs font-semibold tracking-tight uppercase motion-safe:transition-[background-color,border-color] motion-safe:duration-200 sm:text-sm",
                             active
                               ? "border-brand-orange bg-brand-orange text-brand-navy"
-                              : "border-brand-navy/15 bg-mist/70 text-brand-navy hover:border-brand-teal/50",
+                              : "border-white/25 bg-white/10 text-white hover:border-white/60 hover:bg-white/15",
                           )}
                         >
                           <input
@@ -461,7 +479,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                 </fieldset>
 
                 <label className="block" htmlFor="contact-goal">
-                  <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                  <span className="font-display text-xs font-medium text-white sm:text-sm">
                     {contactPage.goalLabel}{" "}
                     <span className="text-brand-orange" aria-hidden="true">
                       *
@@ -495,10 +513,10 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                 <div>
                   <p
                     id="contact-reach-hint"
-                    className="font-display text-xs font-medium text-brand-navy sm:text-sm"
+                    className="font-display text-xs font-medium text-white sm:text-sm"
                   >
-                    Reach you{" "}
-                    <span className="font-sans font-normal text-brand-navy/50">
+                    {contactPage.reachLabel}{" "}
+                    <span className="font-sans font-normal text-white/65">
                       · {contactPage.contactHint}
                     </span>
                   </p>
@@ -585,13 +603,14 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                       ? contactPage.submitBusyLabel
                       : contactPage.submitLabel}
                   </Button>
-                  <p className="text-xs leading-snug text-brand-navy/50 sm:text-sm">
+                  <p className="text-xs leading-snug text-white/65 sm:text-sm">
                     {contactPage.submitReassurance}
                   </p>
                 </div>
               </form>
             )}
           </div>
+        </div>
         </div>
       </Container>
     </section>

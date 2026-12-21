@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GalleryImage } from "@/components/ui/GalleryImage";
@@ -14,6 +15,8 @@ type PostcardClosingProps = {
   signoff: string;
   photoStamp: string;
   primary: { href: string; label: string };
+  /** Text link beside the button. Defaults to WhatsApp or a call link. */
+  secondary?: { href: string; label: string };
   photo?: GalleryItem;
 };
 
@@ -45,9 +48,10 @@ export function PostcardClosing({
   signoff,
   photoStamp,
   primary,
+  secondary,
   photo,
 }: PostcardClosingProps) {
-  const contact = closingContact();
+  const contact = secondary ? null : closingContact();
 
   return (
     <section
@@ -128,6 +132,14 @@ export function PostcardClosing({
                 >
                   {primary.label}
                 </ButtonLink>
+                {secondary ? (
+                  <Link
+                    href={secondary.href}
+                    className="font-display text-sm font-medium text-brand-navy/75 underline decoration-brand-orange/70 underline-offset-4 hover:text-brand-navy"
+                  >
+                    {secondary.label}
+                  </Link>
+                ) : null}
                 {contact ? (
                   <a
                     href={contact.href}

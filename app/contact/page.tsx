@@ -1,41 +1,26 @@
 import type { Metadata } from "next";
-import { ContactBrief } from "@/components/ui/ContactBrief";
-import { ContactChannels } from "@/components/ui/ContactChannels";
-import { ContactClosing } from "@/components/ui/ContactClosing";
-import { ContactHero } from "@/components/ui/ContactHero";
+import { ContactPortfolio } from "@/components/ui/ContactPortfolio";
+import { contactDetails, publishedSocialChannels } from "@/data/contact";
 import {
-  contactDetails,
-  contactLinks,
-  publishedSocialChannels,
-} from "@/data/contact";
-import { galleryItems } from "@/data/gallery";
+  contactBriefPhoto,
+  contactClosingPhoto,
+  contactHeroPhoto,
+} from "@/data/gallery";
+import { contactPage } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Tell Umodzi Impact what you're planning: group size, focus, and goals for your next team experience.",
+  title: contactPage.title,
+  description: contactPage.description,
 };
 
 export default function ContactPage() {
-  const links = contactLinks(contactDetails);
-  const heroPhotos = [
-    galleryItems.find((photo) => photo.src === "/photos/IMG_9558.jpg"),
-    galleryItems.find((photo) => photo.src === "/photos/IMG_9628.jpg"),
-  ].filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
-  const closingPhoto =
-    galleryItems.find((photo) => photo.src === "/photos/IMG_9289.jpg") ??
-    heroPhotos[0];
-
   return (
-    <>
-      <ContactHero photos={heroPhotos} />
-      <ContactBrief enquiryEmail={contactDetails.email} />
-      <ContactChannels
-        links={links}
-        social={publishedSocialChannels}
-        address={contactDetails.address}
-      />
-      <ContactClosing photo={closingPhoto} />
-    </>
+    <ContactPortfolio
+      details={contactDetails}
+      social={publishedSocialChannels}
+      heroPhoto={contactHeroPhoto}
+      briefPhoto={contactBriefPhoto}
+      closingPhoto={contactClosingPhoto}
+    />
   );
 }

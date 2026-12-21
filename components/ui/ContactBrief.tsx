@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { findAudience } from "@/data/audiences";
+import { findServiceLabel } from "@/data/services";
 import { contactPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +50,13 @@ const readUrlGroup = () =>
     ?.label ?? "";
 const noUrlGroup = () => "";
 
-function composeBrief(brief: BriefState, group: string) {
+/** Service or service group picked on the services page (`?service=…`), e.g. "Logistics". */
+const readUrlService = () =>
+  findServiceLabel(
+    new URLSearchParams(window.location.search).get("service"),
+  ) ?? "";
+
+function composeBrief(brief: BriefState, group: string, service: string) {
   const vibeLabels = brief.vibes
     .map((id) => VIBES.find((vibe) => vibe.id === id)?.label ?? id)
     .join(", ");
@@ -58,6 +65,7 @@ function composeBrief(brief: BriefState, group: string) {
     "Umodzi Impact mission brief",
     "",
     group ? `Group: ${group}` : null,
+    service ? `Asking about: ${service}` : null,
     `Name: ${brief.name}`,
     brief.organisation ? `Organisation: ${brief.organisation}` : null,
     `Group size: ${brief.size}`,
@@ -105,7 +113,14 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
   const [groupCleared, setGroupCleared] = useState(false);
   const group = groupCleared ? "" : urlGroup;
 
-  const message = useMemo(() => composeBrief(brief, group), [brief, group]);
+  const urlService = useSyncExternalStore(noSubscribe, readUrlService, noUrlGroup);
+  const [serviceCleared, setServiceCleared] = useState(false);
+  const service = serviceCleared ? "" : urlService;
+
+  const message = useMemo(
+    () => composeBrief(brief, group, service),
+    [brief, group, service],
+  );
 
   const toggleVibe = (id: string) => {
     setBrief((current) => {
@@ -164,7 +179,7 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
         const subject = encodeURIComponent(
           `Team brief from ${brief.name.trim()}`,
         );
-        const body = encodeURIComponent(composeBrief(brief, group));
+        const body = encodeURIComponent(composeBrief(brief, group, service));
         window.location.href = `mailto:${enquiryEmail}?subject=${subject}&body=${body}`;
       }
     } catch {
@@ -294,6 +309,23 @@ export function ContactBrief({ enquiryEmail }: ContactBriefProps) {
                     <button
                       type="button"
                       onClick={() => setGroupCleared(true)}
+                      className="font-display text-xs text-brand-navy/55 underline underline-offset-4 hover:text-brand-navy"
+                    >
+                      {contactPage.groupClear}
+                    </button>
+                  </p>
+                ) : null}
+                {service ? (
+                  <p className="flex flex-wrap items-center gap-2 text-sm text-brand-navy/70">
+                    <span className="font-display text-xs font-medium text-brand-navy sm:text-sm">
+                      {contactPage.serviceLabel}
+                    </span>
+                    <span className="gallery-stamp border border-brand-orange/40 bg-wash-orange/60 px-2.5 py-1 font-display text-sm font-medium text-brand-navy">
+                      {service}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setServiceCleared(true)}
                       className="font-display text-xs text-brand-navy/55 underline underline-offset-4 hover:text-brand-navy"
                     >
                       {contactPage.groupClear}

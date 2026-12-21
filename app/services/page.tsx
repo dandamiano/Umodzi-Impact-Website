@@ -10,8 +10,7 @@ import { servicesPage } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: servicesPage.title,
-  description:
-    "Facilitation, logistics, and capture. Modules you can assemble into a full team experience.",
+  description: servicesPage.description,
 };
 
 export default function ServicesPage() {

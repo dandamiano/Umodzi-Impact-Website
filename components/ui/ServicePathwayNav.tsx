@@ -6,9 +6,10 @@ import { cn } from "@/lib/utils";
 
 type ServicePathwayNavProps = {
   groups: readonly ServiceGroup[];
+  label: string;
 };
 
-export function ServicePathwayNav({ groups }: ServicePathwayNavProps) {
+export function ServicePathwayNav({ groups, label }: ServicePathwayNavProps) {
   const [activeId, setActiveId] = useState<string | null>(groups[0]?.id ?? null);
 
   useEffect(() => {
@@ -53,11 +54,11 @@ export function ServicePathwayNav({ groups }: ServicePathwayNavProps) {
 
   return (
     <nav
-      aria-label="Service pathways"
+      aria-label={label}
       className="home-rise mt-8"
       style={{ animationDelay: "80ms" }}
     >
-      <ol className="flex items-center gap-x-2 gap-y-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
+      <ol className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-2">
         {groups.map((group, index) => {
           const isActive = activeId === group.id;
 
@@ -91,7 +92,7 @@ export function ServicePathwayNav({ groups }: ServicePathwayNavProps) {
               </a>
               {index < groups.length - 1 ? (
                 <span
-                  className="relative flex w-6 shrink-0 items-center sm:w-8"
+                  className="relative hidden w-8 shrink-0 items-center sm:flex"
                   aria-hidden="true"
                 >
                   <span

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ExperiencePortfolio } from "@/components/ui/ExperiencePortfolio";
 import {
   experiencePortfolioThemes,
@@ -9,11 +10,12 @@ import {
 } from "@/data/experiences";
 import { experiencesPage } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: experiencesPage.title,
   description:
     "Real team days from Umodzi Impact, starting with Lessons in Conservation in Liwonde National Park.",
-};
+  path: "/experiences/",
+});
 
 export default function ExperiencesPage() {
   const heroPhotos = [experiencesHeroPhoto, experiencesSupportPhoto].filter(

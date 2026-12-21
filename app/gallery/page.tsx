@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { GalleryScrapbook } from "@/components/ui/GalleryScrapbook";
 import {
   galleryHeroCollage,
@@ -7,11 +8,12 @@ import {
 } from "@/data/gallery";
 import { galleryPage } from "@/lib/constants";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: galleryPage.title,
   description:
     "Good times and stronger connections. Photographs from Umodzi Impact team experiences across Malawi.",
-};
+  path: "/gallery/",
+});
 
 export default function GalleryPage() {
   const closingPhoto =

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ContactBrief } from "@/components/ui/ContactBrief";
 import { ContactChannels } from "@/components/ui/ContactChannels";
 import { ContactClosing } from "@/components/ui/ContactClosing";
@@ -10,11 +11,12 @@ import {
 } from "@/data/contact";
 import { galleryItems } from "@/data/gallery";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Tell Umodzi Impact what you're planning: group size, focus and goals for your next team experience.",
-};
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   const links = contactLinks(contactDetails);

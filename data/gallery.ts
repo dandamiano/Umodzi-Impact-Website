@@ -675,6 +675,11 @@ export const aboutClosingPhoto =
   galleryItems.find((item) => item.src === "/photos/IMG_9447.jpg") ??
   aboutHeroPhoto;
 
+/** A team huddled over handwritten cards: faint background behind the values notes. */
+export const aboutValuesPhoto = galleryItems.find(
+  (item) => item.src === "/photos/IMG_2534.jpg",
+);
+
 /** Gallery hero, its tucked-in support photo and the closing postcard: none used on other pages. */
 export const galleryHeroPhoto = galleryItems.find(
   (item) => item.src === "/photos/IMG_9564.jpg",

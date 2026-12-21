@@ -8,6 +8,7 @@ import { HeroDecor } from "@/components/ui/HeroDecor";
 import { MissionVision } from "@/components/ui/MissionVision";
 import { PostcardClosing } from "@/components/ui/PostcardClosing";
 import { TeamShowcase } from "@/components/ui/TeamShowcase";
+import { withBasePath } from "@/lib/paths";
 import { ValuesList } from "@/components/ui/ValuesList";
 import { approachSteps } from "@/data/approach";
 import { galleryPhoto } from "@/data/gallery";
@@ -24,12 +25,15 @@ type AboutPortfolioProps = {
   heroPhoto?: GalleryItem;
   supportPhoto?: GalleryItem;
   closingPhoto?: GalleryItem;
+  /** Faint photo behind the values wall, under a green wash. */
+  valuesPhoto?: GalleryItem;
 };
 
 export function AboutPortfolio({
   heroPhoto,
   supportPhoto,
   closingPhoto,
+  valuesPhoto,
 }: AboutPortfolioProps) {
   return (
     <>
@@ -47,6 +51,16 @@ export function AboutPortfolio({
         className="relative isolate scroll-mt-20 overflow-x-clip bg-wash-green py-14 sm:py-16 lg:py-20"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {valuesPhoto ? (
+            <>
+              <div
+                className="absolute inset-0 bg-cover bg-[center_45%] bg-no-repeat grayscale-[15%] pointer-fine:bg-fixed motion-reduce:bg-scroll"
+                style={{ backgroundImage: `url(${withBasePath(valuesPhoto.src)})` }}
+              />
+              {/* Green overlay: firmer behind the heading for legibility, lighter around the notes so the photo shows */}
+              <div className="absolute inset-0 bg-gradient-to-b from-wash-green/85 via-wash-green/55 to-wash-green/65" />
+            </>
+          ) : null}
           <div className="home-dots absolute inset-0 opacity-[0.16]" />
           <span className="absolute top-14 right-[12%] size-2.5 rotate-12 bg-brand-orange/55" />
         </div>

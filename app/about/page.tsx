@@ -5,6 +5,7 @@ import {
   aboutClosingPhoto,
   aboutHeroPhoto,
   aboutSupportPhoto,
+  aboutValuesPhoto,
 } from "@/data/gallery";
 import { aboutPage, site } from "@/lib/constants";
 
@@ -20,6 +21,7 @@ export default function AboutPage() {
       heroPhoto={aboutHeroPhoto}
       supportPhoto={aboutSupportPhoto}
       closingPhoto={aboutClosingPhoto}
+      valuesPhoto={aboutValuesPhoto}
     />
   );
 }

@@ -187,14 +187,21 @@ export const aboutPage = {
 export const experiencesPage = {
   brandLabel: "Umodzi Impact",
   stamp: "Field stories",
-  photoStamp: "Approved to share",
+  photoStamp: "Caught in the moment",
   title: "Experiences",
+  description:
+    "Real team days from Umodzi Impact, starting with Lessons in Conservation in Liwonde National Park.",
   headlineLead: "Real teams.",
   headlinePunch: "Real days.",
-  lede: "Programmes we can share, starting with Lessons in Conservation in Liwonde.",
-  heroPrimary: { href: "/contact", label: "Plan a day like this →" },
-  heroSecondary: { href: "/gallery", label: "See the gallery" },
-  caseStamp: "Case notes",
+  lede: "Team days we've run, shared with our clients' permission. First up: Lessons in Conservation.",
+  heroPrimary: { href: "#stories", label: "Read the story →" },
+  heroPrimaryEmpty: { href: "#stories", label: "See what's coming →" },
+  heroSecondary: { href: "/contact", label: "Or plan your day" },
+  storiesStamp: "Latest story",
+  storiesLabel: "Published experiences",
+  caseThemesLabel: "Focus areas",
+  proofCaption: "would recommend us",
+  proofRatedLabel: "rated it Good or Excellent",
   emptyStamp: "Coming soon",
   emptyTitle: "More stories are on the way.",
   emptyLede:
@@ -202,13 +209,14 @@ export const experiencesPage = {
   themesLabel: "What we design around",
   bridgeGallery: "Browse the gallery",
   bridgePackages: "Explore packages",
-  closingStamp: "Your turn",
-  closingTitleLead: "Ready for a day",
-  closingTitlePunch: "like this?",
-  closingLede: "Tell us your group size and goals. We'll shape the next chapter.",
-  closingPrimary: { href: "/contact", label: "Plan your day →" },
-  closingSecondary: { href: "/packages", label: "Or explore packages" },
+  closingStamp: "Inspired?",
+  closingTitleLead: "Ready for days",
+  closingTitlePunch: "like these?",
+  closingLede:
+    "Tell us your group size and goals. We'll shape the experience around your team.",
+  closingSignoff: "Umodzi Impact team",
   closingPhotoStamp: "Next up: your team",
+  closingPrimary: { href: "/contact", label: "Plan your day →" },
 } as const;
 
 export const servicesPage = {

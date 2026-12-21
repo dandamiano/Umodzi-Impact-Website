@@ -20,6 +20,8 @@ export type CaseStudy = {
   proof?: {
     respondents: number;
     wouldRecommend: number;
+    /** Respondents who rated the overall experience Excellent or Good. */
+    ratedGood: number;
   };
   /** Lead + support photographs for the editorial presentation. */
   photos?: {
@@ -72,7 +74,7 @@ const caseStudies: readonly CaseStudy[] = [
     approved: true,
     shortTitle: "Lessons in Conservation",
     title: "Lessons in Conservation Team-Building Experience",
-    summary: "Team-building experience in Liwonde National Park",
+    summary: "Three days of talking, teamwork and reflection.",
     client: "Lessons in Conservation",
     date: "28–30 August 2026",
     location: "Liwonde National Park, Malawi",
@@ -88,7 +90,7 @@ const caseStudies: readonly CaseStudy[] = [
     ],
     feedback:
       "12 respondents rated the overall experience Excellent or Good, and 11 indicated they would recommend Umodzi.",
-    proof: { respondents: 12, wouldRecommend: 11 },
+    proof: { respondents: 12, wouldRecommend: 11, ratedGood: 12 },
     photos: resolvePhotos("/photos/IMG_9765.jpg", [
       "/photos/IMG_9666.jpg",
       "/photos/IMG_9667.jpg",

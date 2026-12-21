@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { findAudience } from "@/data/audiences";
+import { findPackageLabel } from "@/data/packages";
 import { findServiceLabel } from "@/data/services";
 import { contactPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -50,11 +51,18 @@ const readUrlGroup = () =>
     ?.label ?? "";
 const noUrlGroup = () => "";
 
-/** Service or service group picked on the services page (`?service=…`), e.g. "Logistics". */
-const readUrlService = () =>
-  findServiceLabel(
-    new URLSearchParams(window.location.search).get("service"),
-  ) ?? "";
+/**
+ * What the visitor clicked "ask about" on: a service or service group
+ * (`?service=…`, e.g. "Logistics") or a package (`?package=…`, e.g. "Connect package").
+ */
+const readUrlService = () => {
+  const params = new URLSearchParams(window.location.search);
+  return (
+    findServiceLabel(params.get("service")) ??
+    findPackageLabel(params.get("package")) ??
+    ""
+  );
+};
 
 function composeBrief(brief: BriefState, group: string, service: string) {
   const vibeLabels = brief.vibes

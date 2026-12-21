@@ -107,7 +107,7 @@ export const packages: readonly PackageOffering[] = [
     pricing: {
       approved: false,
       starting: "MWK 2,500,000",
-      note: "Accommodation is excluded from the supplied package information.",
+      note: "Accommodation not included.",
     },
   },
 ];
@@ -118,6 +118,19 @@ export const packagesBackgroundPhoto: GalleryItem | undefined =
 export const packagesSupportPhoto: GalleryItem | undefined =
   galleryItems.find((photo) => photo.src === "/photos/IMG_9581.jpg");
 
+/** Whole-group shot for the closing postcard (not the Home closing photo). */
 export const packagesClosingPhoto: GalleryItem | undefined =
-  galleryItems.find((photo) => photo.src === "/photos/IMG_2519.jpg") ??
+  galleryItems.find((photo) => photo.src === "/photos/IMG_9762.jpg") ??
   packagesBackgroundPhoto;
+
+/** Contact link that pre-notes the package on the brief form. */
+export function packageContactHref(id: string): string {
+  return `/contact?package=${id}#mission-brief`;
+}
+
+/** Label for `?package=` on the contact page, e.g. "Connect package". */
+export function findPackageLabel(id: string | null): string | undefined {
+  const item = id ? packages.find((pkg) => pkg.id === id) : undefined;
+  if (!item) return undefined;
+  return item.name.endsWith("Forum") ? item.name : `${item.name} package`;
+}

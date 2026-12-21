@@ -1,29 +1,26 @@
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { packagesPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { PackagePricing, PackageTier } from "@/types/content";
 
 type PackageCardProps = {
-  id?: string;
   name: string;
   step: number;
   duration: string;
   outcome: string;
-  summary?: string;
   idealFor?: string;
   inclusionsLead?: string;
   inclusions: readonly string[];
   pricing?: PackagePricing;
   tier: PackageTier;
   badge?: string;
-  enquiry?: {
+  enquiry: {
     href: string;
     label: string;
   };
-  detailsHref?: string;
   as?: "h2" | "h3";
-  variant?: "full" | "preview";
   className?: string;
 };
 
@@ -42,19 +39,11 @@ const tierTilt: Record<PackageTier, string> = {
   executive: "motion-safe:hover:-translate-y-0.5",
 };
 
-function ctaVariant(tier: PackageTier): "primary" | "secondary" | "inverse" {
-  if (tier === "executive") return "inverse";
-  if (tier === "featured") return "primary";
-  return "secondary";
-}
-
 export function PackageCard({
-  id,
   name,
   step,
   duration,
   outcome,
-  summary,
   idealFor,
   inclusionsLead,
   inclusions,
@@ -62,20 +51,16 @@ export function PackageCard({
   tier,
   badge,
   enquiry,
-  detailsHref,
   as = "h3",
-  variant = "full",
   className,
 }: PackageCardProps) {
   const Title = as;
   const isExecutive = tier === "executive";
   const isFeatured = tier === "featured";
-  /** Transform and Executive read calmer: no tape, no doodles. */
+  /** Transform and Executive read calmer: no tape, and a full button. */
   const isSenior = isExecutive || isFeatured;
   const muted = isExecutive ? "text-white/75" : "text-brand-navy/65";
   const body = isExecutive ? "text-white" : "text-brand-navy";
-  const resolvedDetails =
-    detailsHref ?? (id && variant === "preview" ? `/packages#${id}` : undefined);
 
   return (
     <article
@@ -128,110 +113,90 @@ export function PackageCard({
         ) : null}
       </div>
 
-      <Title
-        className={cn(
-          "relative z-[1] mt-4 font-display text-2xl font-medium tracking-tight",
-          body,
-        )}
-      >
-        {name}
-      </Title>
+      <div className="relative z-[1] mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <Title
+          className={cn("font-display text-2xl font-medium tracking-tight", body)}
+        >
+          {name}
+        </Title>
+        <p
+          className={cn(
+            "inline-flex w-fit border border-dashed px-2.5 py-1 text-xs font-medium",
+            isExecutive
+              ? "border-white/40 text-white"
+              : "border-brand-teal/35 text-brand-teal",
+          )}
+        >
+          {duration}
+        </p>
+      </div>
 
-      <p
-        className={cn(
-          "relative z-[1] mt-3 inline-flex w-fit border border-dashed px-2.5 py-1 text-xs font-medium",
-          isExecutive
-            ? "border-white/40 text-white"
-            : "border-brand-teal/35 text-brand-teal",
-        )}
-      >
-        {duration}
-      </p>
-
-      <p className={cn("relative z-[1] mt-4 text-base font-medium leading-snug", body)}>
+      <p className={cn("relative z-[1] mt-3 text-base font-medium leading-snug", body)}>
         {outcome}
       </p>
 
-      {summary && (variant === "full" || variant === "preview") ? (
-        <p
-          className={cn(
-            "relative z-[1] mt-3 text-sm leading-relaxed",
-            variant === "preview" && "line-clamp-3",
-            muted,
-          )}
-        >
-          {summary}
-        </p>
-      ) : null}
-
       {idealFor ? (
-        <p className={cn("relative z-[1] mt-4 text-sm leading-relaxed", muted)}>
-          <span className={cn("font-medium", body)}>Ideal for </span>
+        <p className={cn("relative z-[1] mt-2 text-sm leading-relaxed", muted)}>
+          <span className={cn("font-medium", body)}>
+            {packagesPage.idealForLabel}{" "}
+          </span>
           {idealFor}
         </p>
       ) : null}
 
-      {variant === "full" && inclusionsLead ? (
+      {inclusionsLead ? (
         <p className={cn("relative z-[1] mt-5 text-sm font-medium", body)}>
           {inclusionsLead}
         </p>
       ) : null}
 
-      {variant === "full" ? (
-        <ul className="relative z-[1] mt-3 flex-1 space-y-2.5 text-sm leading-relaxed">
-          {inclusions.map((item) => (
-            <li key={item} className="flex gap-2.5">
-              <Check
-                className={cn(
-                  "mt-0.5 size-4 shrink-0",
-                  isExecutive ? "text-brand-orange" : "text-brand-teal",
-                )}
-                aria-hidden="true"
-                strokeWidth={2.25}
-              />
-              <span className={body}>{item}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="relative z-[1] flex-1" />
-      )}
+      <ul className="relative z-[1] mt-3 grid flex-1 content-start gap-x-4 gap-y-2 text-sm leading-relaxed sm:grid-cols-2">
+        {inclusions.map((item) => (
+          <li key={item} className="flex gap-2.5">
+            <Check
+              className={cn(
+                "mt-0.5 size-4 shrink-0",
+                isExecutive ? "text-brand-orange" : "text-brand-teal",
+              )}
+              aria-hidden="true"
+              strokeWidth={2.25}
+            />
+            <span className={body}>{item}</span>
+          </li>
+        ))}
+      </ul>
 
-      {variant === "full" && pricing?.approved ? (
+      {pricing?.approved ? (
         <p className={cn("relative z-[1] mt-5 text-sm font-medium", body)}>
           {pricing.label}
         </p>
       ) : null}
-      {variant === "full" && pricing && !pricing.approved && pricing.note ? (
+      {pricing && !pricing.approved && pricing.note ? (
         <p className={cn("relative z-[1] mt-5 text-sm leading-relaxed", muted)}>
           {pricing.note}
         </p>
       ) : null}
 
-      {enquiry ? (
+      {isSenior ? (
         <ButtonLink
           href={enquiry.href}
-          variant={ctaVariant(tier)}
+          variant={isExecutive ? "inverse" : "primary"}
           className="relative z-[1] mt-6"
         >
           {enquiry.label}
         </ButtonLink>
-      ) : null}
-
-      {variant === "preview" && resolvedDetails ? (
+      ) : (
         <Link
-          href={resolvedDetails}
-          className={cn(
-            "relative z-[1] mt-6 inline-flex items-center gap-1.5 text-sm font-medium motion-safe:transition-colors",
-            isExecutive
-              ? "text-white hover:text-brand-orange"
-              : "text-brand-teal hover:text-brand-navy",
-          )}
+          href={enquiry.href}
+          className="group/enquire relative z-[1] mt-6 inline-flex min-h-11 w-fit items-center gap-1.5 font-display text-sm font-medium text-brand-navy underline decoration-brand-orange/70 underline-offset-4 outline-offset-4 motion-safe:transition-colors hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-teal sm:text-base"
         >
-          View details
-          <ArrowRight className="size-4" aria-hidden="true" />
+          {enquiry.label}
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 motion-safe:transition-transform motion-safe:duration-300 group-hover/enquire:translate-x-1"
+          />
         </Link>
-      ) : null}
+      )}
     </article>
   );
 }

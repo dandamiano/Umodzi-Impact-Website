@@ -246,23 +246,27 @@ export const packagesPage = {
   stamp: "Pick your depth",
   photoStamp: "Four steps. One pathway.",
   title: "Packages",
+  description:
+    "Connect, Collaborate, Transform and the Executive Leadership Forum: four team experiences, from a two-hour session to a two-day leadership retreat.",
   headlineLead: "From a short session",
   headlinePunch: "to a full retreat.",
   lede: "Four experiences on one pathway, from a quick connect to a customised leadership day.",
   heroPrimary: { href: "#pathway", label: "See the pathway →" },
   heroSecondary: { href: "/contact", label: "Or plan your day" },
   pathwayStamp: "The trail",
-  pathwayTitle: "Choose how deep you go.",
+  pathwayTitleLead: "Choose how",
+  pathwayTitlePunch: "deep you go.",
   pathwayLede:
-    "Each step builds on the last. Jump in where your team is, or climb the whole trail.",
+    "Each step builds on the last. Start where your team is, or go all the way.",
+  idealForLabel: "Ideal for",
   closingStamp: "Not sure yet?",
   closingTitleLead: "Tell us about your team.",
   closingTitlePunch: "We'll help you choose.",
   closingLede:
-    "Share group size, goals, and the energy you want. That is enough for us to recommend a step.",
+    "Share your group size, goals and the energy you want. That's enough for us to recommend a step.",
+  closingSignoff: "Umodzi Impact team",
   closingPhotoStamp: "Your team could be next",
   closingPrimary: { href: "/contact", label: "Plan your day →" },
-  closingSecondary: { href: "/experiences", label: "Or view real days" },
 } as const;
 
 export const contactPage = {

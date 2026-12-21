@@ -305,17 +305,6 @@
   }
 }
 
-.package-pathway-rail {
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0.25rem;
-}
-
-@media (min-width: 640px) {
-  .package-pathway-rail {
-    scroll-snap-type: none;
-  }
-}
-
 @keyframes audience-orb {
   from {
     transform: scale(0.92);

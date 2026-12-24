@@ -553,7 +553,7 @@ export const galleryItems: readonly GalleryItem[] = [
   },
   {
     src: "/photos/IMG_9777.jpg",
-    alt: "A participant in a black Umodzi Impact shirt stands with arms crossed.",
+    alt: "A participant in a black Umodzi Impact shirt and glasses smiles at the camera.",
     width: 1067,
     height: 1600,
   },
@@ -826,7 +826,7 @@ export const galleryPhrases: Readonly<Record<string, string>> = {
   "/photos/IMG_9334.jpg": "Conservation lessons, up close.",
   "/photos/IMG_9666.jpg": "Close circle, open talk.",
   "/photos/IMG_2553.jpg": "Plans get better with every voice at the table.",
-  "/photos/IMG_9777.jpg": "Arms crossed, ready for the next round.",
+  "/photos/IMG_9777.jpg": "All smiles, ready for the next round.",
   "/photos/IMG_9489.jpg":
     "Listen closely: your teammates' words are your eyes.",
   "/photos/IMG_9571.jpg": "Small groups, big ideas.",

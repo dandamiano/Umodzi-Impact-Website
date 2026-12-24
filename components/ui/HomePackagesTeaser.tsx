@@ -16,7 +16,7 @@ type HomePackagesTeaserProps = {
 
 /**
  * Packages teaser — title + punch on the left with image below;
- * depth runway list aligned to the title row on the right; equal column height.
+ * packages list aligned to the title row on the right; equal column height.
  */
 export function HomePackagesTeaser({ items, photo }: HomePackagesTeaserProps) {
   const { ref, enhanced, visible } = useScrollReveal<HTMLElement>({
@@ -57,7 +57,7 @@ export function HomePackagesTeaser({ items, photo }: HomePackagesTeaserProps) {
           </span>
         </div>
 
-        {/* Title row left · Depth runway right — same top line; equal height columns */}
+        {/* Title row left · Packages list right — same top line; equal height columns */}
         <div className="packages-body grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.95fr)] lg:gap-10 xl:gap-12">
           <div className="flex min-w-0 flex-col">
             <h2
@@ -114,7 +114,7 @@ export function HomePackagesTeaser({ items, photo }: HomePackagesTeaserProps) {
                 style={{ clipPath: "polygon(50% 0%, 100% 100%, 0% 100%)" }}
               />
               <span className="font-display text-[0.55rem] font-semibold tracking-[0.18em] text-brand-navy/45 uppercase">
-                Four steps
+                {homePage.packagesListLabel}
               </span>
               <span
                 aria-hidden="true"

@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { GalleryScrapbook } from "@/components/ui/GalleryScrapbook";
 import {
   galleryHeroCollage,
+  galleryPhrases,
   gallerySpotlight,
   galleryWall,
 } from "@/data/gallery";
@@ -26,6 +27,7 @@ export default function GalleryPage() {
       spotlight={gallerySpotlight}
       wall={galleryWall}
       closingPhoto={closingPhoto}
+      phrases={galleryPhrases}
     />
   );
 }

@@ -788,3 +788,58 @@ export const galleryWall = [
 ]
   .map((src) => galleryItems.find((photo) => photo.src === src))
   .filter((photo): photo is GalleryItem => Boolean(photo));
+
+/**
+ * Full-view lines: a short team-building phrase about what is happening in each photo.
+ * The alt text stays the description for screen readers.
+ */
+export const galleryPhrases: Readonly<Record<string, string>> = {
+  "/photos/IMG_9289.jpg": "Every voice gets heard when the circle is open.",
+  "/photos/IMG_2510.jpg": "Trust starts when you can't see where you're going.",
+  "/photos/IMG_2545.jpg":
+    "Many hands, one puzzle: the answer comes from everyone.",
+  "/photos/IMG_9447.jpg": "Bigger team, same goal, everyone in the picture.",
+  "/photos/IMG_9493.jpg": "A whole circle cheering on one careful reach.",
+  "/photos/IMG_9783.jpg": "Confidence grows when the team has your back.",
+  "/photos/IMG_2519.jpg":
+    "A team that can be silly together can be honest together.",
+  "/photos/IMG_9795.jpg": "Standing tall, proud of the team.",
+  "/photos/IMG_2534.jpg": "Heads together until the pieces fit.",
+  "/photos/IMG_9762.jpg": "Different roles, one line, one team.",
+  "/photos/IMG_9670.jpg": "Small finds spark big conversations.",
+  "/photos/IMG_9528.jpg": "A smile and a handover keep the whole team moving.",
+  "/photos/IMG_2497.jpg": "Two thumbs up for a day well spent.",
+  "/photos/IMG_2502.jpg": "Slow down and notice the small things.",
+  "/photos/IMG_2511.jpg":
+    "Guide well, and your teammate walks with confidence.",
+  "/photos/IMG_9466.jpg": "Out here, patience is part of the lesson.",
+  "/photos/IMG_2539.jpg": "Sorting ideas, one card at a time.",
+  "/photos/IMG_9540.jpg": "Clear instructions, then it's over to the team.",
+  "/photos/IMG_9422.jpg": "Good teams start with good company.",
+  "/photos/IMG_9645.jpg": "Turning what we learned into what we'll do.",
+  "/photos/IMG_9482.jpg": "Blindfolds on, trust switched on.",
+  "/photos/IMG_2531.jpg": "Ready to set up the next challenge.",
+  "/photos/IMG_9608.jpg": "Real conversations happen across the table.",
+  "/photos/IMG_9748.jpg": "All smiles once the ice is broken.",
+  "/photos/IMG_9457.jpg": "Leaning out for a better view, together.",
+  "/photos/IMG_9629.jpg": "Nobody figures it out alone.",
+  "/photos/IMG_9334.jpg": "Conservation lessons, up close.",
+  "/photos/IMG_9666.jpg": "Close circle, open talk.",
+  "/photos/IMG_2553.jpg": "Plans get better with every voice at the table.",
+  "/photos/IMG_9777.jpg": "Arms crossed, ready for the next round.",
+  "/photos/IMG_9489.jpg":
+    "Listen closely: your teammates' words are your eyes.",
+  "/photos/IMG_9571.jpg": "Small groups, big ideas.",
+  "/photos/IMG_9475.jpg": "Quiet company on the walk.",
+  "/photos/IMG_9637.jpg": "Good teammates listen first.",
+  "/photos/IMG_9298.jpg": "Stronger together, like a herd.",
+  "/photos/IMG_9544.jpg": "Hold on together and the line stays strong.",
+  "/photos/IMG_9785.jpg": "A breather between challenges.",
+  "/photos/IMG_9621.jpg": "One step at a time, guided by the team.",
+  "/photos/IMG_2528.jpg": "Working it out, side by side.",
+  "/photos/IMG_9697.jpg": "Quick huddle, clear plan.",
+  "/photos/IMG_9755.jpg": "Proud to be part of the team.",
+  "/photos/IMG_9649.jpg": "Ideas shared around the picnic table.",
+  "/photos/IMG_9496.jpg": "Hand on a shoulder, follow the lead.",
+  "/photos/IMG_9674.jpg": "Everyone gathers round to finish the task.",
+};

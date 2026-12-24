@@ -1,59 +1,59 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { inclusionIcon } from "@/components/ui/packageInclusionIcons";
+import { packagesPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { PackagePricing, PackageTier } from "@/types/content";
 
 type PackageCardProps = {
-  id?: string;
   name: string;
-  step: number;
   duration: string;
   outcome: string;
-  summary?: string;
   idealFor?: string;
   inclusionsLead?: string;
   inclusions: readonly string[];
   pricing?: PackagePricing;
   tier: PackageTier;
   badge?: string;
-  enquiry?: {
+  enquiry: {
     href: string;
     label: string;
   };
-  detailsHref?: string;
   as?: "h2" | "h3";
-  variant?: "full" | "preview";
   className?: string;
 };
 
+/** Plate panels: square edges and a hard offset shadow. Transform and the forum get a bolder frame. */
 const tierShell: Record<PackageTier, string> = {
-  light: "bg-paper ring-1 ring-brand-navy/12",
-  standard: "bg-wash-teal/55 ring-1 ring-brand-teal/20",
-  featured: "bg-wash-orange/80 ring-1 ring-brand-orange/35 sm:p-8",
-  executive: "bg-brand-orange text-brand-navy ring-1 ring-brand-orange",
+  light:
+    "border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]",
+  standard:
+    "border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-teal)_22%,transparent)]",
+  featured:
+    "border-2 border-brand-navy bg-paper shadow-[6px_7px_0_0_color-mix(in_srgb,var(--color-brand-orange)_45%,transparent)]",
+  executive:
+    "border border-brand-navy bg-brand-navy text-white shadow-[6px_7px_0_0_color-mix(in_srgb,var(--color-brand-orange)_45%,transparent)]",
 };
 
-const tierTilt: Record<PackageTier, string> = {
-  light: "motion-safe:hover:-rotate-1",
-  standard: "motion-safe:hover:rotate-1",
-  featured: "motion-safe:hover:-rotate-1",
-  executive: "motion-safe:hover:rotate-1",
+const barColour: Record<PackageTier, string> = {
+  light: "bg-brand-orange",
+  standard: "bg-brand-teal",
+  featured: "bg-brand-orange",
+  executive: "bg-brand-orange",
 };
 
-function ctaVariant(tier: PackageTier): "primary" | "secondary" | "inverse" {
-  if (tier === "executive") return "inverse";
-  if (tier === "featured") return "primary";
-  return "secondary";
-}
+const tileStyle: Record<PackageTier, string> = {
+  light: "border-brand-navy/12 bg-wash-orange text-brand-orange",
+  standard: "border-brand-navy/12 bg-wash-teal text-brand-teal",
+  featured: "border-brand-navy/12 bg-wash-orange text-brand-orange",
+  executive: "border-white/20 bg-white/10 text-brand-orange",
+};
 
 export function PackageCard({
-  id,
   name,
-  step,
   duration,
   outcome,
-  summary,
   idealFor,
   inclusionsLead,
   inclusions,
@@ -61,82 +61,57 @@ export function PackageCard({
   tier,
   badge,
   enquiry,
-  detailsHref,
   as = "h3",
-  variant = "full",
   className,
 }: PackageCardProps) {
   const Title = as;
   const isExecutive = tier === "executive";
-  const isFeatured = tier === "featured";
-  const muted = isExecutive ? "text-brand-navy/75" : "text-brand-navy/65";
-  const body = "text-brand-navy";
-  const resolvedDetails =
-    detailsHref ?? (id && variant === "preview" ? `/packages#${id}` : undefined);
+  const isSenior = isExecutive || tier === "featured";
+  const label = isExecutive ? "text-white/55" : "text-brand-navy/50";
+  const muted = isExecutive ? "text-white/80" : "text-brand-navy/75";
+  const body = isExecutive ? "text-white" : "text-brand-navy";
+  const rule = isExecutive ? "border-white/15" : "border-brand-navy/10";
 
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col overflow-hidden p-6 sm:p-7",
-        "motion-safe:transition-transform motion-safe:duration-300",
+        "relative flex h-full flex-col overflow-hidden py-5 pr-5 pl-6 sm:py-6 sm:pr-7 sm:pl-8",
+        "motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-0.5",
         tierShell[tier],
-        tierTilt[tier],
-        isFeatured && "lg:-translate-y-1",
         className,
       )}
     >
       <span
-        className={cn(
-          "gallery-tape absolute -top-1 z-20 h-2.5 w-12",
-          isFeatured || isExecutive ? "left-[22%] -rotate-6" : "right-[18%] rotate-[8deg]",
-        )}
         aria-hidden="true"
+        className={cn("absolute top-0 bottom-0 left-0 w-1.5", barColour[tier])}
       />
-
       <span
-        className={cn(
-          "absolute inset-x-0 top-0 z-[1] h-1",
-          isExecutive ? "bg-brand-navy" : "bg-brand-orange/90",
-        )}
         aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b",
+          isExecutive ? "border-white/30" : "border-brand-navy/20",
+        )}
       />
 
-      {isExecutive ? (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-16 size-56 rounded-full bg-white/25"
-          />
-          <div
-            aria-hidden="true"
-            className="hero-energy-dots pointer-events-none absolute inset-0 opacity-[0.18]"
-          />
-        </>
-      ) : null}
-
-      {isFeatured ? (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-brand-orange/15"
-        />
-      ) : null}
-
-      <div className="relative z-[1] flex items-start justify-between gap-3">
+      <div className={cn("flex flex-wrap items-center justify-between gap-2 border-b pb-3", rule)}>
         <span
           className={cn(
-            "gallery-stamp inline-flex items-center border px-2 py-0.5 font-display text-[0.65rem] font-semibold tracking-[0.18em] uppercase",
-            "border-brand-navy/35 text-brand-navy",
+            "inline-flex items-center gap-1.5 border px-2.5 py-1 font-display text-[0.6rem] font-semibold tracking-[0.16em] uppercase",
+            isExecutive
+              ? "border-white/25 bg-white/10 text-brand-orange"
+              : "border-brand-navy/15 bg-brand-navy text-brand-orange shadow-[2px_2px_0_0_color-mix(in_srgb,var(--color-brand-orange)_40%,transparent)]",
           )}
         >
-          Step {String(step).padStart(2, "0")}
+          <span aria-hidden="true" className="size-1.5 rotate-45 bg-brand-orange" />
+          {duration}
         </span>
         {badge ? (
           <span
             className={cn(
-              "gallery-stamp rotate-[4deg] border px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] uppercase",
+              "border px-2.5 py-1 font-display text-[0.62rem] font-semibold tracking-[0.1em] uppercase",
               isExecutive
-                ? "border-brand-navy/30 bg-paper/80 text-brand-navy"
-                : "border-brand-navy/20 bg-paper text-brand-navy",
+                ? "border-white/25 text-white"
+                : "border-brand-orange/50 bg-wash-orange text-brand-navy",
             )}
           >
             {badge}
@@ -144,105 +119,100 @@ export function PackageCard({
         ) : null}
       </div>
 
-      <Title className="relative z-[1] mt-4 font-display text-2xl font-medium tracking-tight text-brand-navy">
+      <Title
+        className={cn(
+          "font-billboard text-[clamp(1.4rem,2.4vw,1.9rem)] font-extrabold tracking-[-0.03em] uppercase leading-[1.05]",
+          "mt-4",
+          body,
+        )}
+      >
         {name}
       </Title>
 
-      <p
-        className={cn(
-          "relative z-[1] mt-3 inline-flex w-fit border border-dashed px-2.5 py-1 text-xs font-medium",
-          isExecutive
-            ? "border-brand-navy/35 text-brand-navy"
-            : "border-brand-teal/35 text-brand-teal",
-        )}
-      >
-        {duration}
-      </p>
-
-      <p className={cn("relative z-[1] mt-4 text-base font-medium leading-snug", body)}>
-        {outcome}
-      </p>
-
-      {summary && (variant === "full" || variant === "preview") ? (
-        <p
-          className={cn(
-            "relative z-[1] mt-3 text-sm leading-relaxed",
-            variant === "preview" && "line-clamp-3",
-            muted,
-          )}
-        >
-          {summary}
-        </p>
-      ) : null}
+      <p className={cn("mt-2 font-serif text-xl leading-snug", body)}>{outcome}</p>
 
       {idealFor ? (
-        <p className={cn("relative z-[1] mt-4 text-sm leading-relaxed", muted)}>
-          <span className={cn("font-medium", body)}>Ideal for </span>
-          {idealFor}
-        </p>
+        <div className="mt-4">
+          <p
+            className={cn(
+              "font-display text-[0.6rem] font-semibold tracking-[0.14em] uppercase",
+              label,
+            )}
+          >
+            {packagesPage.idealForLabel}
+          </p>
+          <p className={cn("mt-1 font-serif text-base leading-snug", muted)}>
+            {idealFor}
+          </p>
+        </div>
       ) : null}
 
-      {variant === "full" && inclusionsLead ? (
-        <p className={cn("relative z-[1] mt-5 text-sm font-medium", body)}>
-          {inclusionsLead}
-        </p>
-      ) : null}
+      <div className={cn("mt-5 flex-1 border-t pt-4", rule)}>
+        {inclusionsLead ? (
+          <p
+            className={cn(
+              "font-display text-[0.6rem] font-semibold tracking-[0.14em] uppercase",
+              label,
+            )}
+          >
+            {inclusionsLead}
+          </p>
+        ) : null}
 
-      {variant === "full" ? (
-        <ul className="relative z-[1] mt-3 flex-1 space-y-2.5 text-sm leading-relaxed">
-          {inclusions.map((item) => (
-            <li key={item} className="flex gap-2.5">
-              <Check
-                className={cn(
-                  "mt-0.5 size-4 shrink-0",
-                  isExecutive ? "text-brand-orange" : "text-brand-teal",
-                )}
-                aria-hidden="true"
-                strokeWidth={2.25}
-              />
-              <span className={body}>{item}</span>
-            </li>
-          ))}
+        <ul className="mt-3 grid content-start gap-x-4 gap-y-2.5 sm:grid-cols-2">
+          {inclusions.map((item) => {
+            const Icon = inclusionIcon(item);
+            return (
+              <li key={item} className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "inline-flex size-7 shrink-0 items-center justify-center border",
+                    tileStyle[tier],
+                  )}
+                >
+                  <Icon className="size-4" strokeWidth={2} />
+                </span>
+                <span className={cn("font-serif text-base leading-snug", body)}>
+                  {item}
+                </span>
+              </li>
+            );
+          })}
         </ul>
-      ) : (
-        <div className="relative z-[1] flex-1" />
-      )}
+      </div>
 
-      {variant === "full" && pricing?.approved ? (
-        <p className={cn("relative z-[1] mt-5 text-sm font-medium", body)}>
+      {pricing?.approved ? (
+        <p className={cn("mt-5 font-display text-sm font-semibold", body)}>
           {pricing.label}
         </p>
       ) : null}
-      {variant === "full" && pricing && !pricing.approved && pricing.note ? (
-        <p className={cn("relative z-[1] mt-5 text-sm leading-relaxed", muted)}>
+      {pricing && !pricing.approved && pricing.note ? (
+        <p className={cn("mt-5 font-serif text-base leading-snug", muted)}>
           {pricing.note}
         </p>
       ) : null}
 
-      {enquiry ? (
+      {isSenior ? (
         <ButtonLink
           href={enquiry.href}
-          variant={ctaVariant(tier)}
-          className="relative z-[1] mt-6"
+          variant={isExecutive ? "inverse" : "primary"}
+          className="mt-6 w-full justify-center sm:w-auto sm:self-start"
         >
           {enquiry.label}
         </ButtonLink>
-      ) : null}
-
-      {variant === "preview" && resolvedDetails ? (
+      ) : (
         <Link
-          href={resolvedDetails}
-          className={cn(
-            "relative z-[1] mt-6 inline-flex items-center gap-1.5 text-sm font-medium motion-safe:transition-colors",
-            isExecutive
-              ? "text-brand-navy hover:text-brand-navy/70"
-              : "text-brand-teal hover:text-brand-navy",
-          )}
+          href={enquiry.href}
+          className="group/enquire mt-6 inline-flex min-h-11 w-fit items-center gap-1.5 font-display text-sm font-semibold tracking-[0.08em] text-brand-navy uppercase underline decoration-brand-orange decoration-2 underline-offset-4 outline-offset-4 motion-safe:transition-colors hover:text-brand-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-teal"
         >
-          View details
-          <ArrowRight className="size-4" aria-hidden="true" />
+          {enquiry.label}
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 motion-safe:transition-transform motion-safe:duration-300 group-hover/enquire:translate-x-1"
+          />
         </Link>
-      ) : null}
+      )}
     </article>
   );
 }

@@ -13,6 +13,8 @@ type GalleryScrapbookProps = {
   spotlight: readonly FeaturedPhoto[];
   wall: readonly GalleryItem[];
   closingPhoto?: GalleryItem;
+  /** Team-building line per photo src, shown in the enlarged view. */
+  phrases?: Readonly<Record<string, string>>;
 };
 
 export function GalleryScrapbook({
@@ -20,6 +22,7 @@ export function GalleryScrapbook({
   spotlight,
   wall,
   closingPhoto,
+  phrases,
 }: GalleryScrapbookProps) {
   const heroPhoto = collage[0];
   const heroSupport = collage[1];
@@ -39,7 +42,11 @@ export function GalleryScrapbook({
           titlePunch={galleryPage.spotlightTitlePunch}
           lede={galleryPage.spotlightLede}
         >
-          <GalleryFilmStrip images={spotlight} />
+          <GalleryFilmStrip
+            images={spotlight}
+            title={`${galleryPage.spotlightTitleLead} ${galleryPage.spotlightTitlePunch}`}
+            phrases={phrases}
+          />
         </GalleryPlateSection>
       ) : null}
 
@@ -53,7 +60,12 @@ export function GalleryScrapbook({
         lede={galleryPage.wallLede}
         tone="mist"
       >
-        <GalleryWall images={wall} sectionId="gallery-wall" />
+        <GalleryWall
+          images={wall}
+          sectionId="gallery-wall"
+          title={`${galleryPage.wallTitleLead} ${galleryPage.wallTitlePunch}`}
+          phrases={phrases}
+        />
       </GalleryPlateSection>
 
       <GalleryClosing photo={closing} />

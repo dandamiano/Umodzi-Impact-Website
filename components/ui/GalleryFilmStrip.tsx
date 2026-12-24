@@ -1,29 +1,45 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { GalleryImage } from "@/components/ui/GalleryImage";
+import { GalleryLightbox } from "@/components/ui/GalleryLightbox";
+import { galleryPage } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import type { FeaturedPhoto } from "@/types/content";
+import type { FeaturedPhoto, GalleryItem } from "@/types/content";
 
 const PULSE_MS = 5200;
 
 type GalleryFilmStripProps = {
   images: readonly FeaturedPhoto[];
+  /** Section title, used to name the enlarged view. */
+  title: string;
+  /** Team-building line per photo src, shown in the enlarged view. */
+  phrases?: Readonly<Record<string, string>>;
 };
+
+const captionOf = (image: GalleryItem) =>
+  "caption" in image && typeof image.caption === "string" ? image.caption : null;
 
 /**
  * Contact sheet on the left, scrapbook frame on the right.
  * Auto-advances; pauses on hover, focus, or reduced motion.
  */
-export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
+export function GalleryFilmStrip({
+  images,
+  title,
+  phrases,
+}: GalleryFilmStripProps) {
   const baseId = useId();
   const labelId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const frameRef = useRef<HTMLButtonElement>(null);
   const active = images[activeIndex] ?? images[0];
-  const pulsing = !paused && !reducedMotion && images.length > 1;
+  const pulsing =
+    !paused && !reducedMotion && openIndex === null && images.length > 1;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,12 +48,6 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
-
-  useEffect(() => {
-    if (activeIndex > images.length - 1) {
-      setActiveIndex(0);
-    }
-  }, [activeIndex, images.length]);
 
   useEffect(() => {
     if (!pulsing) return;
@@ -59,6 +69,14 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
     setProgressKey((key) => key + 1);
   };
 
+  // After closing, show the last photo viewed in the big frame and put focus back on it
+  const closeLightbox = () => {
+    const last = openIndex;
+    setOpenIndex(null);
+    if (last !== null) goTo(last);
+    requestAnimationFrame(() => frameRef.current?.focus());
+  };
+
   const step = (delta: number) => {
     if (images.length === 0) return;
     setActiveIndex(
@@ -69,7 +87,7 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
 
   return (
     <div
-      className="grid items-stretch gap-6 lg:grid-cols-[minmax(16rem,0.78fr)_minmax(0,1.22fr)] lg:gap-8"
+      className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -83,13 +101,13 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
         role="listbox"
         aria-label="Gallery moments"
         aria-activedescendant={`${baseId}-thumb-${activeIndex}`}
-        className="grid h-full grid-cols-3 content-start gap-2 sm:gap-2.5"
+        className="grid h-full grid-cols-4 content-start gap-2 sm:gap-2.5 lg:grid-rows-[repeat(3,minmax(0,1fr))] lg:content-stretch"
       >
         {images.map((image, index) => {
           const selected = index === activeIndex;
 
           return (
-            <li key={image.src} className="min-w-0">
+            <li key={image.src} className="min-h-0 min-w-0">
               <button
                 id={`${baseId}-thumb-${index}`}
                 type="button"
@@ -97,7 +115,7 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
                 aria-selected={selected}
                 onClick={() => goTo(index)}
                 className={cn(
-                  "group relative block w-full overflow-hidden bg-mist text-left outline-offset-4",
+                  "group relative block w-full overflow-hidden bg-mist text-left outline-offset-4 lg:h-full",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange",
                   selected
                     ? "ring-2 ring-brand-orange ring-offset-2 ring-offset-paper"
@@ -107,8 +125,8 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
                 <GalleryImage
                   image={image}
                   decorative
-                  sizes="(min-width: 1024px) 10vw, 30vw"
-                  className="aspect-square h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.04]"
+                  sizes="(min-width: 1024px) 8vw, 24vw"
+                  className="aspect-square h-auto w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.04] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
                 />
                 <span
                   className={cn(
@@ -136,15 +154,27 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
           <figure className="gallery-polaroid relative rotate-1 border border-brand-navy/10 bg-paper p-2.5 pb-7 shadow-[0_18px_36px_rgb(49_65_114/0.14)] sm:p-3 sm:pb-8">
           <span className="gallery-tape absolute -top-1.5 left-[16%] z-10 -rotate-6" />
           <span className="gallery-tape absolute -top-1 right-[12%] z-10 rotate-8 scale-90" />
-          <div
+          <button
+            ref={frameRef}
             key={active.src}
-            className="relative overflow-hidden bg-mist ring-1 ring-brand-navy/10 motion-safe:animate-[home-rise_0.45s_cubic-bezier(0.22,1,0.36,1)_both]"
+            type="button"
+            onClick={() => setOpenIndex(activeIndex)}
+            aria-label={`${galleryPage.enlargeLabel}: ${active.caption}`}
+            className="group/frame relative block w-full cursor-zoom-in overflow-hidden bg-mist text-left ring-1 ring-brand-navy/10 outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-orange motion-safe:animate-[home-rise_0.45s_cubic-bezier(0.22,1,0.36,1)_both]"
           >
             <GalleryImage
               image={active}
+              decorative
               sizes="(min-width: 1024px) 42vw, 90vw"
-              className="aspect-[16/10] h-auto w-full object-cover object-center"
+              className="aspect-[16/10] h-auto w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-500 group-hover/frame:scale-[1.02]"
             />
+            <span
+              aria-hidden="true"
+              className="absolute top-2 right-2 inline-flex items-center gap-1.5 border border-brand-orange/70 bg-paper/95 px-2 py-1 font-display text-[0.55rem] font-semibold tracking-[0.14em] text-brand-navy uppercase opacity-0 motion-safe:transition-opacity group-hover/frame:opacity-100 group-focus-visible/frame:opacity-100"
+            >
+              <span className="size-1.5 rotate-45 bg-brand-orange" />
+              {galleryPage.enlargeLabel}
+            </span>
             {images.length > 1 ? (
               <div
                 aria-hidden="true"
@@ -161,7 +191,7 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
                 />
               </div>
             ) : null}
-          </div>
+          </button>
           <figcaption
             id={labelId}
             className="mt-3 text-center font-serif text-lg leading-snug text-brand-navy sm:text-xl"
@@ -199,6 +229,16 @@ export function GalleryFilmStrip({ images }: GalleryFilmStripProps) {
           </div>
         </div>
       </div>
+
+      <GalleryLightbox
+        images={images}
+        index={openIndex}
+        label={title}
+        captionFor={captionOf}
+        phraseFor={(image) => phrases?.[image.src] ?? null}
+        onIndexChange={setOpenIndex}
+        onClose={closeLightbox}
+      />
     </div>
   );
 }

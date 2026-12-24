@@ -23,7 +23,7 @@ export const packages: readonly PackageOffering[] = [
       "Guided reflection",
     ],
     tier: "light",
-    badge: "Start here",
+    badge: "Quick session",
     enquiryLabel: "Ask about Connect",
     photo: galleryItems.find((photo) => photo.src === "/photos/IMG_2510.jpg"),
     pricing: {
@@ -41,12 +41,15 @@ export const packages: readonly PackageOffering[] = [
     summary:
       "A deeper team-building experience focused on collaboration, problem-solving, leadership, and healthy team dynamics.",
     idealFor: "Departments, organisations, NGOs and established teams.",
-    inclusionsLead: "Everything in Connect, plus",
+    inclusionsLead: "Activities include",
     inclusions: [
+      "Icebreakers",
+      "Communication activities",
       "Problem-solving",
       "Leadership",
       "Conflict resolution",
       "Goal alignment",
+      "Guided reflection",
       "Facilitation",
       "Certificates",
     ],
@@ -125,3 +128,8 @@ export const packagesSupportPhoto: GalleryItem | undefined =
 export const packagesClosingPhoto: GalleryItem | undefined =
   galleryItems.find((photo) => photo.src === "/photos/IMG_2519.jpg") ??
   packagesBackgroundPhoto;
+
+/** Contact link for a package's enquiry button. */
+export function packageContactHref(): string {
+  return "/contact#mission-brief";
+}

@@ -27,7 +27,7 @@ export function PackagePortfolio({
       <section
         id="pathway"
         aria-labelledby="packages-pathway-heading"
-        className="relative z-0 overflow-x-clip bg-mist py-12 sm:py-14 lg:py-16"
+        className="relative z-0 scroll-mt-20 overflow-x-clip bg-mist py-12 sm:py-14 lg:py-16"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,color-mix(in_srgb,var(--color-brand-orange)_12%,transparent),transparent_44%),radial-gradient(ellipse_at_92%_100%,color-mix(in_srgb,var(--color-brand-teal)_10%,transparent),transparent_48%)]" />
@@ -47,35 +47,31 @@ export function PackagePortfolio({
               className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
             />
             <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/35 uppercase">
-              Four depths
+              Four packages
             </span>
           </div>
 
-          <div className="overflow-hidden border border-brand-navy/12 bg-paper shadow-[4px_5px_0_0_color-mix(in_srgb,var(--color-brand-navy)_10%,transparent)]">
-            <div className="relative border-b border-brand-navy/10 px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
-              <div
-                aria-hidden="true"
-                className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
-              />
+          <header className="home-rise relative pl-5 sm:pl-6">
+            <div
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 left-0 w-1.5 bg-brand-orange"
+            />
+            <h2
+              id="packages-pathway-heading"
+              className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05]"
+            >
+              <span>{packagesPage.pathwayTitleLead} </span>
+              <span className="text-brand-orange">
+                {packagesPage.pathwayTitlePunch}
+              </span>
+            </h2>
+            <p className="relative mt-3 max-w-2xl font-serif text-lg leading-snug text-brand-navy/80 sm:mt-4 sm:text-xl">
+              {packagesPage.pathwayLede}
+            </p>
+          </header>
 
-              <h2
-                id="packages-pathway-heading"
-                className="font-billboard text-[clamp(1.55rem,3.4vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.05]"
-              >
-                <span>{packagesPage.pathwayTitleLead} </span>
-                <span className="text-brand-orange">
-                  {packagesPage.pathwayTitlePunch}
-                </span>
-              </h2>
-
-              <p className="relative mt-3 max-w-2xl font-serif text-lg leading-snug text-brand-navy/80 sm:mt-4 sm:text-xl">
-                {packagesPage.pathwayLede}
-              </p>
-            </div>
-
-            <div className="px-5 py-5 sm:px-7 sm:py-6 lg:px-8 lg:py-7">
-              <PackageList items={items} />
-            </div>
+          <div className="mt-8 sm:mt-10">
+            <PackageList items={items} heading="h3" />
           </div>
         </Container>
       </section>
@@ -116,7 +112,7 @@ function PackagesHero({
             className="hidden h-px flex-1 bg-brand-navy/10 sm:block"
           />
           <span className="font-display text-[0.55rem] font-semibold tracking-[0.16em] text-brand-navy/35 uppercase">
-            Four depths
+            Four packages
           </span>
         </div>
 

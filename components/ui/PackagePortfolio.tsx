@@ -281,9 +281,8 @@ function PackagesClosing({ photo }: { photo?: GalleryItem }) {
                 id="packages-closing-heading"
                 className="font-billboard text-[clamp(1.55rem,3.6vw,2.55rem)] font-extrabold tracking-[-0.03em] text-brand-navy uppercase leading-[1.06]"
               >
-                <span className="block">{packagesPage.closingTitleLead}</span>
-                <span className="mt-1 block text-brand-orange">
-                  {packagesPage.closingTitlePunch}
+                <span className="block text-brand-orange">
+                  {packagesPage.closingTitleHook}
                 </span>
               </h2>
 

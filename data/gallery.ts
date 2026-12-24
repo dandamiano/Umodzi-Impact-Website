@@ -659,44 +659,71 @@ export const aboutClosingPhoto =
   galleryItems.find((item) => item.src === "/photos/IMG_9447.jpg") ??
   aboutHeroPhoto;
 
-function teamHighlightFrom(
-  id: string,
-  src: string,
-  name: string,
-  role: string,
-  statement: string,
-  quote: string,
-): TeamHighlight | undefined {
-  const photo = galleryItems.find((item) => item.src === src);
-  if (!photo) return undefined;
-  return { id, name, role, statement, quote, photo };
+function teamHighlightFrom({
+  src,
+  ...member
+}: Omit<TeamHighlight, "photo"> & { src: string }): TeamHighlight | undefined {
+  const item = galleryItems.find((photo) => photo.src === src);
+  if (!item) return undefined;
+  return {
+    ...member,
+    photo: { ...item, alt: `${member.name} in a black Umodzi Impact shirt.` },
+  };
 }
 
+/**
+ * TODO before launch: names, roles, quotes and stories are placeholder drafts.
+ * Replace them with each person's own details and words, and check each photo matches.
+ */
 export const aboutTeamHighlights = [
-  teamHighlightFrom(
-    "lead-facilitator",
-    "/photos/IMG_9748.jpg",
-    "Lead facilitator",
-    "Programme design and facilitation",
-    "I show up to create spaces where teams listen better, communicate clearly, and turn shared goals into practical action.",
-    "Strong teams are built in small moments of trust.",
-  ),
-  teamHighlightFrom(
-    "culture-coach",
-    "/photos/IMG_9750.jpg",
-    "Culture coach",
-    "Reflection and team dynamics",
-    "I help groups slow down, notice what is working, and build habits that keep collaboration strong after the session ends.",
-    "Connection is the work, not a side activity.",
-  ),
-  teamHighlightFrom(
-    "field-coordinator",
-    "/photos/IMG_9751.jpg",
-    "Field coordinator",
-    "Session flow and participant support",
-    "I focus on the participant experience so every activity feels welcoming, energising, and tailored to the people in the room.",
-    "People do their best work when they feel seen.",
-  ),
+  teamHighlightFrom({
+    id: "lead-facilitator",
+    src: "/photos/IMG_9777.jpg",
+    focus: "46% 32%",
+    name: "Lead facilitator",
+    role: "Programme design and facilitation",
+    quote: "Strong teams are built in small moments of trust.",
+    story: [
+      "I show up to create spaces where teams listen better, communicate clearly, and turn shared goals into practical action.",
+      "Trust rarely arrives in one big moment. It grows when someone speaks up and is heard, or asks for help and gets it. I design each session to make room for those moments.",
+    ],
+  }),
+  teamHighlightFrom({
+    id: "culture-coach",
+    src: "/photos/IMG_9776.jpg",
+    focus: "54% 47%",
+    name: "Culture coach",
+    role: "Reflection and team dynamics",
+    quote: "Connection is the work, not a side activity.",
+    story: [
+      "I show up to help groups slow down, notice what is working, and build habits that keep collaboration strong after the session ends.",
+      "The activity gets people laughing. The conversation afterwards helps them see how they work together, and what they want to take back with them.",
+    ],
+  }),
+  teamHighlightFrom({
+    id: "field-coordinator",
+    src: "/photos/IMG_9795.jpg",
+    focus: "58% 66%",
+    name: "Field coordinator",
+    role: "Session flow and participant support",
+    quote: "People do their best work when they feel seen.",
+    story: [
+      "I show up for the participant experience, so every activity feels welcoming, energising, and tailored to the people in the room.",
+      "When the details are taken care of, people can relax and take part. I look out for the quiet voices as well as the loud ones, so everyone has a way in.",
+    ],
+  }),
+  teamHighlightFrom({
+    id: "activity-lead",
+    src: "/photos/IMG_9783.jpg",
+    focus: "55% 32%",
+    name: "Activity lead",
+    role: "Games and group energy",
+    quote: "When people play together, they start to open up.",
+    story: [
+      "I show up to bring the energy that gets a group moving, laughing, and trying something new together.",
+      "A good game puts everyone on the same level. Job titles fade, people cheer for each other, and working together starts to feel natural.",
+    ],
+  }),
 ].filter((item): item is TeamHighlight => Boolean(item));
 
 /** Edge-to-edge scrapbook strip on the gallery hero. */

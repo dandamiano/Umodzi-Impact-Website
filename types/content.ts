@@ -85,7 +85,11 @@ export type TeamHighlight = {
   id: string;
   name: string;
   role: string;
-  statement: string;
+  /** Short line shown on the card and at the top of the story. */
   quote: string;
+  /** Full story, one entry per paragraph. */
+  story: readonly string[];
   photo: GalleryItem;
+  /** Point the portrait zooms towards, as a CSS transform-origin. */
+  focus: string;
 };

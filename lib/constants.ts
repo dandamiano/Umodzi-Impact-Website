@@ -120,10 +120,9 @@ export const aboutPage = {
   stamp: "About us",
   photoStamp: "Teammates in the making",
   title: "About",
-  headlineLead: "Colleagues in.",
-  headlinePunch: "Teammates out.",
+  headline: "Who we are.",
   lede:
-    "A Malawi-based team-building partner. We design days that get people talking, laughing and working better together.",
+    "A Malawi-based team-building partner creating tailored experiences where organisations, institutions, youth and student groups, faith communities, families, and other groups connect, communicate, collaborate, discover strengths, and build trust.",
   heroPrimary: { href: "#mission-heading", label: "Our purpose →" },
   heroSecondary: { href: "/contact", label: "Or plan your day →" },
   purposeStamp: "Mission and vision",
@@ -133,9 +132,13 @@ export const aboutPage = {
   purposeLede:
     "More than games: we design team-building experiences that grow connection, communication, collaboration, and trust.",
   teamStamp: "The team",
-  teamTitle: "The people behind Umodzi Impact.",
+  teamTitle: "Why we show up.",
   teamLede:
     "Every session is shaped by people who care deeply about connection, trust, collaboration, and growth.",
+  teamReadMore: "Read more",
+  teamStoryTitle: "Why I show up",
+  teamStoryAction: "Plan your day →",
+  teamStoryClose: "Close story",
   missionStamp: "Mission",
   visionStamp: "Vision",
   valuesStamp: "Our values",
@@ -243,11 +246,10 @@ export const packagesPage = {
   pathwayTitlePunch: "do you want to go?",
   pathwayLede:
     "Start where your team is today. Come back for the next step when you're ready.",
-  closingStamp: "Not sure yet?",
-  closingTitleLead: "Tell us about your team.",
-  closingTitlePunch: "We'll help you choose.",
+  closingStamp: "Your turn",
+  closingTitleHook: "Not sure yet?",
   closingLede:
-    "Share your group size, goals and the energy you want. That's enough for us to recommend a step.",
+    "Tell us about your team. We'll help you choose.",
   closingPhotoStamp: "Your team could be next",
   closingPrimary: { href: "/contact", label: "Plan your day →" },
   closingSecondary: { href: "/experiences", label: "Or view real days" },

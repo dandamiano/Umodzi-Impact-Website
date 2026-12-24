@@ -23,14 +23,14 @@ export function AboutPortfolio({
     <>
       <AboutHero photo={heroPhoto} support={supportPhoto} />
 
+      <AboutTeamShowcase />
+
       <MissionVision
         missionId="mission-heading"
         visionId="vision-heading"
         mission={site.mission}
         vision={site.vision}
       />
-
-      <AboutTeamShowcase />
 
       <section
         id="values"
@@ -138,10 +138,7 @@ function AboutHero({
                 />
 
                 <h1 className="font-billboard text-[clamp(1.85rem,4.2vw,3rem)] font-extrabold tracking-[-0.035em] text-brand-navy uppercase leading-[1.05] lg:whitespace-nowrap">
-                  <span className="block">{aboutPage.headlineLead}</span>
-                  <span className="block text-brand-orange">
-                    {aboutPage.headlinePunch}
-                  </span>
+                  {aboutPage.headline}
                 </h1>
 
                 <p className="relative mt-4 max-w-xl border-l-2 border-brand-orange/70 pl-3.5 text-justify font-serif text-lg leading-snug text-brand-navy/80 sm:mt-5 sm:pl-4 sm:text-xl">
